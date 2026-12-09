@@ -400,6 +400,8 @@
     ];
     let currentWallpaper = 1;
     let toastTimer = null;
+    let openTimer = null;
+    let midConfettiTimer = null;
     let clicks = 0;
     let opening = false;
 
@@ -412,7 +414,43 @@
       }
     };
 
+    const revealMainExperience = ({ skipEntranceAnim = false } = {}) => {
+      clearTimeout(openTimer);
+      clearTimeout(midConfettiTimer);
+      opening = false;
+      gate.classList.add('is-hidden');
+      document.body.classList.remove('locked');
+      statusEl.classList.remove('is-celebrating');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      if (window.gsap) {
+        window.gsap.set('.act-inner', { opacity: 1 });
+      }
+
+      if (skipEntranceAnim) {
+        if (window.gsap) {
+          window.gsap.killTweensOf('#hero .hero-date-badge, #hero .hero-window, #hero-title .split-char, #hero-title .split-ignore');
+          window.gsap.set('#hero .hero-date-badge, #hero .hero-window, #hero-title .split-char, #hero-title .split-ignore', {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            rotate: 0
+          });
+        }
+      } else {
+        animateHeroEntrance();
+      }
+
+      requestAnimationFrame(() => {
+        if (window.ScrollTrigger) {
+          window.ScrollTrigger.refresh(true);
+        }
+      });
+    };
+
     const resetGate = () => {
+      clearTimeout(openTimer);
+      clearTimeout(midConfettiTimer);
       clicks = 0;
       opening = false;
       giftBtn.dataset.tear = '0';
@@ -453,20 +491,27 @@
       AudioEngine.playFanfare();
       fireFireworks();
 
-      setTimeout(() => {
+      midConfettiTimer = setTimeout(() => {
         fireConfetti({ particleCount: 75, spread: 95, origin: { y: 0.55 } });
       }, Math.round(transitionDelay * 0.45));
 
-      setTimeout(() => {
-        gate.classList.add('is-hidden');
-        document.body.classList.remove('locked');
-        statusEl.classList.remove('is-celebrating');
-        animateHeroEntrance();
-        if (window.ScrollTrigger) {
-          window.ScrollTrigger.refresh();
-        }
+      openTimer = setTimeout(() => {
+        revealMainExperience({ skipEntranceAnim: false });
       }, transitionDelay);
     };
+
+    // Atalho Shift + P para pular a tela inicial imediatamente (útil para testes de fontes/layout)
+    window.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.isContentEditable)) {
+        return;
+      }
+      if (e.shiftKey && !e.ctrlKey && !e.altKey && !e.metaKey && e.key.toLowerCase() === 'p') {
+        if (!gate.classList.contains('is-hidden')) {
+          e.preventDefault();
+          revealMainExperience({ skipEntranceAnim: true });
+        }
+      }
+    });
 
   function getNextDec10Target(now = new Date()) {
     const year = now.getFullYear();
@@ -1008,11 +1053,6 @@
       });
     });
 
-    document.getElementById('btn-mural-confetti').addEventListener('click', () => {
-      AudioEngine.playFanfare();
-      fireConfettiShow(6);
-    });
-
     window.addEventListener('resize', () => {
       if (stage.clientWidth < 720) layoutGrid();
     });
@@ -1423,11 +1463,36 @@
   }
 
   /* ------------------------------------------------------------------------
-     FIGURINHAS FLUTUANTES + MODO CARIMBO NO ATO 5
+     FIGURINHAS FLUTUANTES ALEATÓRIAS + MODO CARIMBO OTIMIZADO
      ------------------------------------------------------------------------ */
+  function shuffleArray(list) {
+    const arr = [...list];
+    for (let i = arr.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function formatStickerAlt(src) {
+    const file = String(src || '').split('/').pop() || 'Figurinha';
+    return file.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');
+  }
+
+  function triggerStickerPop(el) {
+    if (el._popTimer) clearTimeout(el._popTimer);
+    el.classList.remove('is-popping');
+    void el.offsetWidth;
+    el.classList.add('is-popping');
+    el._popTimer = setTimeout(() => {
+      el.classList.remove('is-popping');
+      el._popTimer = null;
+    }, 950);
+  }
+
   function createStickerElement(config, boundsEl) {
     const el = document.createElement('div');
-    el.className = 'sticker-item';
+    el.className = config.stamped ? 'sticker-item sticker-item--stamped' : 'sticker-item';
     el.style.width = `${config.tamanho || 100}px`;
     if (config.top) el.style.top = config.top;
     if (config.bottom) el.style.bottom = config.bottom;
@@ -1438,18 +1503,17 @@
 
     const img = document.createElement('img');
     img.src = config.src;
-    img.alt = config.alt || 'Figurinha';
+    img.alt = config.alt || formatStickerAlt(config.src);
+    img.decoding = 'async';
+    if (config.lazy) img.loading = 'lazy';
     img.draggable = false;
     el.appendChild(img);
 
     makeDraggable(el, {
       boundsEl,
       onTap: () => {
-        el.classList.remove('is-popping');
-        void el.offsetWidth;
-        el.classList.add('is-popping');
+        triggerStickerPop(el);
         AudioEngine.playStamp();
-        fireConfetti({ particleCount: 20, spread: 45, origin: { y: 0.6 } });
       }
     });
 
@@ -1466,12 +1530,94 @@
       finale: document.getElementById('stickers-finale')
     };
 
-    DATA.figurinhas.forEach((st) => {
+    const fixedList = Array.isArray(DATA.figurinhas) ? DATA.figurinhas : [];
+    const fixedSrcSet = new Set(fixedList.map((st) => st.src));
+
+    fixedList.forEach((st) => {
       const layer = layers[st.secao];
       if (!layer) return;
       const sectionEl = layer.closest('.act-section');
-      const stickerEl = createStickerElement(st, sectionEl);
+      const stickerEl = createStickerElement({ ...st, lazy: st.secao !== 'hero' }, sectionEl);
       layer.appendChild(stickerEl);
+    });
+
+    const randomCfg = DATA.figurinhasAleatorias;
+    const pool = Array.isArray(DATA.carimbosDisponiveis)
+      ? DATA.carimbosDisponiveis.filter((src) => !fixedSrcSet.has(src))
+      : [];
+
+    if (!randomCfg || randomCfg.ativo === false || !pool.length) return;
+
+    const shuffled = shuffleArray(pool);
+    const sectionKeys = Object.keys(layers).filter((k) => Boolean(layers[k]));
+    const weights = randomCfg.pesosSecao || {};
+    const totalWeight = sectionKeys.reduce((acc, k) => acc + Math.max(1, Number(weights[k] || 1)), 0);
+
+    // Divide todo o acervo proporcionalmente entre as seções (sempre aleatório a cada visita)
+    const buckets = {};
+    let assigned = 0;
+    sectionKeys.forEach((k) => {
+      const share = Math.floor((shuffled.length * Math.max(1, Number(weights[k] || 1))) / totalWeight);
+      buckets[k] = shuffled.slice(assigned, assigned + share);
+      assigned += share;
+    });
+
+    const extraOrder = shuffleArray(sectionKeys);
+    let extraIdx = 0;
+    while (assigned < shuffled.length) {
+      buckets[extraOrder[extraIdx % extraOrder.length]].push(shuffled[assigned]);
+      assigned += 1;
+      extraIdx += 1;
+    }
+
+    sectionKeys.forEach((secKey) => {
+      const layer = layers[secKey];
+      const sectionEl = layer.closest('.act-section');
+      const items = buckets[secKey] || [];
+      if (!items.length) return;
+
+      // Divide entre margem esquerda e direita com faixas verticais aleatórias (sem cobrir o centro)
+      const leftItems = [];
+      const rightItems = [];
+      items.forEach((src, i) => {
+        if (i % 2 === 0) leftItems.push(src);
+        else rightItems.push(src);
+      });
+
+      const placeColumn = (colItems, side) => {
+        const count = colItems.length;
+        if (!count) return;
+        const span = 76; // 8% até 84% da altura da seção
+        const step = span / count;
+
+        colItems.forEach((src, idx) => {
+          const baseTop = 8 + idx * step + step * 0.15;
+          const jitterY = Math.random() * Math.max(2, step * 0.55);
+          const topPct = Math.min(86, Math.max(6, Math.round(baseTop + jitterY)));
+          const edgePct = Math.round(1 + Math.random() * 9); // 1% a 10% da borda lateral
+          const tamanho = Math.round(92 + Math.random() * 40);
+          const rotacao = Math.round(-15 + Math.random() * 30);
+          const parallax = Number((0.88 + Math.random() * 0.42).toFixed(2));
+
+          const cfg = {
+            src,
+            alt: formatStickerAlt(src),
+            top: `${topPct}%`,
+            tamanho,
+            rotacao,
+            parallax,
+            lazy: secKey !== 'hero'
+          };
+          cfg[side] = `${edgePct}%`;
+
+          const stickerEl = createStickerElement(cfg, sectionEl);
+          layer.appendChild(stickerEl);
+        });
+      };
+
+      const startOnRight = Math.random() < 0.5;
+      placeColumn(leftItems, startOnRight ? 'right' : 'left');
+      placeColumn(rightItems, startOnRight ? 'left' : 'right');
     });
   }
 
@@ -1488,16 +1634,32 @@
       pWrap.appendChild(p);
     });
 
+    const mainContent = document.getElementById('main-content');
     const finaleSection = document.getElementById('finale');
-    const finaleStickers = document.getElementById('stickers-finale');
-    const btnFireworks = document.getElementById('btn-fireworks');
     const btnStamp = document.getElementById('btn-stamp-mode');
     const stampHint = document.getElementById('stamp-hint');
 
-    btnFireworks.addEventListener('click', () => {
-      AudioEngine.playFanfare();
-      fireFireworks();
-    });
+    const allStamps = Array.isArray(DATA.carimbosDisponiveis) ? DATA.carimbosDisponiveis : [];
+    let stampDeck = [];
+    let stampedCount = 0;
+    let lastStampConfettiAt = 0;
+
+    const nextStampSrc = () => {
+      if (!allStamps.length) return '';
+      if (!stampDeck.length) {
+        stampDeck = shuffleArray(allStamps);
+      }
+      return stampDeck.pop();
+    };
+
+    const updateStampHint = () => {
+      if (!stampMode) {
+        stampHint.textContent = '';
+        return;
+      }
+      const counterTxt = stampedCount > 0 ? ` (${stampedCount} colada${stampedCount === 1 ? '' : 's'})` : '';
+      stampHint.textContent = `Modo Carimbo ativo! Clique em qualquer espaço livre das seções para colar figurinhas aleatórias!${counterTxt}`;
+    };
 
     btnStamp.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -1505,47 +1667,72 @@
       AudioEngine.playClick();
       btnStamp.setAttribute('aria-pressed', String(stampMode));
       btnStamp.classList.toggle('retro-btn--ativo', stampMode);
-      btnStamp.textContent = stampMode ? '🌟 Modo Carimbo: ON' : '🌟 Modo Carimbo: OFF';
+      btnStamp.textContent = stampMode ? 'Modo Carimbo: ON' : 'Modo Carimbo: OFF';
       finaleSection.classList.toggle('stamp-mode-active', stampMode);
-      stampHint.textContent = stampMode
-        ? 'Modo Carimbo ativo! Clique em qualquer espaço livre aqui no final para colar figurinhas!'
-        : '';
+      document.body.classList.toggle('stamp-mode-active', stampMode);
+      updateStampHint();
     });
 
-    finaleSection.addEventListener('click', (e) => {
+    const handleStampClick = (e) => {
       if (!stampMode) return;
-      if (e.target.closest('button, .retro-window, .sticker-item')) return;
+      if (
+        e.target.closest(
+          'button, a, .retro-window, .polaroid-card, .sticker-item, .wrapped-card, .jornada-card, .scratch-card, .depth-rail, .floating-tools, #win-taskbar'
+        )
+      ) {
+        return;
+      }
 
-      const rect = finaleSection.getBoundingClientRect();
-      const size = 94;
-      const left = Math.max(8, Math.min(rect.width - size - 8, e.clientX - rect.left - size / 2));
-      const top = Math.max(8, Math.min(rect.height - size - 8, e.clientY - rect.top - size / 2));
-      const src = DATA.carimbosDisponiveis[Math.floor(Math.random() * DATA.carimbosDisponiveis.length)];
-      const rotacao = Math.round(-18 + Math.random() * 36);
+      const sectionEl = e.target.closest('.act-section');
+      if (!sectionEl) return;
+      const stickerLayer = sectionEl.querySelector('.sticker-layer');
+      if (!stickerLayer) return;
+
+      const src = nextStampSrc();
+      if (!src) return;
+
+      const rect = sectionEl.getBoundingClientRect();
+      const size = Math.round(86 + Math.random() * 34);
+      const left = Math.max(6, Math.min(rect.width - size - 6, e.clientX - rect.left - size / 2));
+      const top = Math.max(6, Math.min(rect.height - size - 6, e.clientY - rect.top - size / 2));
+      const rotacao = Math.round(-20 + Math.random() * 40);
 
       const newSticker = createStickerElement(
         {
           src,
-          alt: 'Figurinha carimbada',
-          top: `${top}px`,
-          left: `${left}px`,
+          alt: formatStickerAlt(src),
+          top: `${Math.round(top)}px`,
+          left: `${Math.round(left)}px`,
           tamanho: size,
-          rotacao
+          rotacao,
+          stamped: true
         },
-        finaleSection
+        sectionEl
       );
-      newSticker.classList.add('is-popping');
       zCounter += 1;
       newSticker.style.zIndex = String(zCounter);
-      finaleStickers.appendChild(newSticker);
+      stickerLayer.appendChild(newSticker);
+      triggerStickerPop(newSticker);
 
+      stampedCount += 1;
+      updateStampHint();
       AudioEngine.playStamp();
-      fireConfetti({
-        particleCount: 18,
-        spread: 48,
-        origin: { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight }
-      });
-    });
+
+      const now = performance.now();
+      if (now - lastStampConfettiAt >= 260) {
+        lastStampConfettiAt = now;
+        fireConfetti({
+          particleCount: 12,
+          spread: 48,
+          ticks: 180,
+          origin: { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight }
+        });
+      }
+    };
+
+    if (mainContent) {
+      mainContent.addEventListener('click', handleStampClick);
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -1761,13 +1948,15 @@
     // Revelação dos capítulos na Jornada (estilo Refokus)
     gsap.utils.toArray('.jornada-step').forEach((step) => {
       gsap.from(step, {
-        y: 44,
+        y: 36,
         opacity: 0,
-        duration: 0.7,
+        duration: 0.65,
         ease: 'power3.out',
+        immediateRender: false,
+        clearProps: 'opacity,transform',
         scrollTrigger: {
           trigger: step,
-          start: 'top 84%',
+          start: 'top 88%',
           once: true
         }
       });
@@ -1792,18 +1981,17 @@
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const sections = gsap.utils.toArray('.act-section');
 
-      // #1 Folhas Empilhadas (recuo suave do conteúdo ao sair + elevação da próxima folha, sem pin-spacer)
+      // #1 Folhas Empilhadas (recuo suave em escala/posição ao sair, sempre mantendo opacidade 100%)
       sections.slice(0, -1).forEach((sec) => {
         const inner = sec.querySelector('.act-inner');
         if (inner) {
           gsap.to(inner, {
-            scale: 0.96,
-            opacity: 0.55,
-            y: 28,
+            scale: 0.97,
+            y: 20,
             ease: 'none',
             scrollTrigger: {
               trigger: sec,
-              start: 'bottom 70%',
+              start: 'bottom 35%',
               end: 'bottom top',
               scrub: true
             }
@@ -1873,6 +2061,10 @@
           }
         );
       });
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => ScrollTrigger.refresh());
     }
   }
 

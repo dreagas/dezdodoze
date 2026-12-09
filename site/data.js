@@ -48,7 +48,7 @@ window.SITE_DATA = {
     tituloLinha1: 'FELIZ ANIVERSÁRIO DE NAMORO MOOOMOOOXIN!',
     tituloLinha2: 'FELIZ 10/12',
     iconeGatinho: 'assets/icones/gatinho-feliz.svg',
-    subtitulo: 'De julho de 2022 até o nosso 10/12: uma cápsula cheia das nossas memórias, piadas internas, arte em verde musgo e sonhos que ainda vamos construir juntos.',
+    subtitulo: 'De julho de 2022, até o pedido em 10/12, nossa história está cheia de boas memórias, piadas internas, brincadeiras, figurinhas, vontades, situações corriqueiras, e muitos, mas muitos sonhos mesmo que ainda vamos construir juntos, quero aproveitar bastante não só essa data mas sempre aproveitar contigo cada momento.',
     cloudShader: {
       speed: 1,
       count: 6,
@@ -294,30 +294,70 @@ window.SITE_DATA = {
     }
   ],
 
-  // Figurinhas PNG/SVG sem fundo espalhadas pelas seções (arrastáveis + parallax!)
-  figurinhas: [
-    { id: 'st-1', secao: 'hero', src: 'assets/figurinhas/sticker-01.svg', alt: 'Adesivo 10/12', top: '12%', left: '6%', tamanho: 110, rotacao: -12, parallax: 1.2 },
-    { id: 'st-2', secao: 'hero', src: 'assets/figurinhas/sticker-04.svg', alt: 'Coração Pop', top: '18%', right: '7%', tamanho: 96, rotacao: 14, parallax: 0.9 },
-    { id: 'st-3', secao: 'hero', src: 'assets/figurinhas/sticker-06.svg', alt: 'Cacto Verde Musgo', bottom: '12%', left: '8%', tamanho: 105, rotacao: -8, parallax: 1.3 },
-    { id: 'st-4', secao: 'mural', src: 'assets/figurinhas/sticker-02.svg', alt: 'Paleta de Pintura', top: '7%', right: '5%', tamanho: 108, rotacao: 10, parallax: 1.1 },
-    { id: 'st-5', secao: 'mural', src: 'assets/figurinhas/sticker-03.svg', alt: 'Coelhinho', bottom: '6%', left: '4%', tamanho: 104, rotacao: -10, parallax: 1.25 },
-    { id: 'st-6', secao: 'wrapped', src: 'assets/figurinhas/sticker-08.svg', alt: 'Fita Cassete Retrô', top: '10%', left: '5%', tamanho: 112, rotacao: -14, parallax: 1.15 },
-    { id: 'st-7', secao: 'wrapped', src: 'assets/figurinhas/sticker-07.svg', alt: 'Controle Gamer', bottom: '10%', right: '5%', tamanho: 108, rotacao: 12, parallax: 1.35 },
-    { id: 'st-8', secao: 'raspadinha', src: 'assets/figurinhas/sticker-01.svg', alt: 'Selo 10/12', top: '12%', left: '5%', tamanho: 106, rotacao: -10, parallax: 1.15 },
-    { id: 'st-9', secao: 'raspadinha', src: 'assets/figurinhas/sticker-04.svg', alt: 'Coração Pop', bottom: '12%', right: '6%', tamanho: 98, rotacao: 11, parallax: 1.25 },
-    { id: 'st-10', secao: 'jornada', src: 'assets/figurinhas/sticker-05.svg', alt: 'Bolo de Comemoração', top: '14%', right: '4%', tamanho: 110, rotacao: 9, parallax: 1.1 }
-  ],
+  // Distribuição aleatória das figurinhas a cada carregamento do site
+  figurinhasAleatorias: {
+    ativo: true,
+    pesosSecao: {
+      hero: 6,
+      mural: 7,
+      wrapped: 8,
+      raspadinha: 7,
+      jornada: 11,
+      finale: 7
+    }
+  },
 
-  // Lista de todas as figurinhas disponíveis para o Modo Carimbo no Ato 5
+  // Opcional: figurinhas com posição fixa manual (as demais são sorteadas de carimbosDisponiveis)
+  figurinhas: [],
+
+  // Catálogo completo de figurinhas (espalhadas aleatoriamente pelas seções + Modo Carimbo!)
   carimbosDisponiveis: [
-    'assets/figurinhas/sticker-01.svg',
-    'assets/figurinhas/sticker-02.svg',
-    'assets/figurinhas/sticker-03.svg',
-    'assets/figurinhas/sticker-04.svg',
-    'assets/figurinhas/sticker-05.svg',
-    'assets/figurinhas/sticker-06.svg',
-    'assets/figurinhas/sticker-07.svg',
-    'assets/figurinhas/sticker-08.svg'
+    'assets/figurinhas/archeops.webp',
+    'assets/figurinhas/arraias.webp',
+    'assets/figurinhas/babano.webp',
+    'assets/figurinhas/baleinha.webp',
+    'assets/figurinhas/bizouros.webp',
+    'assets/figurinhas/buquezao.webp',
+    'assets/figurinhas/camarrao.webp',
+    'assets/figurinhas/caracolozin.webp',
+    'assets/figurinhas/corais.webp',
+    'assets/figurinhas/doguinhos-aliens.webp',
+    'assets/figurinhas/etzinho-gatinho.webp',
+    'assets/figurinhas/fofos-dogin.webp',
+    'assets/figurinhas/furmiguinhaaas.webp',
+    'assets/figurinhas/gatinho-laranja-boquinha-aberta.webp',
+    'assets/figurinhas/gatinho-telefone.webp',
+    'assets/figurinhas/gatinhos-woo-yay.webp',
+    'assets/figurinhas/gatins-fofos.webp',
+    'assets/figurinhas/gatins.webp',
+    'assets/figurinhas/guenguinha.webp',
+    'assets/figurinhas/guenguinha2.webp',
+    'assets/figurinhas/jetpack-bleeh.webp',
+    'assets/figurinhas/jetpack-gulosinha.webp',
+    'assets/figurinhas/leavanny-desein.webp',
+    'assets/figurinhas/lola-goida.webp',
+    'assets/figurinhas/lontrinhas.webp',
+    'assets/figurinhas/mais-bizoro.webp',
+    'assets/figurinhas/maisgatin-sillys.webp',
+    'assets/figurinhas/maisgatin.webp',
+    'assets/figurinhas/meimei.webp',
+    'assets/figurinhas/MINHOQUITAS.webp',
+    'assets/figurinhas/otaconchinha.webp',
+    'assets/figurinhas/PASSARINHOS.webp',
+    'assets/figurinhas/rosca-com-fio.webp',
+    'assets/figurinhas/rosca-esticada.webp',
+    'assets/figurinhas/rowlet comemorano.webp',
+    'assets/figurinhas/rowlet-preguicoso.webp',
+    'assets/figurinhas/sapins.webp',
+    'assets/figurinhas/silly.webp',
+    'assets/figurinhas/taruguinha.webp',
+    'assets/figurinhas/tobyhias-deitado.webp',
+    'assets/figurinhas/tobyhias-olhador.webp',
+    'assets/figurinhas/tobyhias.webp',
+    'assets/figurinhas/tubarinhos.webp',
+    'assets/figurinhas/um-todo-silly.webp',
+    'assets/figurinhas/us.webp',
+    'assets/figurinhas/volcarona.webp'
   ],
 
   // Ato 6: Carta Final estilo Poolsuite

@@ -59,6 +59,14 @@ Registro de todas as animações, shaders e componentes inspirados em catálogos
 
 ---
 
-## 6. Bibliotecas Base Carregadas via CDN (`site/index.html`)
+## 6. Efeito Gelatina nas Figurinhas (`Animista — jello-horizontal`)
+- **Referência original:** https://animista.net/play/attention/jello/jello-horizontal
+- **Onde está no site:** Em **todas as figurinhas** (`.sticker-item` atuais, futuras e as coladas pelo Modo Carimbo) ao clicar/tocar nelas.
+- **Como foi implementado:**
+  - CSS (`site/styles.css`): `.sticker-item.is-popping img` e `.jello-horizontal` combinam `jello-horizontal` (`0.9s both`) no `<img>` com o `stickerPop` no contêiner da figurinha.
+
+---
+
+## 7. Bibliotecas Base Carregadas via CDN (`site/index.html`)
 - **GSAP + ScrollTrigger (`gsap@3.12.7`):** animações do Hero, transições empilhadas entre seções, parallax dos recortes e letreiros, timeline da Jornada no scroll e parallax das figurinhas.
 - **Canvas Confetti (`canvas-confetti@1.9.3`):** explosão de confetes do presente, mural, raspadinha, carimbo e fogos finais.

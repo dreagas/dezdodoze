@@ -3,8 +3,163 @@
    Altere qualquer cor ou fonte aqui para mudar o visual do site inteiro!
    ========================================================================== */
 
-/* Fontes extras disponíveis em site/assets/fonts/ para aplicar ao vivo:
-   'Homebase', 'Homebase3D', 'VintageCharge', 'WhatIWantForChristmas', 'Hundergad' */
+/* Fontes disponíveis em site/assets/fonts/ para testar nos --fonte-* abaixo:
+   'Bungee', 'Caveat', 'Space Grotesk', 'Syne', 'VT323', 'Times New Roman',
+   'BiscuitCrab', 'BrightMiracle', 'Homebase', 'Homebase3D', 'Hundergad',
+   'MaquiHv', 'MatchaBlock', 'NakedPower', 'RemoraCamillaScript', 'Rushton',
+   'VintageCharge', 'WhatIWantForChristmas', 'YellowBanana' */
+
+@font-face {
+  font-family: 'Bungee';
+  src: url('assets/fonts/Bungee-Regular.ttf') format('truetype');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Caveat';
+  src: url('assets/fonts/Caveat-Variable.ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  src: url('assets/fonts/SpaceGrotesk-Variable.ttf') format('truetype');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Syne';
+  src: url('assets/fonts/Syne-Variable.ttf') format('truetype');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'VT323';
+  src: url('assets/fonts/VT323-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Times New Roman';
+  src: url('assets/fonts/times.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Times New Roman';
+  src: url('assets/fonts/timesbd.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Times New Roman';
+  src: url('assets/fonts/timesi.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Times New Roman';
+  src: url('assets/fonts/timesbi.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'BiscuitCrab';
+  src: url('assets/fonts/BiscuitCrab.otf') format('opentype');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'BrightMiracle';
+  src: url('assets/fonts/BrightMiracle.ttf') format('truetype');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MaquiHv';
+  src: url('assets/fonts/MaquiHv.otf') format('opentype');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MaquiHv';
+  src: url('assets/fonts/MaquiHv_It.otf') format('opentype');
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'MatchaBlock';
+  src: url('assets/fonts/MatchaBlock.otf') format('opentype');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'NakedPower';
+  src: url('assets/fonts/NakedPower_Bd.otf') format('opentype');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'NakedPower';
+  src: url('assets/fonts/NakedPower_Bd_It.otf') format('opentype');
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'RemoraCamillaScript';
+  src: url('assets/fonts/RemoraCamillaScript.otf') format('opentype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Rushton';
+  src: url('assets/fonts/Rushton.ttf') format('truetype');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'YellowBanana';
+  src: url('assets/fonts/YellowBanana.otf') format('opentype');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 @font-face {
   font-family: 'Homebase';
@@ -87,7 +242,7 @@
   /* --- Tipografia Original (Bungee, Syne, Space Grotesk, VT323, Caveat) --- */
   --fonte-titulo: 'Bungee', cursive;
   --fonte-titulo-3d: 'Bungee', cursive;
-  --fonte-display: 'Syne', sans-serif;
+  --fonte-display: 'BiscuitCrab', sans-serif;
   --fonte-festa: 'Caveat', cursive;
   --fonte-decorativa: 'Bungee', cursive;
   --fonte-editorial: 'Space Grotesk', sans-serif;
