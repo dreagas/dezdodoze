@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360">
+  <!-- Wallpaper 4: Pintura (Vermelho Bem Pastel • Pincel, Crochê, Barquinho & Amor) -->
+  <!-- Pincel de pintura pastel -->
+  <g transform="translate(34 32) rotate(-20 20 20)" opacity="0.72">
+    <rect x="16" y="18" width="7" height="22" rx="3" fill="#FFE89E" stroke="#284237" stroke-width="1.5"/>
+    <rect x="16" y="12" width="7" height="6" fill="#A6D8F5" stroke="#284237" stroke-width="1.4"/>
+    <path d="M15 12 C15 6 19.5 2 19.5 2 C19.5 2 24 6 24 12 Z" fill="#FFF8EC" stroke="#284237" stroke-width="1.5"/>
+  </g>
+
+  <!-- Novelo de crochê com fio solto -->
+  <g transform="translate(216 32) rotate(12 20 20)" opacity="0.68">
+    <circle cx="20" cy="20" r="13.5" fill="#CBE8C5" stroke="#284237" stroke-width="1.5"/>
+    <path d="M10 15 Q20 11 30 15 M9 21 Q20 25 31 21 M15 8 Q23 20 15 32" fill="none" stroke="#284237" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M31 26 Q42 30 38 38" fill="none" stroke="#FFF8EC" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Paleta de pintura pequena -->
+  <g transform="translate(92 152) rotate(-10 22 22)" opacity="0.7">
+    <path d="M22 4 C34 4 42 12 42 22 C42 29 36 33 30 32 C26 31 25 35 28 38 C29 41 25 43 20 42 C9 40 3 31 3 22 C3 11 11 4 22 4 Z" fill="#FFF8EC" stroke="#284237" stroke-width="1.6"/>
+    <circle cx="13" cy="17" r="2.8" fill="#FFE89E"/>
+    <circle cx="23" cy="12" r="2.8" fill="#A6D8F5"/>
+    <circle cx="31" cy="18" r="2.8" fill="#CBE8C5"/>
+    <circle cx="14" cy="28" r="2.8" fill="#F29CA4"/>
+  </g>
+
+  <!-- Patinha de gatinho -->
+  <g transform="translate(268 148) rotate(16 18 18)" opacity="0.68">
+    <ellipse cx="18" cy="23" rx="9" ry="7" fill="#FFF8EC" stroke="#284237" stroke-width="1.4"/>
+    <circle cx="9" cy="12" r="3" fill="#FFF8EC" stroke="#284237" stroke-width="1.3"/>
+    <circle cx="15" cy="8.5" r="3" fill="#FFF8EC" stroke="#284237" stroke-width="1.3"/>
+    <circle cx="21.5" cy="8.5" r="3" fill="#FFF8EC" stroke="#284237" stroke-width="1.3"/>
+    <circle cx="27.5" cy="12" r="3" fill="#FFF8EC" stroke="#284237" stroke-width="1.3"/>
+  </g>
+
+  <!-- Peixinho pastel -->
+  <g transform="translate(214 274) rotate(-10 22 18)" opacity="0.68">
+    <path d="M10 18 C17 9 30 9 37 18 C30 27 17 27 10 18 Z" fill="#A6D8F5" stroke="#284237" stroke-width="1.5"/>
+    <polygon points="10,18 3,12 3,24" fill="#FFE89E" stroke="#284237" stroke-width="1.4" stroke-linejoin="round"/>
+    <circle cx="30" cy="16" r="1.5" fill="#284237"/>
+  </g>
+
+  <!-- Concha delicada -->
+  <g transform="translate(38 256) rotate(10 18 18)" opacity="0.68">
+    <path d="M18 30 L12 30 L8 20 C6 12 12 6 18 6 C24 6 30 12 28 20 L24 30 Z" fill="#FFE89E" stroke="#284237" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M18 6 V29 M13 9 L16 29 M23 9 L20 29" stroke="#284237" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Coração creme, estrelas, ondinha e círculos -->
+  <path d="M174 114 C174 108 181 104 185 109 C189 104 196 108 196 114 C196 122 185 129 185 129 C185 129 174 122 174 114 Z" fill="#FFF8EC" stroke="#284237" stroke-width="1.4" opacity="0.68"/>
+  <path d="M134 42 L137 49 L144 52 L137 55 L134 62 L131 55 L124 52 L131 49 Z" fill="#FFE89E" stroke="#284237" stroke-width="1.2" opacity="0.72"/>
+  <path d="M316 254 L319 260 L325 263 L319 266 L316 272 L313 266 L307 263 L313 260 Z" fill="#CBE8C5" opacity="0.72"/>
+  <path d="M132 292 Q146 282 160 292 T188 292" fill="none" stroke="#FFF8EC" stroke-width="2.4" stroke-linecap="round" opacity="0.6"/>
+  <circle cx="48" cy="144" r="5" fill="none" stroke="#FFF8EC" stroke-width="2" opacity="0.6"/>
+  <circle cx="316" cy="84" r="4" fill="#FFE89E" opacity="0.68"/>
+  <circle cx="192" cy="214" r="4" fill="#A6D8F5" opacity="0.62"/>
+</svg>

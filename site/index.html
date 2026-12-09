@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10/12 — Nosso Presente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bungee&family=Caveat:wght@600;700&family=Space+Grotesk:wght@400;600;700&family=Syne:wght@700;800&family=VT323&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+  <!-- Controles minimalistas no canto (sem navbar!) -->
+  <div class="floating-tools" aria-label="Controles rápidos">
+    <button id="btn-sound" class="retro-btn retro-btn--sm retro-btn--rosa" type="button" aria-pressed="true">
+      🔊 SOM: ON
+    </button>
+    <button id="btn-confetti-global" class="retro-btn retro-btn--sm" type="button">
+      🎉 CONFETE
+    </button>
+  </div>
+
+  <!-- Medidor lateral estilo Deep Sea -->
+  <aside class="depth-rail" aria-label="Navegação por etapas">
+    <button class="depth-rail__item is-active" data-target="hero" data-label="01 • Início" type="button">01</button>
+    <button class="depth-rail__item" data-target="mural" data-label="02 • Polaroids" type="button">02</button>
+    <button class="depth-rail__item" data-target="wrapped" data-label="03 • Wrapped" type="button">03</button>
+    <button class="depth-rail__item" data-target="raspadinha" data-label="04 • Raspadinha" type="button">04</button>
+    <button class="depth-rail__item" data-target="jornada" data-label="05 • Jornada" type="button">05</button>
+    <button class="depth-rail__item" data-target="finale" data-label="06 • Carta" type="button">06</button>
+  </aside>
+
+  <!-- ATO 0: PORTAL DO PRESENTE -->
+  <section id="presente-gate" class="presente-gate" data-wallpaper="1" aria-label="Abrir presente">
+    <div class="gate-wallpaper-stack" aria-hidden="true">
+      <div class="gate-wallpaper-slide gate-wallpaper-slide--1">
+        <div class="gate-wallpaper-layer"></div>
+      </div>
+      <div class="gate-wallpaper-slide gate-wallpaper-slide--2">
+        <div class="gate-wallpaper-layer"></div>
+      </div>
+      <div class="gate-wallpaper-slide gate-wallpaper-slide--3">
+        <div class="gate-wallpaper-layer"></div>
+      </div>
+      <div class="gate-wallpaper-slide gate-wallpaper-slide--4">
+        <div class="gate-wallpaper-layer"></div>
+      </div>
+    </div>
+    <div id="wallpaper-toast" class="wallpaper-toast" aria-live="polite"></div>
+
+    <!-- Nota Adesiva estilo Windows no fundo da área de trabalho (aparece ao minimizar o presente) -->
+    <aside id="desktop-sticky-note" class="sticky-note" aria-label="Contagem regressiva para o próximo 10/12">
+      <div class="sticky-note__top">
+        <span class="sticky-note__title">
+          <img class="inline-icon" src="assets/icones/pin-retro.svg" alt="" draggable="false" />
+          <span>PRÓXIMO 10/12</span>
+        </span>
+        <span class="sticky-note__pin" aria-hidden="true">•••</span>
+      </div>
+      <div class="sticky-note__body">
+        <div id="sticky-target-label" class="sticky-note__target">Contagem para o próximo aniversário já rolando hein 10/12/2027</div>
+        <div id="sticky-countdown" class="sticky-countdown">
+          <div class="sticky-countdown__cell">
+            <strong id="cd-days">000</strong>
+            <span>dias</span>
+          </div>
+          <div class="sticky-countdown__cell">
+            <strong id="cd-hours">00</strong>
+            <span>hrs</span>
+          </div>
+          <div class="sticky-countdown__cell">
+            <strong id="cd-mins">00</strong>
+            <span>min</span>
+          </div>
+          <div class="sticky-countdown__cell">
+            <strong id="cd-secs">00</strong>
+            <span>seg</span>
+          </div>
+        </div>
+        <p class="sticky-note__foot">
+          <span>Contando cada segundo até o próximo aniversário</span>
+          <img class="inline-icon" src="assets/icones/coracao-musgo.svg" alt="" draggable="false" />
+        </p>
+      </div>
+    </aside>
+    <div
+      class="retro-window presente-card"
+      data-win-id="presente"
+      data-win-icon="🎁"
+      data-win-label="Presente"
+    >
+      <div class="retro-window__bar">
+        <span id="presente-window-title">PRESENTE_SECRETO.EXE</span>
+        <div class="retro-window__controls">
+          <button class="win-ctrl-btn win-ctrl-btn--min" type="button" data-win-action="minimize" title="Minimizar" aria-label="Minimizar">
+            <img src="assets/icones/ctrl-min.svg" alt="" draggable="false" />
+          </button>
+          <button class="win-ctrl-btn win-ctrl-btn--max" type="button" data-win-action="maximize" title="Maximizar" aria-label="Maximizar">
+            <img src="assets/icones/ctrl-max.svg" alt="" draggable="false" />
+          </button>
+          <button class="win-ctrl-btn win-ctrl-btn--close" type="button" data-win-action="close" title="Fechar" aria-label="Fechar">
+            <img src="assets/icones/ctrl-close.svg" alt="" draggable="false" />
+          </button>
+        </div>
+      </div>
+      <div class="retro-window__body">
+        <div id="presente-selo" class="presente-selo">FELIZ ANIVERSÁRIO DE NAMORO AMOREEECOOO - 10 / 12</div>
+        <h1 id="presente-chamada" class="presente-chamada">CHEGOU UM PRESENTE MUUUUY ESPECIAL</h1>
+        <p id="presente-sub" class="presente-sub">
+          Clique várias vezes na caixa de presente para abrir ele
+        </p>
+
+        <div id="gift-stage" class="gift-stage">
+          <button id="gift-box" class="gift-box" data-tear="0" type="button" aria-label="Clique para abrir o presente">
+            <svg class="gift-svg" viewBox="0 0 260 250" aria-hidden="true">
+              <defs>
+                <radialGradient id="giftFloorShadow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#141B29" stop-opacity="0.38" />
+                  <stop offset="100%" stop-color="#141B29" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="giftInnerBox" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#183426" />
+                  <stop offset="60%" stop-color="#294A35" />
+                  <stop offset="100%" stop-color="#0E172E" />
+                </linearGradient>
+                <linearGradient id="giftWrapGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FFE6EE" />
+                  <stop offset="45%" stop-color="#FFD6E2" />
+                  <stop offset="100%" stop-color="#F29CB8" />
+                </linearGradient>
+                <linearGradient id="giftWrapSide" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F29CB8" />
+                  <stop offset="100%" stop-color="#D97296" />
+                </linearGradient>
+                <linearGradient id="giftLidGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FF5C6A" />
+                  <stop offset="50%" stop-color="#E63946" />
+                  <stop offset="100%" stop-color="#B82330" />
+                </linearGradient>
+                <linearGradient id="giftRibbonGold" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#F2C85B" />
+                  <stop offset="45%" stop-color="#FFF2B8" />
+                  <stop offset="100%" stop-color="#E5B242" />
+                </linearGradient>
+                <radialGradient id="giftMagicGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FFFDF0" stop-opacity="0.98" />
+                  <stop offset="45%" stop-color="#FFE89E" stop-opacity="0.82" />
+                  <stop offset="100%" stop-color="#FFE89E" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Sombra realista no chão -->
+              <ellipse cx="132" cy="228" rx="92" ry="15" fill="url(#giftFloorShadow)" />
+
+              <!-- Brilho mágico interno (aparece no 4/5 e explode no 5/5) -->
+              <g class="gift-magic-glow">
+                <ellipse cx="130" cy="108" rx="98" ry="52" fill="url(#giftMagicGlow)" />
+                <polygon points="56,96 105,112 42,60" fill="#FFE89E" opacity="0.7" />
+                <polygon points="130,96 144,34 116,34" fill="#FFF8EC" opacity="0.8" />
+                <polygon points="204,96 155,112 218,60" fill="#FFE89E" opacity="0.7" />
+              </g>
+
+              <!-- Caixa interna rígida (revelada conforme o papel rasga) -->
+              <g class="gift-inner-core">
+                <rect x="44" y="102" width="144" height="118" rx="10" fill="url(#giftInnerBox)" stroke="#141B29" stroke-width="3.5" />
+                <polygon points="188,102 216,88 216,204 188,220" fill="#102218" stroke="#141B29" stroke-width="3.5" stroke-linejoin="round" />
+                <ellipse cx="122" cy="158" rx="44" ry="34" fill="url(#giftMagicGlow)" opacity="0.45" />
+                <text x="116" y="166" font-size="28" text-anchor="middle" opacity="0.9">✨</text>
+              </g>
+
+              <!-- Camada do papel de embrulho na base -->
+              <g class="gift-wrap-body">
+                <!-- Frente do embrulho -->
+                <rect x="44" y="102" width="144" height="118" rx="10" fill="url(#giftWrapGrad)" stroke="#141B29" stroke-width="3.5" />
+                <!-- Lateral direita 3D do embrulho -->
+                <polygon points="188,102 216,88 216,204 188,220" fill="url(#giftWrapSide)" stroke="#141B29" stroke-width="3.5" stroke-linejoin="round" />
+                <!-- Brilho acetinado na frente -->
+                <polygon points="54,112 86,112 64,212 48,212" fill="#FFFFFF" opacity="0.28" />
+                <!-- Fita dourada vertical + horizontal -->
+                <rect x="103" y="102" width="26" height="118" fill="url(#giftRibbonGold)" stroke="#141B29" stroke-width="3" />
+                <rect x="44" y="150" width="144" height="22" fill="url(#giftLidGrad)" stroke="#141B29" stroke-width="3" />
+                <polygon points="188,150 216,136 216,158 188,172" fill="#B82330" stroke="#141B29" stroke-width="3" stroke-linejoin="round" />
+                <!-- Cruzamento de fita com brilho -->
+                <rect x="103" y="148" width="26" height="26" fill="url(#giftRibbonGold)" stroke="#141B29" stroke-width="3" />
+              </g>
+
+              <!-- Rasgo 1 (1/5): Canto superior direito rasgando + aba branca dobrada -->
+              <g class="gift-tear gift-tear-1">
+                <polygon points="154,102 188,102 210,92 204,132 174,142 162,126" fill="url(#giftInnerBox)" stroke="#141B29" stroke-width="2.5" stroke-linejoin="round" />
+                <polygon points="154,102 162,126 174,142 146,128" fill="#FFFDF9" stroke="#141B29" stroke-width="2.5" stroke-linejoin="round" />
+                <polygon points="204,132 216,126 214,144 196,146" fill="#FFFDF9" stroke="#141B29" stroke-width="2.5" stroke-linejoin="round" />
+              </g>
+
+              <!-- Rasgo 2 (2/5): Rasgo grande na lateral esquerda + fita cedendo -->
+              <g class="gift-tear gift-tear-2">
+                <polygon points="44,124 88,136 74,158 94,178 58,196 44,186" fill="url(#giftInnerBox)" stroke="#141B29" stroke-width="2.5" stroke-linejoin="round" />
+                <polygon points="88,136 102,148 86,164 74,158" fill="#FFFDF9" stroke="#141B29" stroke-width="2.5" stroke-linejoin="round" />
+                <polygon points="58,196 94,178 86,204 52,208" fill="#FFFDF9" stroke="#141B29" stroke-width="2.5" stroke-linejoin="round" />
+              </g>
+
+              <!-- Rasgo 3 (3/5): Rasgo profundo no centro/frente + tiras de fita arrebentada -->
+              <g class="gift-tear gift-tear-3">
+                <polygon points="84,116 148,118 164,156 138,198 92,194 78,158" fill="url(#giftInnerBox)" stroke="#141B29" stroke-width="3" stroke-linejoin="round" />
+                <ellipse cx="122" cy="158" rx="34" ry="26" fill="url(#giftMagicGlow)" opacity="0.65" />
+                <polygon points="78,158 92,194 68,184" fill="#FFFDF9" stroke="#141B29" stroke-width="2.5" stroke-linejoin="round" />
+                <polygon points="148,118 164,156 176,138" fill="#FFFDF9" stroke="#141B29" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M104 142 Q122 132 134 146" fill="none" stroke="#FFE89E" stroke-width="4" stroke-linecap="round" />
+              </g>
+
+              <!-- Rasgo 4 (4/5): Embrulho quase todo aberto + luz intensa -->
+              <g class="gift-tear gift-tear-4">
+                <polygon points="54,108 180,108 184,210 52,210" fill="url(#giftInnerBox)" stroke="#141B29" stroke-width="3" />
+                <ellipse cx="118" cy="156" rx="58" ry="44" fill="url(#giftMagicGlow)" />
+                <polygon points="44,108 64,126 52,208 44,214" fill="#FFFDF9" stroke="#141B29" stroke-width="2.5" />
+                <polygon points="188,104 170,126 176,208 188,216" fill="#FFFDF9" stroke="#141B29" stroke-width="2.5" />
+                <text x="118" y="166" font-size="38" text-anchor="middle">✨</text>
+              </g>
+
+              <!-- Tampa + Laço Volumoso Realista -->
+              <g class="gift-lid-group">
+                <!-- Sombra da tampa sobre a caixa -->
+                <rect x="44" y="102" width="144" height="9" fill="#141B29" opacity="0.22" />
+                <!-- Tampa frente -->
+                <rect x="34" y="68" width="164" height="36" rx="9" fill="url(#giftLidGrad)" stroke="#141B29" stroke-width="3.5" />
+                <!-- Tampa topo/lateral 3D -->
+                <polygon points="34,70 64,54 224,54 198,70" fill="#FF707D" stroke="#141B29" stroke-width="3.5" stroke-linejoin="round" />
+                <polygon points="198,70 224,54 224,88 198,104" fill="#B82330" stroke="#141B29" stroke-width="3.5" stroke-linejoin="round" />
+                <!-- Fita dourada da tampa -->
+                <rect x="103" y="68" width="26" height="36" fill="url(#giftRibbonGold)" stroke="#141B29" stroke-width="3" />
+                <polygon points="103,68 128,54 154,54 129,68" fill="#FFF2B8" stroke="#141B29" stroke-width="3" stroke-linejoin="round" />
+
+                <!-- Laço de cetim realista com voltas e pontas -->
+                <g class="gift-bow-group">
+                  <!-- Pontas caídas do laço -->
+                  <path d="M116 58 Q90 74 78 90 L94 94 Q108 78 120 62 Z" fill="url(#giftRibbonGold)" stroke="#141B29" stroke-width="3" stroke-linejoin="round" />
+                  <path d="M132 58 Q158 74 170 90 L154 94 Q140 78 128 62 Z" fill="url(#giftRibbonGold)" stroke="#141B29" stroke-width="3" stroke-linejoin="round" />
+                  <!-- Alças traseiras -->
+                  <path d="M124 56 C96 20 60 28 74 56 C82 70 108 66 124 58 Z" fill="#E5B242" stroke="#141B29" stroke-width="3" />
+                  <path d="M128 56 C156 20 192 28 178 56 C170 70 144 66 128 58 Z" fill="#E5B242" stroke="#141B29" stroke-width="3" />
+                  <!-- Alças frontais volumosas -->
+                  <path d="M124 58 C102 26 70 36 82 58 C90 68 110 64 124 58 Z" fill="#FFF2B8" stroke="#141B29" stroke-width="3" />
+                  <path d="M128 58 C150 26 182 36 170 58 C162 68 142 64 128 58 Z" fill="#FFF2B8" stroke="#141B29" stroke-width="3" />
+                  <!-- Nó central -->
+                  <rect x="115" y="45" width="22" height="20" rx="7" fill="url(#giftRibbonGold)" stroke="#141B29" stroke-width="3" />
+                </g>
+              </g>
+            </svg>
+          </button>
+        </div>
+
+        <div id="presente-status" class="presente-status" aria-live="polite">
+          Clica em miim! Eu sou um presente só seu(0/5)
+        </div>
+        <div id="presente-progress" class="retro-progress" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIÊNCIA PRINCIPAL -->
+  <main id="main-content">
+    <!-- ATO 1: HERO DE CHEGADA -->
+    <section id="hero" class="act-section act-hero pattern-memphis" data-act="hero">
+      <div id="stickers-hero" class="sticker-layer"></div>
+      <div class="act-inner hero-layout">
+        <div id="hero-date-badge" class="hero-date-badge">10 DE DEZEMBRO</div>
+        <h2 id="hero-title" class="hero-title">FELIZ 10/12!</h2>
+
+        <div
+          class="retro-window hero-window"
+          data-win-id="hero"
+          data-win-icon="💖"
+          data-win-label="Nosso Amor"
+        >
+          <div class="retro-window__bar retro-window__bar--azul">
+            <span id="hero-window-title">STATUS: COMEMORANDO NOSSO AMOR</span>
+            <div class="retro-window__controls">
+              <button class="win-ctrl-btn" type="button" data-win-action="minimize" title="Minimizar" aria-label="Minimizar">_</button>
+              <button class="win-ctrl-btn" type="button" data-win-action="maximize" title="Maximizar" aria-label="Maximizar">□</button>
+              <button class="win-ctrl-btn win-ctrl-btn--close" type="button" data-win-action="close" title="Fechar" aria-label="Fechar">×</button>
+            </div>
+          </div>
+          <div class="retro-window__body">
+            <p id="hero-subtitle" class="hero-subtitle"></p>
+          </div>
+        </div>
+
+        <div id="hero-badges" class="hero-badges"></div>
+        <div class="scroll-cue">▼ DESLIZE DEVAGAR PARA VIVER A HISTÓRIA ▼</div>
+      </div>
+    </section>
+
+    <!-- ATO 2: MURAL DE POLAROIDS ARRASTÁVEIS -->
+    <section id="mural" class="act-section act-mural pattern-grid" data-act="mural">
+      <div id="stickers-mural" class="sticker-layer"></div>
+      <div class="act-inner">
+        <div class="section-header">
+          <span class="section-pill">ATO 02 • SCRAPBOOK INTERATIVO</span>
+          <h2 class="section-title">NOSSO MURAL DE POLAROIDS</h2>
+          <p class="section-subtitle">
+            Arraste as fotos pela tela, jogue as figurinhas pro lado e clique em <strong>Virar ↻</strong> (ou dê duplo clique) para ler o recado escondido atrás!
+          </p>
+        </div>
+
+        <div class="mural-toolbar">
+          <button id="btn-organize" class="retro-btn retro-btn--verde" type="button">📐 Organizar Mural</button>
+          <button id="btn-mess" class="retro-btn retro-btn--rosa" type="button">🌪️ Bagunçar Tudo</button>
+          <button id="btn-mural-confetti" class="retro-btn retro-btn--azul" type="button">✨ Chuva de Confete</button>
+        </div>
+
+        <div id="mural-stage" class="mural-stage"></div>
+      </div>
+    </section>
+
+    <!-- ATO 3: NOSSO WRAPPED -->
+    <section id="wrapped" class="act-section act-wrapped pattern-dots" data-act="wrapped">
+      <div class="wrapped-blob wrapped-blob--1" aria-hidden="true"></div>
+      <div class="wrapped-blob wrapped-blob--2" aria-hidden="true"></div>
+      <div id="stickers-wrapped" class="sticker-layer"></div>
+
+      <div class="act-inner">
+        <div class="section-header">
+          <span class="section-pill">ATO 03 • ESTATÍSTICAS DO CASAL</span>
+          <h2 id="wrapped-title" class="section-title">NOSSO WRAPPED</h2>
+          <p id="wrapped-subtitle" class="section-subtitle"></p>
+        </div>
+
+        <div id="wrapped-grid" class="wrapped-grid"></div>
+
+        <div
+          class="retro-window sorteador-window"
+          data-win-id="sorteador"
+          data-win-icon="🎲"
+          data-win-label="Motivos"
+        >
+          <div class="retro-window__bar retro-window__bar--rosa">
+            <span>GERADOR_DE_MOTIVOS_90S.BAT</span>
+            <div class="retro-window__controls">
+              <button class="win-ctrl-btn" type="button" data-win-action="minimize" title="Minimizar" aria-label="Minimizar">_</button>
+              <button class="win-ctrl-btn" type="button" data-win-action="maximize" title="Maximizar" aria-label="Maximizar">□</button>
+              <button class="win-ctrl-btn win-ctrl-btn--close" type="button" data-win-action="close" title="Fechar" aria-label="Fechar">×</button>
+            </div>
+          </div>
+          <div class="retro-window__body sorteador-box">
+            <div id="sorteador-output" class="sorteador-output">
+              Clique no botão abaixo para sortear um motivo aleatório de por que eu te amo!
+            </div>
+            <button id="btn-sortear" class="retro-btn retro-btn--verde" type="button">
+              🎲 Sortear Motivo Agora
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ATO 4: RASPADINHA DO PRÊMIO MAIOR -->
+    <section id="raspadinha" class="act-section act-raspadinha pattern-dots" data-act="raspadinha">
+      <div id="stickers-raspadinha" class="sticker-layer"></div>
+      <div class="act-inner">
+        <div class="section-header">
+          <span class="section-pill">ATO 04 • RASPADINHA DA SORTE</span>
+          <h2 id="raspadinha-title" class="section-title">RASPADINHA DO PRÊMIO MAIOR</h2>
+          <p id="raspadinha-subtitle" class="section-subtitle"></p>
+        </div>
+
+        <div
+          class="retro-window raspadinha-window"
+          data-win-id="raspadinha"
+          data-win-icon="🎟️"
+          data-win-label="Raspadinha"
+        >
+          <div class="retro-window__bar">
+            <span id="raspadinha-window-title">RASPADINHA_DA_SORTE.EXE</span>
+            <div class="retro-window__controls">
+              <button class="win-ctrl-btn" type="button" data-win-action="minimize" title="Minimizar" aria-label="Minimizar">_</button>
+              <button class="win-ctrl-btn" type="button" data-win-action="maximize" title="Maximizar" aria-label="Maximizar">□</button>
+              <button class="win-ctrl-btn win-ctrl-btn--close" type="button" data-win-action="close" title="Fechar" aria-label="Fechar">×</button>
+            </div>
+          </div>
+          <div class="retro-window__body">
+            <div id="raspadinha-fichas" class="raspadinha-fichas" aria-live="polite"></div>
+
+            <div class="scratch-card-wrap">
+              <div id="scratch-card" class="scratch-card">
+                <div class="scratch-prize">
+                  <span id="raspadinha-premio-badge" class="raspadinha-premio__badge"></span>
+                  <img id="raspadinha-premio-foto" class="raspadinha-premio__foto" src="" alt="" />
+                  <h3 id="raspadinha-premio-titulo" class="raspadinha-premio__titulo"></h3>
+                  <p id="raspadinha-premio-desc" class="raspadinha-premio__desc"></p>
+                </div>
+                <canvas id="scratch-canvas" class="scratch-canvas" aria-label="Área raspável do bilhete"></canvas>
+              </div>
+            </div>
+
+            <div class="raspadinha-controls">
+              <div id="raspadinha-status" class="raspadinha-status" aria-live="polite">
+                Passe o dedo ou mouse para raspar! (0%)
+              </div>
+              <div class="raspadinha-actions">
+                <button id="btn-scratch-reveal" class="retro-btn retro-btn--azul" type="button">
+                  ✨ Revelar Tudo
+                </button>
+                <button id="btn-scratch-next" class="retro-btn retro-btn--verde" type="button" hidden>
+                  🎲 Próxima Tentativa
+                </button>
+              </div>
+            </div>
+
+            <div id="raspadinha-historico" class="raspadinha-historico" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ATO 5: JORNADA NO SCROLL -->
+    <section id="jornada" class="act-section act-jornada pattern-stripes" data-act="jornada">
+      <div id="stickers-jornada" class="sticker-layer"></div>
+      <div class="act-inner">
+        <div class="section-header">
+          <span class="section-pill">ATO 05 • MERGULHO NAS MEMÓRIAS</span>
+          <h2 class="section-title">NOSSA JORNADA NO TEMPO</h2>
+          <p class="section-subtitle">
+            Cada etapa guarda um pedacinho de como chegamos até esse 10/12.
+          </p>
+        </div>
+
+        <div class="timeline-wrapper">
+          <div class="timeline-track" aria-hidden="true">
+            <div id="timeline-progress" class="timeline-progress-line"></div>
+          </div>
+          <div id="jornada-list" class="jornada-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ATO 6: GRAND FINALE + CARTA + MODO CARIMBO -->
+    <section id="finale" class="act-section act-finale pattern-stars" data-act="finale">
+      <div id="stickers-finale" class="sticker-layer"></div>
+      <div class="act-inner">
+        <div class="section-header">
+          <span class="section-pill">ATO 06 • GRAND FINALE</span>
+          <h2 class="section-title">PARA SEMPRE NÓS DOIS</h2>
+          <p class="section-subtitle">
+            Leia a carta, estoure fogos ou ative o <strong>Modo Carimbo</strong> para colar figurinhas por toda a tela!
+          </p>
+        </div>
+
+        <div
+          class="retro-window carta-window"
+          data-win-id="carta"
+          data-win-icon="💌"
+          data-win-label="Carta 10/12"
+        >
+          <div class="retro-window__bar">
+            <span id="carta-window-title">CARTA_10_12.TXT</span>
+            <div class="retro-window__controls">
+              <button class="win-ctrl-btn" type="button" data-win-action="minimize" title="Minimizar" aria-label="Minimizar">_</button>
+              <button class="win-ctrl-btn" type="button" data-win-action="maximize" title="Maximizar" aria-label="Maximizar">□</button>
+              <button class="win-ctrl-btn win-ctrl-btn--close" type="button" data-win-action="close" title="Fechar" aria-label="Fechar">×</button>
+            </div>
+          </div>
+          <div class="retro-window__body">
+            <h3 id="carta-title" class="carta-title"></h3>
+            <div id="carta-paragraphs" class="carta-paragraphs"></div>
+            <p id="carta-assinatura" class="carta-assinatura"></p>
+
+            <div class="finale-actions">
+              <button id="btn-fireworks" class="retro-btn retro-btn--vermelho" type="button">
+                🎆 Estourar Fogos
+              </button>
+              <button id="btn-stamp-mode" class="retro-btn retro-btn--azul" type="button" aria-pressed="false">
+                🌟 Modo Carimbo: OFF
+              </button>
+              <button id="btn-replay-gift" class="retro-btn retro-btn--rosa" type="button">
+                🎁 Abrir Presente de Novo
+              </button>
+            </div>
+            <div id="stamp-hint" class="stamp-hint" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BARRA DE TAREFAS ESTILO WINDOWS (aparece ao minimizar/fechar janelas) -->
+  <div id="win-taskbar" class="win-taskbar" aria-label="Barra de tarefas" aria-hidden="true">
+    <div id="taskbar-start" class="taskbar-start">
+      <img class="taskbar-icon-img" src="assets/icones/win-start.svg" alt="" draggable="false" />
+      <span>Iniciar</span>
+    </div>
+    <div id="taskbar-apps" class="taskbar-apps"></div>
+    <div class="taskbar-tray">
+      <button id="taskbar-sound" class="taskbar-sound" type="button" title="Ligar/Desligar som" aria-label="Alternar som" aria-pressed="true">
+        <img id="taskbar-sound-img" class="taskbar-icon-img" src="assets/icones/som-on.svg" alt="" draggable="false" />
+      </button>
+      <div class="taskbar-datetime">
+        <span id="taskbar-clock" class="taskbar-clock">00:00</span>
+        <span id="taskbar-date" class="taskbar-date">00/00/0000</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

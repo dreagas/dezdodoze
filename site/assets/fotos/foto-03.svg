@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#162955"/>
+      <stop offset="100%" stop-color="#A6D8F5"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#g3)"/>
+  <circle cx="120" cy="110" r="46" fill="#FFE89E" opacity="0.45"/>
+  <circle cx="490" cy="490" r="64" fill="#FFD6E2" opacity="0.35"/>
+  <circle cx="300" cy="240" r="112" fill="#FFF8EC" stroke="#141B29" stroke-width="10"/>
+  <text x="300" y="270" font-size="92" text-anchor="middle">🌊</text>
+  <rect x="105" y="395" width="390" height="84" rx="16" fill="#141B29"/>
+  <text x="300" y="449" font-family="sans-serif" font-weight="900" font-size="34" fill="#A6D8F5" text-anchor="middle">FOTO 03 • TROCAR</text>
+</svg>

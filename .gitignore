@@ -1,0 +1,17 @@
+# === PRIVACIDADE: NUNCA VERSIONAR DADOS DE MEMÓRIAS NEM A EXTRAÇÃO ===
+extracao/
+*.txt
+!README.txt
+dados/
+saida/
+cache/
+*.jsonl
+memorias.json
+memorias-revisao.md
+
+# Node / Sistema / Ferramentas de diagnóstico
+node_modules/
+ferramentas/
+.DS_Store
+Thumbs.db
+*.log

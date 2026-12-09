@@ -1,0 +1,97 @@
+/* ==========================================================================
+   PALETA DE CORES & FONTES — DEZDODOZE (10/12)
+   Altere qualquer cor ou fonte aqui para mudar o visual do site inteiro!
+   ========================================================================== */
+
+/* Fontes extras disponíveis em site/assets/fonts/ para aplicar ao vivo:
+   'Homebase', 'Homebase3D', 'VintageCharge', 'WhatIWantForChristmas', 'Hundergad' */
+
+@font-face {
+  font-family: 'Homebase';
+  src: url('assets/fonts/homebase.ttf') format('truetype');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Homebase3D';
+  src: url('assets/fonts/homebase3d.ttf') format('truetype');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'VintageCharge';
+  src: url('assets/fonts/VintageCharge-Regular.ttf') format('truetype');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'WhatIWantForChristmas';
+  src: url('assets/fonts/WhatIWantForChristmas.ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Hundergad';
+  src: url('assets/fonts/HundergadDemo.ttf') format('truetype');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* --- Cores Protagonistas (Verde Musgo favorito da Gabi + Tons da História) --- */
+  --cor-verde-musgo: #556B2F;
+  --cor-verde-musgo-claro: #748E44;
+  --cor-verde-escuro: #183426;
+  --cor-verde-marinho: #2A8C7A;
+  --cor-verde-pastel: #CBE8C5;
+
+  /* --- Azuis (Profundidade estilo Deep Sea + Contraste Retrô) --- */
+  --cor-azul-marinho: #162955;
+  --cor-azul-escuro: #0E172E;
+  --cor-azul-pastel: #A6D8F5;
+
+  /* --- Vermelhos, Rosas & Pastéis Vibrantes (Vibe Poppi + Wrapped + Comemoração) --- */
+  --cor-vermelho-pop: #E63946;
+  --cor-rosa-leve: #FFD6E2;
+  --cor-rosa-pop: #FF7BA3;
+  --cor-amarelo-pastel: #FFE89E;
+  --cor-creme-retro: #FFF8EC;
+
+  /* --- Cores de Contraste, Bordas & Sombras Anos 80/90 (Estilo Poolsuite) --- */
+  --cor-tinta: #141B29;
+  --cor-branco: #FFFFFF;
+  --borda-fina: 2px solid var(--cor-tinta);
+  --borda-grossa: 3px solid var(--cor-tinta);
+  --sombra-dura-sm: 4px 4px 0px var(--cor-tinta);
+  --sombra-dura: 6px 6px 0px var(--cor-tinta);
+  --sombra-dura-lg: 10px 10px 0px var(--cor-tinta);
+
+  /* --- Fundos por Capítulo (cada seção muda de energia ao deslizar) --- */
+  --bg-presente: var(--cor-verde-musgo);
+  --bg-cap1: var(--cor-rosa-leve);            /* Ato 1: Hero / Chegada */
+  --bg-cap2: var(--cor-verde-pastel);         /* Ato 2: Mural de Polaroids */
+  --bg-cap3: var(--cor-azul-marinho);         /* Ato 3: Nosso Wrapped */
+  --bg-cap-raspadinha: var(--cor-verde-escuro); /* Ato 4: Raspadinha */
+  --bg-cap4: var(--cor-creme-retro);          /* Ato 5: Jornada no Scroll */
+  --bg-cap5: var(--cor-azul-escuro);          /* Ato 6: Grand Finale & Carimbo */
+
+  /* --- Tipografia Original (Bungee, Syne, Space Grotesk, VT323, Caveat) --- */
+  --fonte-titulo: 'Bungee', cursive;
+  --fonte-titulo-3d: 'Bungee', cursive;
+  --fonte-display: 'Syne', sans-serif;
+  --fonte-festa: 'Caveat', cursive;
+  --fonte-decorativa: 'Bungee', cursive;
+  --fonte-editorial: 'Space Grotesk', sans-serif;
+  --fonte-corpo: 'Space Grotesk', sans-serif;
+  --fonte-retro: 'VT323', monospace;
+  --fonte-mao: 'Caveat', cursive;
+}

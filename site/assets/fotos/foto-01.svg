@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+  <defs>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#556B2F"/>
+      <stop offset="100%" stop-color="#CBE8C5"/>
+    </linearGradient>
+    <pattern id="dots1" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="3" fill="#FFF8EC" opacity="0.28"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="600" fill="url(#g1)"/>
+  <rect width="600" height="600" fill="url(#dots1)"/>
+  <rect x="44" y="44" width="512" height="512" rx="28" fill="none" stroke="#141B29" stroke-width="8" stroke-dasharray="18 12"/>
+  <circle cx="300" cy="240" r="112" fill="#FFF8EC" stroke="#141B29" stroke-width="10"/>
+  <text x="300" y="270" font-size="92" text-anchor="middle">📸</text>
+  <rect x="105" y="395" width="390" height="84" rx="16" fill="#141B29"/>
+  <text x="300" y="449" font-family="sans-serif" font-weight="900" font-size="34" fill="#FFE89E" text-anchor="middle">FOTO 01 • TROCAR</text>
+</svg>
