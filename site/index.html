@@ -14,6 +14,11 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="locked">
+  <!-- Ponteiro Animado Customizado (Magic UI Pointer) -->
+  <div id="custom-pointer" class="custom-pointer" aria-hidden="true">
+    <img id="custom-pointer-img" src="assets/icones/pointer-custom.svg" alt="" draggable="false" />
+  </div>
+
   <!-- Controles minimalistas no canto (sem navbar!) -->
   <div class="floating-tools" aria-label="Controles rápidos">
     <button id="btn-sound" class="retro-btn retro-btn--sm retro-btn--rosa" type="button" aria-pressed="true">
@@ -263,11 +268,18 @@
   <!-- EXPERIÊNCIA PRINCIPAL -->
   <main id="main-content">
     <!-- ATO 1: HERO DE CHEGADA -->
-    <section id="hero" class="act-section act-hero pattern-memphis" data-act="hero">
+    <section id="hero" class="act-section act-hero" data-act="hero">
+      <canvas id="hero-cloud-canvas" class="hero-cloud-canvas" aria-hidden="true"></canvas>
       <div id="stickers-hero" class="sticker-layer"></div>
       <div class="act-inner hero-layout">
         <div id="hero-date-badge" class="hero-date-badge">10 DE DEZEMBRO</div>
-        <h2 id="hero-title" class="hero-title">FELIZ 10/12!</h2>
+        <h2 id="hero-title" class="hero-title">
+          FELIZ ANIVERSÁRIO DE NAMORO MOOOMOOOXIN!<br />
+          FELIZ 10/12
+          <span class="hero-cat-nested split-ignore">
+            <img src="assets/icones/gatinho-feliz.svg" alt="Gatinho feliz" draggable="false" />
+          </span>
+        </h2>
 
         <div
           class="retro-window hero-window"
@@ -278,9 +290,15 @@
           <div class="retro-window__bar retro-window__bar--azul">
             <span id="hero-window-title">STATUS: COMEMORANDO NOSSO AMOR</span>
             <div class="retro-window__controls">
-              <button class="win-ctrl-btn" type="button" data-win-action="minimize" title="Minimizar" aria-label="Minimizar">_</button>
-              <button class="win-ctrl-btn" type="button" data-win-action="maximize" title="Maximizar" aria-label="Maximizar">□</button>
-              <button class="win-ctrl-btn win-ctrl-btn--close" type="button" data-win-action="close" title="Fechar" aria-label="Fechar">×</button>
+              <button class="win-ctrl-btn win-ctrl-btn--min" type="button" data-win-action="minimize" title="Minimizar" aria-label="Minimizar">
+                <img src="assets/icones/ctrl-min.svg" alt="" draggable="false" />
+              </button>
+              <button class="win-ctrl-btn win-ctrl-btn--max" type="button" data-win-action="maximize" title="Maximizar" aria-label="Maximizar">
+                <img src="assets/icones/ctrl-max.svg" alt="" draggable="false" />
+              </button>
+              <button class="win-ctrl-btn win-ctrl-btn--close" type="button" data-win-action="close" title="Fechar" aria-label="Fechar">
+                <img src="assets/icones/ctrl-close.svg" alt="" draggable="false" />
+              </button>
             </div>
           </div>
           <div class="retro-window__body">
@@ -288,13 +306,32 @@
           </div>
         </div>
 
-        <div id="hero-badges" class="hero-badges"></div>
-        <div class="scroll-cue">▼ DESLIZE DEVAGAR PARA VIVER A HISTÓRIA ▼</div>
+        <div class="scroll-cue">Deslize para ver mais da nossa história</div>
       </div>
     </section>
 
     <!-- ATO 2: MURAL DE POLAROIDS ARRASTÁVEIS -->
-    <section id="mural" class="act-section act-mural pattern-grid" data-act="mural">
+    <section id="mural" class="act-section act-mural" data-act="mural">
+      <div class="section-scrap-edge" data-parallax-dir="1" aria-hidden="true">
+        <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+          <path d="M0,36 C180,6 360,64 540,34 C720,4 900,64 1080,34 C1260,6 1350,52 1440,32 L1440,72 L0,72 Z" style="fill: var(--bg-cap2);" />
+          <path d="M0,36 C180,6 360,64 540,34 C720,4 900,64 1080,34 C1260,6 1350,52 1440,32" stroke="var(--cor-tinta)" stroke-width="4" fill="none" stroke-linecap="round" />
+        </svg>
+      </div>
+      <div class="retro-marquee retro-marquee--amarelo" data-marquee-dir="-1" aria-hidden="true">
+        <div class="retro-marquee__track">
+          <span>10/12 ★ NOSSO MURAL DE POLAROIDS ★ VERDE MUSGO ★ MEMÓRIAS REAIS ★</span>
+          <span>10/12 ★ NOSSO MURAL DE POLAROIDS ★ VERDE MUSGO ★ MEMÓRIAS REAIS ★</span>
+          <span>10/12 ★ NOSSO MURAL DE POLAROIDS ★ VERDE MUSGO ★ MEMÓRIAS REAIS ★</span>
+          <span>10/12 ★ NOSSO MURAL DE POLAROIDS ★ VERDE MUSGO ★ MEMÓRIAS REAIS ★</span>
+        </div>
+      </div>
+      <div class="retro-grid" aria-hidden="true">
+        <div class="retro-grid__plane">
+          <div class="retro-grid__lines"></div>
+        </div>
+        <div class="retro-grid__fade"></div>
+      </div>
       <div id="stickers-mural" class="sticker-layer"></div>
       <div class="act-inner">
         <div class="section-header">
@@ -317,8 +354,24 @@
 
     <!-- ATO 3: NOSSO WRAPPED -->
     <section id="wrapped" class="act-section act-wrapped pattern-dots" data-act="wrapped">
-      <div class="wrapped-blob wrapped-blob--1" aria-hidden="true"></div>
-      <div class="wrapped-blob wrapped-blob--2" aria-hidden="true"></div>
+      <div class="section-scrap-edge" data-parallax-dir="-1" aria-hidden="true">
+        <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+          <path d="M0,38 L48,20 L102,44 L158,18 L215,40 L276,14 L334,46 L396,22 L456,42 L520,16 L584,48 L646,20 L712,44 L778,14 L842,46 L904,22 L968,42 L1032,16 L1096,46 L1162,18 L1228,44 L1292,20 L1356,42 L1412,18 L1440,34 L1440,72 L0,72 Z" style="fill: var(--bg-cap3);" />
+          <path d="M0,38 L48,20 L102,44 L158,18 L215,40 L276,14 L334,46 L396,22 L456,42 L520,16 L584,48 L646,20 L712,44 L778,14 L842,46 L904,22 L968,42 L1032,16 L1096,46 L1162,18 L1228,44 L1292,20 L1356,42 L1412,18 L1440,34" stroke="var(--cor-tinta)" stroke-width="4" fill="none" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="retro-marquee retro-marquee--verde" data-marquee-dir="1" aria-hidden="true">
+        <div class="retro-marquee__track">
+          <span>NOSSO WRAPPED ★ 568.886 MENSAGENS ★ 380 DIAS SEGUIDOS ★ DESDE 2022 ★</span>
+          <span>NOSSO WRAPPED ★ 568.886 MENSAGENS ★ 380 DIAS SEGUIDOS ★ DESDE 2022 ★</span>
+          <span>NOSSO WRAPPED ★ 568.886 MENSAGENS ★ 380 DIAS SEGUIDOS ★ DESDE 2022 ★</span>
+          <span>NOSSO WRAPPED ★ 568.886 MENSAGENS ★ 380 DIAS SEGUIDOS ★ DESDE 2022 ★</span>
+        </div>
+      </div>
+      <div class="wrapped-blobs" aria-hidden="true">
+        <div class="wrapped-blob wrapped-blob--1"></div>
+        <div class="wrapped-blob wrapped-blob--2"></div>
+      </div>
       <div id="stickers-wrapped" class="sticker-layer"></div>
 
       <div class="act-inner">
@@ -339,9 +392,15 @@
           <div class="retro-window__bar retro-window__bar--rosa">
             <span>GERADOR_DE_MOTIVOS_90S.BAT</span>
             <div class="retro-window__controls">
-              <button class="win-ctrl-btn" type="button" data-win-action="minimize" title="Minimizar" aria-label="Minimizar">_</button>
-              <button class="win-ctrl-btn" type="button" data-win-action="maximize" title="Maximizar" aria-label="Maximizar">□</button>
-              <button class="win-ctrl-btn win-ctrl-btn--close" type="button" data-win-action="close" title="Fechar" aria-label="Fechar">×</button>
+              <button class="win-ctrl-btn win-ctrl-btn--min" type="button" data-win-action="minimize" title="Minimizar" aria-label="Minimizar">
+                <img src="assets/icones/ctrl-min.svg" alt="" draggable="false" />
+              </button>
+              <button class="win-ctrl-btn win-ctrl-btn--max" type="button" data-win-action="maximize" title="Maximizar" aria-label="Maximizar">
+                <img src="assets/icones/ctrl-max.svg" alt="" draggable="false" />
+              </button>
+              <button class="win-ctrl-btn win-ctrl-btn--close" type="button" data-win-action="close" title="Fechar" aria-label="Fechar">
+                <img src="assets/icones/ctrl-close.svg" alt="" draggable="false" />
+              </button>
             </div>
           </div>
           <div class="retro-window__body sorteador-box">
@@ -358,6 +417,12 @@
 
     <!-- ATO 4: RASPADINHA DO PRÊMIO MAIOR -->
     <section id="raspadinha" class="act-section act-raspadinha pattern-dots" data-act="raspadinha">
+      <div class="section-scrap-edge" data-parallax-dir="1" aria-hidden="true">
+        <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+          <path d="M0,36 C180,6 360,64 540,34 C720,4 900,64 1080,34 C1260,6 1350,52 1440,32 L1440,72 L0,72 Z" style="fill: var(--bg-cap-raspadinha);" />
+          <path d="M0,36 C180,6 360,64 540,34 C720,4 900,64 1080,34 C1260,6 1350,52 1440,32" stroke="var(--cor-tinta)" stroke-width="4" fill="none" stroke-linecap="round" />
+        </svg>
+      </div>
       <div id="stickers-raspadinha" class="sticker-layer"></div>
       <div class="act-inner">
         <div class="section-header">
@@ -375,9 +440,15 @@
           <div class="retro-window__bar">
             <span id="raspadinha-window-title">RASPADINHA_DA_SORTE.EXE</span>
             <div class="retro-window__controls">
-              <button class="win-ctrl-btn" type="button" data-win-action="minimize" title="Minimizar" aria-label="Minimizar">_</button>
-              <button class="win-ctrl-btn" type="button" data-win-action="maximize" title="Maximizar" aria-label="Maximizar">□</button>
-              <button class="win-ctrl-btn win-ctrl-btn--close" type="button" data-win-action="close" title="Fechar" aria-label="Fechar">×</button>
+              <button class="win-ctrl-btn win-ctrl-btn--min" type="button" data-win-action="minimize" title="Minimizar" aria-label="Minimizar">
+                <img src="assets/icones/ctrl-min.svg" alt="" draggable="false" />
+              </button>
+              <button class="win-ctrl-btn win-ctrl-btn--max" type="button" data-win-action="maximize" title="Maximizar" aria-label="Maximizar">
+                <img src="assets/icones/ctrl-max.svg" alt="" draggable="false" />
+              </button>
+              <button class="win-ctrl-btn win-ctrl-btn--close" type="button" data-win-action="close" title="Fechar" aria-label="Fechar">
+                <img src="assets/icones/ctrl-close.svg" alt="" draggable="false" />
+              </button>
             </div>
           </div>
           <div class="retro-window__body">
@@ -417,6 +488,20 @@
 
     <!-- ATO 5: JORNADA NO SCROLL -->
     <section id="jornada" class="act-section act-jornada pattern-stripes" data-act="jornada">
+      <div class="section-scrap-edge" data-parallax-dir="-1" aria-hidden="true">
+        <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+          <path d="M0,38 L48,20 L102,44 L158,18 L215,40 L276,14 L334,46 L396,22 L456,42 L520,16 L584,48 L646,20 L712,44 L778,14 L842,46 L904,22 L968,42 L1032,16 L1096,46 L1162,18 L1228,44 L1292,20 L1356,42 L1412,18 L1440,34 L1440,72 L0,72 Z" style="fill: var(--bg-cap4);" />
+          <path d="M0,38 L48,20 L102,44 L158,18 L215,40 L276,14 L334,46 L396,22 L456,42 L520,16 L584,48 L646,20 L712,44 L778,14 L842,46 L904,22 L968,42 L1032,16 L1096,46 L1162,18 L1228,44 L1292,20 L1356,42 L1412,18 L1440,34" stroke="var(--cor-tinta)" stroke-width="4" fill="none" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="retro-marquee retro-marquee--azul" data-marquee-dir="-1" aria-hidden="true">
+        <div class="retro-marquee__track">
+          <span>NOSSA JORNADA ★ JULHO DE 2022 AO INFINITO ★ CASA BRASILEIRA ★ TAILÂNDIA ★</span>
+          <span>NOSSA JORNADA ★ JULHO DE 2022 AO INFINITO ★ CASA BRASILEIRA ★ TAILÂNDIA ★</span>
+          <span>NOSSA JORNADA ★ JULHO DE 2022 AO INFINITO ★ CASA BRASILEIRA ★ TAILÂNDIA ★</span>
+          <span>NOSSA JORNADA ★ JULHO DE 2022 AO INFINITO ★ CASA BRASILEIRA ★ TAILÂNDIA ★</span>
+        </div>
+      </div>
       <div id="stickers-jornada" class="sticker-layer"></div>
       <div class="act-inner">
         <div class="section-header">
@@ -438,6 +523,12 @@
 
     <!-- ATO 6: GRAND FINALE + CARTA + MODO CARIMBO -->
     <section id="finale" class="act-section act-finale pattern-stars" data-act="finale">
+      <div class="section-scrap-edge" data-parallax-dir="1" aria-hidden="true">
+        <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+          <path d="M0,36 C180,6 360,64 540,34 C720,4 900,64 1080,34 C1260,6 1350,52 1440,32 L1440,72 L0,72 Z" style="fill: var(--bg-cap5);" />
+          <path d="M0,36 C180,6 360,64 540,34 C720,4 900,64 1080,34 C1260,6 1350,52 1440,32" stroke="var(--cor-tinta)" stroke-width="4" fill="none" stroke-linecap="round" />
+        </svg>
+      </div>
       <div id="stickers-finale" class="sticker-layer"></div>
       <div class="act-inner">
         <div class="section-header">
@@ -457,9 +548,15 @@
           <div class="retro-window__bar">
             <span id="carta-window-title">CARTA_10_12.TXT</span>
             <div class="retro-window__controls">
-              <button class="win-ctrl-btn" type="button" data-win-action="minimize" title="Minimizar" aria-label="Minimizar">_</button>
-              <button class="win-ctrl-btn" type="button" data-win-action="maximize" title="Maximizar" aria-label="Maximizar">□</button>
-              <button class="win-ctrl-btn win-ctrl-btn--close" type="button" data-win-action="close" title="Fechar" aria-label="Fechar">×</button>
+              <button class="win-ctrl-btn win-ctrl-btn--min" type="button" data-win-action="minimize" title="Minimizar" aria-label="Minimizar">
+                <img src="assets/icones/ctrl-min.svg" alt="" draggable="false" />
+              </button>
+              <button class="win-ctrl-btn win-ctrl-btn--max" type="button" data-win-action="maximize" title="Maximizar" aria-label="Maximizar">
+                <img src="assets/icones/ctrl-max.svg" alt="" draggable="false" />
+              </button>
+              <button class="win-ctrl-btn win-ctrl-btn--close" type="button" data-win-action="close" title="Fechar" aria-label="Fechar">
+                <img src="assets/icones/ctrl-close.svg" alt="" draggable="false" />
+              </button>
             </div>
           </div>
           <div class="retro-window__body">

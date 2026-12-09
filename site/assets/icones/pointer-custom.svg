@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none">
+  <!-- Ponteiro Retrô Pastel Placeholder (substitua ou personalize quando quiser!) -->
+  <path d="M6.5 4.5L13.5 30.5L18.4 20.8L28.5 16.5L6.5 4.5Z" fill="#FFD6E2" stroke="#183426" stroke-width="2.6" stroke-linejoin="round"/>
+  <circle cx="24.5" cy="25.5" r="5.5" fill="#FFE89E" stroke="#183426" stroke-width="2.2"/>
+  <path d="M24.5 22.8C24.5 22.8 22.2 24.4 22.2 26C22.2 27.1 23.2 27.8 24.5 27.8C25.8 27.8 26.8 27.1 26.8 26C26.8 24.4 24.5 22.8 24.5 22.8Z" fill="#CBE8C5"/>
+</svg>

@@ -35,17 +35,27 @@ window.SITE_DATA = {
     musicaFundo: ''
   },
 
+  // Ponteiro animado customizado (Magic UI Pointer)
+  pointer: {
+    ativo: true,
+    icone: 'assets/icones/pointer-custom.svg'
+  },
+
   // Ato 1: Hero / Chegada após abrir o presente
   hero: {
     janelaTitulo: 'STATUS: COMEMORANDO NOSSO AMOR',
     seloTopo: '10 DE DEZEMBRO',
-    titulo: 'FELIZ 10/12!',
-    subtitulo: 'Uma cápsula colorida das nossas memórias, piadas internas, fotos e figurinhas — feita só para a gente.',
-    badges: [
-      { texto: '★ VERDE MUSGO EDITION', cor: 'verde-musgo' },
-      { texto: '100% NOSSO JEITO', cor: 'rosa-leve' },
-      { texto: 'DESLIZE PARA EXPLORAR ↓', cor: 'amarelo-pastel' }
-    ]
+    tituloLinha1: 'FELIZ ANIVERSÁRIO DE NAMORO MOOOMOOOXIN!',
+    tituloLinha2: 'FELIZ 10/12',
+    iconeGatinho: 'assets/icones/gatinho-feliz.svg',
+    subtitulo: 'De julho de 2022 até o nosso 10/12: uma cápsula cheia das nossas memórias, piadas internas, arte em verde musgo e sonhos que ainda vamos construir juntos.',
+    cloudShader: {
+      speed: 1,
+      count: 6,
+      cloudColor: '#fbf8f2',
+      skyTopColor: '#3876ba',
+      skyBottomColor: '#8cbfe8'
+    }
   },
 
   // Ato 2: Mural de Polaroids Arrastáveis (duplo clique ou botão para virar!)
@@ -53,9 +63,9 @@ window.SITE_DATA = {
     {
       id: 'pol-1',
       imagem: 'assets/fotos/foto-01.svg',
-      legenda: 'Nosso primeiro registro favorito',
-      data: 'CAPÍTULO 01',
-      verso: 'Aqui vai uma lembrança especial ou recadinho secreto escrito atrás da foto! (Edite no data.js)',
+      legenda: 'Onde tudo começou (e já virou Gartic)',
+      data: 'JULHO • 2022',
+      verso: 'Desde aquela noite de julho de 2022, entre risadas, "minha deusa" e papos infinitos, eu já sabia que tinha encontrado alguém único.',
       corFita: 'var(--cor-vermelho-pop)',
       rotacaoInicial: -5,
       x: 4,
@@ -64,9 +74,9 @@ window.SITE_DATA = {
     {
       id: 'pol-2',
       imagem: 'assets/fotos/foto-02.svg',
-      legenda: 'Aquele dia que a gente riu até doer',
-      data: 'MOMENTO #02',
-      verso: 'Não importa quantas vezes a gente lembre disso, sempre dá vontade de rir de novo.',
+      legenda: 'Rio de Janeiro, cachoeira e risadas',
+      data: 'CONEXÃO • 2023',
+      verso: 'Viagem pro Rio, pousada com cachoeira, desenho no caderno e aquela sensação boa de estar em paz só por estar do seu lado.',
       corFita: 'var(--cor-verde-musgo)',
       rotacaoInicial: 4,
       x: 34,
@@ -75,9 +85,9 @@ window.SITE_DATA = {
     {
       id: 'pol-3',
       imagem: 'assets/fotos/foto-03.svg',
-      legenda: 'Passeio inesquecível',
-      data: 'MOMENTO #03',
-      verso: 'Troque essa foto por um passeio, viagem ou date que marcou muito vocês dois.',
+      legenda: 'Brechós, bazares & bugigangas',
+      data: 'NOSSO ROLÊ',
+      verso: 'Zero lugar chique metido a besta: o nosso rolê perfeito é garimpar achadinhos em brechó, bazar e andar sem pressa rindo de tudo.',
       corFita: 'var(--cor-azul-pastel)',
       rotacaoInicial: -3,
       x: 66,
@@ -86,9 +96,9 @@ window.SITE_DATA = {
     {
       id: 'pol-4',
       imagem: 'assets/fotos/foto-04.svg',
-      legenda: 'Arte, café e conversa boa',
-      data: 'MOMENTO #04',
-      verso: 'Um lembrete de como até os momentos simples ficam gigantes com você.',
+      legenda: 'Nanquim Lupin & verde musgo',
+      data: 'ARTE & COR',
+      verso: 'Verde musgo escolhido a dedo porque é a sua cor favorita — e porque eu admiro cada traço, pintura e ideia criativa que sai da sua cabeça.',
       corFita: 'var(--cor-amarelo-pastel)',
       rotacaoInicial: 6,
       x: 10,
@@ -97,9 +107,9 @@ window.SITE_DATA = {
     {
       id: 'pol-5',
       imagem: 'assets/fotos/foto-05.svg',
-      legenda: 'Time verde musgo & paz',
-      data: 'MOMENTO #05',
-      verso: 'Verde musgo escolhido a dedo porque combina com a sua cor preferida!',
+      legenda: 'Mac\'n Cheese & batatas rushwell',
+      data: 'NOSSA COZINHA',
+      verso: 'Aquele Mac\'n Cheese que fizemos juntos, batatas rushwell, donuts, Snickers branco e Fanta Uva: cardápio oficial do casal.',
       corFita: 'var(--cor-rosa-pop)',
       rotacaoInicial: -4,
       x: 41,
@@ -108,9 +118,9 @@ window.SITE_DATA = {
     {
       id: 'pol-6',
       imagem: 'assets/fotos/foto-06.svg',
-      legenda: 'E o melhor ainda está por vir',
-      data: '10/12 • SEMPRE',
-      verso: 'Mais um ano celebrando tudo o que a gente já construiu — e tudo que ainda vem!',
+      legenda: 'Nossa casa brasileira & um Borzoi',
+      data: 'SONHO FUTURO',
+      verso: 'Carranca na entrada, cristaleira de madeira escura feita por nós, muitas plantas, um Borzoi, viagem pra Tailândia e os nossos futuros Meminhos.',
       corFita: 'var(--cor-verde-marinho)',
       rotacaoInicial: 3,
       x: 70,
@@ -121,62 +131,66 @@ window.SITE_DATA = {
   // Ato 3: Nosso Wrapped (números reais extraídos do chat, fáceis de ajustar!)
   wrapped: {
     titulo: 'NOSSO WRAPPED',
-    subtitulo: 'Os números gigantes da nossa história (sem filtro e sem moderação)',
+    subtitulo: 'Os números reais de 2022 até 2026 — sem filtro, sem moderação e com muito "vuxê"',
     cards: [
       {
         numero: 568886,
         sufixo: '',
         titulo: 'Mensagens trocadas',
-        detalhe: 'Se fosse livro, já tinha virado enciclopédia inteira.',
+        detalhe: 'Incluindo 142.818 mensagens de madrugada — quem jogava Transformice de madrugada nunca perde o hábito.',
         tema: 'verde-musgo'
       },
       {
         numero: 1745878,
         sufixo: '',
         titulo: 'Palavras escritas juntos',
-        detalhe: 'Cada uma delas construindo o nosso mundinho.',
+        detalhe: 'Entre "momoxin", "vuxê", "docinho" e maratonas de até 846 mensagens sem parar.',
         tema: 'rosa-leve'
       },
       {
         numero: 39588,
         sufixo: '',
         titulo: 'Risadas registradas',
-        detalhe: 'Entre kkk, áudio torto e piada interna sem sentido.',
+        detalhe: 'Entre "Very Very cheap fish", "Achadinhos", piadas de Meu Malvado Favorito e áudios tortos.',
         tema: 'verde-marinho'
       },
       {
         numero: 6340,
         sufixo: '',
         titulo: 'Declarações de amor',
-        detalhe: 'Fora todas as que aconteceram fora da tela.',
+        detalhe: 'Fora os "minha deusa", os abraços apertados e a toalha quentinha no frio.',
         tema: 'vermelho-pop'
       },
       {
         numero: 380,
         sufixo: ' dias',
         titulo: 'Sequência sem parar',
-        detalhe: 'Mais de um ano inteiro conversando todos os dias seguidos!',
+        detalhe: 'Mais de um ano inteiro conversando todos os dias seguidos — de "Amassadinho de sono" até de madrugada!',
         tema: 'azul-pastel'
       },
       {
         numero: 1358,
         sufixo: ' dias',
         titulo: 'Dias ativos na história',
-        detalhe: 'E contando para os próximos milhares que vêm aí.',
+        detalhe: 'Desde 04/07/2022 escrevendo a nossa história — e contando para os próximos milhares.',
         tema: 'amarelo-pastel'
       }
     ],
     motivosAleatorios: [
-      'Porque até um dia comum vira evento quando você tá junto.',
-      'Pelo jeito único como a gente transforma qualquer assunto em piada interna.',
-      'Porque verde musgo fica ainda mais bonito perto de você.',
-      'Pelas conversas de madrugada que passam voando sem a gente perceber.',
-      'Porque dividir a rotina com você é a minha parte favorita do dia.',
-      'Pelas risadas aleatórias que ninguém mais no mundo entenderia.',
-      'Porque você traz cor, arte e leveza para tudo ao redor.',
-      'Pelos planos malucos que um dia ainda vão sair do papel.',
-      'Porque cada 10/12 fica melhor que o anterior.',
-      'Simplesmente porque você é você — e isso já vale tudo.'
+      'Pelas crises de riso aleatórias com "Very Very cheap fish" e vídeos de aquário.',
+      'Porque a nossa palavra de segurança oficial é "ervilha" — e só a gente entende a paz disso.',
+      'Pelos seus "Achadinhos" imitando blogueira e me fazendo rir no meio do nada.',
+      'Porque verde musgo e o cheirinho de Phebo Verde da Amazônia sempre me lembram você.',
+      'Pelas horas jogando Planet Zoo, Papa\'s Donuteria e Gartic como se o tempo nem existisse.',
+      'Porque um casal que tem Gengar, Leavanny e Archeops no coração nunca falha.',
+      'Pelo nosso Mac\'n Cheese feito juntos com batatas rushwell — imbatível até hoje.',
+      'Por dividir donuts, Snickers branco, Fanta Uva e até ovo com gema mole.',
+      'Pelo seu traço com nanquim Lupin e pela vontade linda de fazer cerâmica e xilogravura.',
+      'Porque o nosso melhor rolê é garimpar brechó, bazar e loja de bugiganga sem nenhuma frescura.',
+      'Por você passar a toalha antes do banho no frio só para eu não sentir geada.',
+      'Pelo sonho da nossa casa brasileira com carranca na porta, cristaleira esculpida e muita planta.',
+      'Por ainda irmos adotar um Borzoi, viajar pra Tailândia e criar os nossos Meminhos.',
+      'Simplesmente porque você é o meu momoxin — e dividir a vida com você é bom demais.'
     ]
   },
 
@@ -184,44 +198,44 @@ window.SITE_DATA = {
   raspadinha: {
     janelaTitulo: 'RASPADINHA_DA_SORTE.EXE',
     titulo: 'RASPADINHA DO PRÊMIO MAIOR',
-    subtitulo: 'Você tem 3 fichas! Raspe o bilhete para descobrir fotos e mimos — na última tentativa o Prêmio Maior é garantido.',
+    subtitulo: 'Você tem 3 fichas! Raspe o bilhete para descobrir mimos com a nossa cara — na última tentativa o Prêmio Maior é garantido.',
     totalTentativas: 3,
-    textoPelicula: 'RASPE AQUI ✨',
+    textoPelicula: 'RASPE AQUI',
     premiosSecundarios: [
       {
         id: 'premio-cafe',
-        badge: '🎟️ MIMO SURPRESA #01',
-        titulo: 'Vale Memória Desbloqueada',
-        descricao: 'Não foi o Prêmio Maior ainda, mas você ganhou uma foto especial da nossa coleção e um abraço bem apertado!',
+        badge: 'MIMO SURPRESA #01',
+        titulo: 'Vale Donuts + Fanta Uva + Snickers Branco',
+        descricao: 'Não foi o Prêmio Maior ainda, mas essa ficha garante o combo oficial de doces favoritos do casal!',
         imagem: 'assets/fotos/foto-02.svg'
       },
       {
         id: 'premio-date',
-        badge: '🎟️ MIMO SURPRESA #02',
-        titulo: 'Vale Date do Seu Jeito',
-        descricao: 'Quase lá! Enquanto o Prêmio Maior não sai, essa ficha garante um passeio escolhido 100% por você.',
+        badge: 'MIMO SURPRESA #02',
+        titulo: 'Vale Rolê em Brechó & Bugigangas',
+        descricao: 'Zero lugar metido a chique: essa ficha libera um passeio de garimpo de achadinhos do jeito que a gente ama.',
         imagem: 'assets/fotos/foto-03.svg'
       },
       {
         id: 'premio-arte',
-        badge: '🎟️ MIMO SURPRESA #03',
-        titulo: 'Vale Noite de Arte & Comida Boa',
-        descricao: 'Ainda tem ficha na mão! Esse bilhete desbloqueia uma tarde gostosa sem pressa e cheia de risadas.',
+        badge: 'MIMO SURPRESA #03',
+        titulo: 'Vale Noite de Mac\'n Cheese & Papa\'s Donuteria',
+        descricao: 'Comidinha boa feita juntos, maratona de Meu Malvado Favorito ou jogatina de Planet Zoo e Gartic sem hora pra acabar.',
         imagem: 'assets/fotos/foto-04.svg'
       },
       {
         id: 'premio-beijo',
-        badge: '🎟️ MIMO SURPRESA #04',
-        titulo: 'Vale Mil Beijinhos Extras',
-        descricao: 'Essa foto já vale ouro, mas continua raspando porque o grande prêmio está logo ali!',
+        badge: 'MIMO SURPRESA #04',
+        titulo: 'Vale Café da Manhã com Gema Mole & Toalha Quentinha',
+        descricao: 'Cuidado em dobro, franguinho empanado, abacaxi geladinho e mil beijinhos extras — e continua raspando que o prêmio maior tá vindo!',
         imagem: 'assets/fotos/foto-06.svg'
       }
     ],
     premioMaior: {
       id: 'premio-maior',
-      badge: '🏆 PRÊMIO MAIOR • 10/12',
-      titulo: 'O GRANDE PRÊMIO: NOSSA FOTO MAIS ESPECIAL!',
-      descricao: 'Você conseguiu o prêmio máximo! Aqui vai entrar a nossa foto mais marcante de todas, celebrando tudo o que vivemos até esse 10/12.',
+      badge: 'PRÊMIO MAIOR • 10/12',
+      titulo: 'O GRANDE PRÊMIO: NOSSO 10/12 & A VIDA INTEIRA JUNTOS!',
+      descricao: 'Você tirou o prêmio máximo! Todas as memórias de 2022 até aqui, a nossa futura casa brasileira cheia de plantas e o melhor que ainda vamos viver.',
       imagem: 'assets/fotos/premio-maior.svg'
     }
   },
@@ -229,50 +243,50 @@ window.SITE_DATA = {
   // Ato 5: Jornada Contínua no Scroll (estilo Deep Sea + Refokus)
   jornada: [
     {
-      profundidade: 'ETAPA 01 • O COMEÇO',
-      tag: 'PRIMEIRO SINAL',
-      titulo: 'Onde tudo começou a ganhar cor',
-      texto: 'Antes mesmo de percebermos, as conversas já estavam ficando longas demais, os apelidos começando a nascer e cada notificação virando motivo de sorriso bobo.',
+      profundidade: 'CAPÍTULO 01 • JULHO DE 2022',
+      tag: 'O COMEÇO',
+      titulo: 'Noite de Gartic, "minha deusa" e o primeiro frio na barriga',
+      texto: 'Desde julho de 2022 as madrugadas ficaram pequenas para tanto assunto, Gartic às sete e meia da noite e aquela sensação instantânea de estar conversando com a pessoa certa.',
       imagem: 'assets/fotos/foto-01.svg',
       corCard: 'var(--cor-verde-musgo)',
       corTexto: 'var(--cor-creme-retro)',
       corTag: 'var(--cor-amarelo-pastel)'
     },
     {
-      profundidade: 'ETAPA 02 • AS RISADAS',
-      tag: 'CAOS & COMÉDIA',
-      titulo: 'Piadas internas que só nós entendemos',
-      texto: 'Vídeos aleatórios, figurinhas fora de hora, bordões repetidos mil vezes e aquela sintonia instantânea de mandar a mesma coisa no mesmo segundo.',
+      profundidade: 'CAPÍTULO 02 • 2023',
+      tag: '380 DIAS SEGUIDOS',
+      titulo: 'Rio de Janeiro, cachoeira e "Amassadinho de sono"',
+      texto: 'Mais de um ano inteiro sem falhar um único dia de conversa, ouvindo música no Spotify juntos, viajando pro Rio para pousada com cachoeira e colecionando apelidos só nossos.',
       imagem: 'assets/fotos/foto-02.svg',
       corCard: 'var(--cor-rosa-leve)',
       corTexto: 'var(--cor-tinta)',
       corTag: 'var(--cor-vermelho-pop)'
     },
     {
-      profundidade: 'ETAPA 03 • OS MOMENTOS',
-      tag: 'MEMÓRIAS REAIS',
-      titulo: 'Passeios, comidas e tardes perfeitas',
-      texto: 'Cada saída, perrengue que virou história boa, foto tremida e momento tranquilo junto — tudo empilhado no nosso álbum favorito.',
+      profundidade: 'CAPÍTULO 03 • NOSSO UNIVERSO',
+      tag: 'PIADAS INTERNAS',
+      titulo: 'Very Very cheap fish, ervilha e o trio Pokémon',
+      texto: 'Nosso idioma próprio tem "Very Very cheap fish", "Achadinhos", palavra de segurança "ervilha", Gengar, Leavanny e Archeops, Planet Zoo, Papa\'s Donuteria e Meu Malvado Favorito no fundo.',
       imagem: 'assets/fotos/foto-03.svg',
       corCard: 'var(--cor-azul-pastel)',
       corTexto: 'var(--cor-tinta)',
       corTag: 'var(--cor-azul-marinho)'
     },
     {
-      profundidade: 'ETAPA 04 • NOSSO JEITO',
+      profundidade: 'CAPÍTULO 04 • CADA DETALHE',
       tag: 'ARTE & CARINHO',
-      titulo: 'Detalhes pequenos que valem ouro',
-      texto: 'Os cuidados nos dias difíceis, as cores favoritas lembradas de cabeça, os desenhos, as músicas compartilhadas e o apoio em cada fase.',
+      titulo: 'Nanquim Lupin, Mac\'n Cheese e toalha quentinha no frio',
+      texto: 'Admirar cada desenho seu com nanquim, sonhar com cursos de cerâmica e xilogravura, cozinhar Mac\'n Cheese com batatas rushwell e cuidar de você em cada detalhe em verde musgo.',
       imagem: 'assets/fotos/foto-04.svg',
       corCard: 'var(--cor-verde-marinho)',
       corTexto: 'var(--cor-creme-retro)',
       corTag: 'var(--cor-verde-pastel)'
     },
     {
-      profundidade: 'ETAPA 05 • PRÓXIMOS CAPÍTULOS',
+      profundidade: 'CAPÍTULO 05 • O FUTURO',
       tag: '10/12 & ALÉM',
-      titulo: 'Ainda tem tanta coisa pra viver',
-      texto: 'Se até aqui já rendeu tudo isso de história, imagina o tamanho dos próximos capítulos. Esse site é só um pedacinho da comemoração.',
+      titulo: 'Nossa casa brasileira, um Borzoi e a Tailândia',
+      texto: 'Ainda vamos morar numa casa iluminada e ventilada com carranca na entrada, cristaleira esculpida por nós, muitas plantas, um Borzoi correndo pela sala, viagem pra Tailândia e os nossos Meminhos!',
       imagem: 'assets/fotos/foto-05.svg',
       corCard: 'var(--cor-verde-escuro)',
       corTexto: 'var(--cor-creme-retro)',
@@ -306,15 +320,15 @@ window.SITE_DATA = {
     'assets/figurinhas/sticker-08.svg'
   ],
 
-  // Ato 5: Carta Final estilo Poolsuite
+  // Ato 6: Carta Final estilo Poolsuite
   carta: {
     janelaTitulo: 'CARTA_10_12.TXT',
-    titulo: 'Feliz nosso dia, meu amor!',
+    titulo: 'Feliz nosso 10/12, momoxin!',
     paragrafos: [
-      'Montei esse cantinho cheio de cores, figurinhas e lembranças porque um cartão comum nunca daria conta do tamanho da nossa história.',
-      'Cada número, foto e piada escondida aqui representa um pedacinho do quanto eu gosto de viver a vida ao seu lado — dos momentos gigantes até as bobeiras de todo dia.',
-      'Prometo que este é só o protótipo inicial: agora a gente vai encher isso aqui ainda mais com as nossas fotos reais, os nossos stickers e tudo o que tiver a nossa cara.'
+      'Montei esse cantinho cheio de cores, janelinhas retrô e lembranças porque um cartão comum nunca daria conta de tudo o que a gente vive desde julho de 2022.',
+      'Eu amo o nosso universo particular: das suas artes com nanquim e tudo em verde musgo até as risadas de "Very Very cheap fish", dos passeios em brechós e bazares às nossas noites de Planet Zoo, donuts e Mac\'n Cheese.',
+      'Que esse 10/12 seja mais um passo lindo rumo à nossa futura casa brasileira cheia de luz, com carranca na porta, cristaleira feita por nós, um Borzoi, nossa viagem para a Tailândia e nossos futuros Meminhos.'
     ],
-    assinatura: 'Com todo carinho, em verde musgo & mil cores 💚'
+    assinatura: 'Com todo o meu amor, em verde musgo e mil memórias — André'
   }
 };

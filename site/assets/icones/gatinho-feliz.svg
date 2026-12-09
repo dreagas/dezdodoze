@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Gatinho Feliz Retrô Pastel -->
+  <path d="M13 24L11 9L24 18C26.5 17.2 29.2 16.8 32 16.8C34.8 16.8 37.5 17.2 40 18L53 9L51 24C53.6 27.4 55 31.6 55 36.2C55 47.2 44.7 54 32 54C19.3 54 9 47.2 9 36.2C9 31.6 10.4 27.4 13 24Z" fill="#FFF8EC" stroke="#183426" stroke-width="3.2" stroke-linejoin="round"/>
+  <!-- Interior pastel das orelhinhas -->
+  <polygon points="15,22 14,13.5 22,18.5" fill="#FFD6E2" stroke="#183426" stroke-width="1.8" stroke-linejoin="round"/>
+  <polygon points="49,22 50,13.5 42,18.5" fill="#FFD6E2" stroke="#183426" stroke-width="1.8" stroke-linejoin="round"/>
+  <!-- Olhinhos fechados felizes -->
+  <path d="M19 33C20.5 29.5 25.5 29.5 27 33" stroke="#183426" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M37 33C38.5 29.5 43.5 29.5 45 33" stroke="#183426" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Bochechas rosadas -->
+  <ellipse cx="18.5" cy="39.5" rx="4.2" ry="2.6" fill="#FFA6AE" opacity="0.85"/>
+  <ellipse cx="45.5" cy="39.5" rx="4.2" ry="2.6" fill="#FFA6AE" opacity="0.85"/>
+  <!-- Narizinho + sorriso feliz -->
+  <polygon points="32,37 29.5,34.2 34.5,34.2" fill="#FFA6AE" stroke="#183426" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M26.5 40.5C28 43 31 43 32 40.2C33 43 36 43 37.5 40.5" stroke="#183426" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Bigodinhos -->
+  <path d="M12 36L5 34.5M12 40L5.5 41.5M52 36L59 34.5M52 40L58.5 41.5" stroke="#183426" stroke-width="2" stroke-linecap="round"/>
+</svg>
