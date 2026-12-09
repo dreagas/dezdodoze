@@ -19,3 +19,7 @@ trigger: always_on
    - Papéis de parede: `site/assets/papeis-de-parede/`
    - Sons personalizados: `site/assets/sons/`
    - Fontes: `site/assets/fonts/`
+
+4. **Versionamento no GitHub**:
+   - Versão inicial estável: `v0.1`.
+   - A cada nova versão estável enviada via push para o GitHub, incrementar sequencialmente a versão (`v0.2`, `v0.3`, `v0.4`...) criando uma tag anotada (`git tag -a v0.X -m "..."`) junto com o push (`git push origin main --tags`).
