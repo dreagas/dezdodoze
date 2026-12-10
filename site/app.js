@@ -49,7 +49,8 @@
     hero: 'assets/icones/win-amor.svg',
     sorteador: 'assets/icones/win-motivos.svg',
     raspadinha: 'assets/icones/win-raspadinha.svg',
-    carta: 'assets/icones/win-carta.svg'
+    carta: 'assets/icones/win-carta.svg',
+    carrossel: 'assets/icones/rf-disco.svg'
   };
 
   /* ------------------------------------------------------------------------
@@ -1569,16 +1570,28 @@
       'assets/papeis-de-parede/customizado-mar/baleinha.webp',
       'assets/papeis-de-parede/customizado-mar/taruguinha.webp',
       'assets/papeis-de-parede/customizado-mar/aguinhas-vivas.webp',
-      'assets/papeis-de-parede/customizado-mar/arraias.webp'
+      'assets/papeis-de-parede/customizado-mar/arraias.webp',
+      'assets/papeis-de-parede/customizado-mar/peixin.webp',
+      'assets/papeis-de-parede/customizado-mar/baleinha.webp',
+      'assets/papeis-de-parede/customizado-mar/arraias.webp',
+      'assets/papeis-de-parede/customizado-mar/taruguinha.webp',
+      'assets/papeis-de-parede/customizado-mar/aguinhas-vivas.webp',
+      'assets/papeis-de-parede/customizado-mar/peixin.webp',
+      'assets/papeis-de-parede/customizado-mar/caracolozin.webp',
+      'assets/papeis-de-parede/customizado-mar/conchinha.webp',
+      'assets/papeis-de-parede/customizado-mar/corais.webp',
+      'assets/papeis-de-parede/customizado-mar/estrelinhas.webp',
+      'assets/papeis-de-parede/customizado-mar/otaconchinha.webp',
+      'assets/papeis-de-parede/customizado-mar/baleinha.webp'
     ];
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const stageW = () => stage.clientWidth || window.innerWidth || 1000;
     const stageH = () => stage.clientHeight || 720;
 
-    // Cria ~20 elementos com trajetórias horizontais, verticais e diagonais livres
+    // Cria ~32 elementos com trajetórias horizontais, verticais e diagonais livres mais rápidas
     const roamers = shuffleArray(customMarAssets).map((src, idx) => {
-      const size = Math.round(50 + Math.random() * 36);
+      const size = Math.round(50 + Math.random() * 38);
       const img = document.createElement('img');
       img.className = 'ocean-roamer';
       img.src = src;
@@ -1590,7 +1603,7 @@
 
       // Modo de movimento: 0 = horizontal, 1 = vertical, 2 = diagonal
       const mode = idx % 3;
-      const speed = 18 + Math.random() * 24;
+      const speed = 30 + Math.random() * 34;
       let vx = 0;
       let vy = 0;
       if (mode === 0) {
@@ -1976,6 +1989,11 @@
       lastPt = null;
       strokeCount = 0;
 
+      // Cobre imediatamente antes de trocar a foto para evitar flash da próxima tentativa
+      paintScratchOverlay();
+      canvas.classList.remove('is-revealed');
+      void canvas.offsetWidth;
+
       const isJackpot = attempt >= total;
       if (isJackpot) {
         currentPrize = { ...cfg.premioMaior, isJackpot: true };
@@ -1996,14 +2014,12 @@
       }
       if (descEl) descEl.textContent = currentPrize.descricao || '';
 
-      canvas.classList.remove('is-revealed');
       btnReveal.hidden = false;
       if (btnNext) btnNext.hidden = true;
       if (btnRetry) btnRetry.hidden = true;
       statusEl.textContent = `Tentativa ${attempt}/${total} — passe o dedo ou mouse para raspar!`;
 
       renderFichas();
-      paintScratchOverlay();
     };
 
     const getScratchedPercent = () => {
@@ -2230,8 +2246,9 @@
       hero: document.getElementById('stickers-hero'),
       mural: document.getElementById('stickers-mural'),
       wrapped: document.getElementById('stickers-wrapped'),
-      raspadinha: document.getElementById('stickers-raspadinha'),
-      finale: document.getElementById('stickers-finale')
+        raspadinha: document.getElementById('stickers-raspadinha'),
+      finale: document.getElementById('stickers-finale'),
+      carrossel: document.getElementById('stickers-carrossel')
     };
 
     const fixedList = Array.isArray(DATA.figurinhas) ? DATA.figurinhas : [];
@@ -2384,7 +2401,7 @@
       if (!stampMode) return;
       if (
         e.target.closest(
-          'button, a, .retro-window, .polaroid-card, .sticker-item, .wrapped-card, .scratch-card, .depth-rail, .floating-tools, #win-taskbar, .momoxiin-bubble, .ocean-paper-boat, .ocean-duck-couple, .hero-cat-gif-btn, .borzoi-cameo, .cat-banner-cameo, .gengar-peeker, .fab-add-sticker, .sticker-trash-zone'
+          'button, a, .retro-window, .polaroid-card, .sticker-item, .wrapped-card, .scratch-card, .depth-rail, .floating-tools, #win-taskbar, .momoxiin-bubble, .ocean-paper-boat, .ocean-duck-couple, .hero-cat-gif-btn, .borzoi-cameo, .cat-banner-cameo, .gengar-peeker, .fab-add-sticker, .sticker-trash-zone, .carrossel-slide, .carrossel-nav, .carrossel-dot'
         )
       ) {
         return;
@@ -2821,7 +2838,7 @@
     let currentY = -100;
     let visible = false;
 
-    const interactiveSelector = 'a, button, .sticker-item, .polaroid-card, .sticky-note, .scratch-canvas, .gift-box, .momoxiin-bubble, .ocean-paper-boat, .ocean-duck-couple, .hero-cat-gif-btn, .borzoi-cameo, .cat-banner-cameo, .gengar-peeker, .fab-add-sticker, .sticker-trash-zone';
+    const interactiveSelector = 'a, button, .sticker-item, .polaroid-card, .sticky-note, .scratch-canvas, .gift-box, .momoxiin-bubble, .ocean-paper-boat, .ocean-duck-couple, .hero-cat-gif-btn, .borzoi-cameo, .cat-banner-cameo, .gengar-peeker, .fab-add-sticker, .sticker-trash-zone, .carrossel-slide, .carrossel-nav, .carrossel-dot';
 
     window.addEventListener('pointermove', (e) => {
       if (e.pointerType && e.pointerType !== 'mouse') return;
@@ -3325,6 +3342,346 @@
     });
   }
 
+  function setupCarrosselBg() {
+    const wallEl = document.getElementById('carrossel-photo-wall');
+    const fundos = DATA.carrossel && Array.isArray(DATA.carrossel.fundosFotos) ? DATA.carrossel.fundosFotos : [];
+
+    if (wallEl && fundos.length) {
+      const shuffledPhotos = shuffleArray(fundos);
+      const rowCount = 4;
+      const wallFrag = document.createDocumentFragment();
+      const rows = Array.from({ length: rowCount }, () => []);
+
+      shuffledPhotos.forEach((src, i) => {
+        rows[i % rowCount].push(src);
+      });
+
+      rows.forEach((rowPhotos, rowIdx) => {
+        if (!rowPhotos.length) return;
+        const rowEl = document.createElement('div');
+        rowEl.className = `carrossel-wall-row ${rowIdx % 2 === 1 ? 'carrossel-wall-row--right' : 'carrossel-wall-row--left'}`;
+
+        const trackEl = document.createElement('div');
+        trackEl.className = 'carrossel-wall-track';
+        trackEl.style.setProperty('--wall-dur', `${48 + rowIdx * 9}s`);
+
+        // Garante largura folgada antes de duplicar para loop contínuo sem salto
+        let baseRow = [...rowPhotos];
+        while (baseRow.length < 8) {
+          baseRow = baseRow.concat(rowPhotos);
+        }
+        const loopPhotos = baseRow.concat(baseRow);
+
+        loopPhotos.forEach((src) => {
+          const tile = document.createElement('div');
+          tile.className = 'carrossel-wall-tile';
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = '';
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.draggable = false;
+          tile.appendChild(img);
+          trackEl.appendChild(tile);
+        });
+
+        rowEl.appendChild(trackEl);
+        wallFrag.appendChild(rowEl);
+      });
+
+      wallEl.replaceChildren(wallFrag);
+    }
+
+    const stage = document.getElementById('carrossel-bg-stage');
+    if (!stage) return;
+
+    const stickers = Array.isArray(DATA.carimbosDisponiveis) ? DATA.carimbosDisponiveis : [];
+    if (!stickers.length) return;
+
+    const picked = shuffleArray(stickers).slice(0, Math.min(24, stickers.length));
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const stageW = () => stage.clientWidth || window.innerWidth || 1000;
+    const stageH = () => stage.clientHeight || 720;
+
+    const roamers = picked.map((src, idx) => {
+      const size = Math.round(50 + Math.random() * 34);
+      const img = document.createElement('img');
+      img.className = 'retro-roamer';
+      img.src = src;
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.style.width = `${size}px`;
+      img.style.height = `${size}px`;
+      img.style.setProperty('--blink-dur', `${(2.2 + Math.random() * 2.4).toFixed(2)}s`);
+      img.style.setProperty('--blink-delay', `${(-Math.random() * 3).toFixed(2)}s`);
+
+      const mode = idx % 3;
+      const speed = 26 + Math.random() * 32;
+      let vx = 0;
+      let vy = 0;
+      if (mode === 0) {
+        vx = (Math.random() < 0.5 ? -1 : 1) * speed;
+        vy = (Math.random() - 0.5) * 14;
+      } else if (mode === 1) {
+        vx = (Math.random() - 0.5) * 14;
+        vy = (Math.random() < 0.5 ? -1 : 1) * speed * 0.78;
+      } else {
+        vx = (Math.random() < 0.5 ? -1 : 1) * speed * 0.85;
+        vy = (Math.random() < 0.5 ? -1 : 1) * speed * 0.65;
+      }
+
+      return {
+        img,
+        size,
+        x: Math.random() * Math.max(200, stageW()),
+        y: Math.random() * Math.max(200, stageH()),
+        vx,
+        vy,
+        rotBase: Math.round(-16 + Math.random() * 32),
+        spin: (Math.random() < 0.5 ? -1 : 1) * (8 + Math.random() * 14)
+      };
+    });
+
+    const frag = document.createDocumentFragment();
+    roamers.forEach((r) => frag.appendChild(r.img));
+    stage.replaceChildren(frag);
+
+    const paint = () => {
+      roamers.forEach((r) => {
+        r.img.style.transform = `translate3d(${r.x.toFixed(1)}px, ${r.y.toFixed(1)}px, 0) rotate(${r.rotBase.toFixed(1)}deg)`;
+      });
+    };
+
+    paint();
+    if (reduceMotion) return;
+
+    let isVisible = false;
+    let rafId = 0;
+    let lastTs = 0;
+    const secEl = document.getElementById('carrossel');
+
+    if (secEl && 'IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          const visibleNow = entries.some((entry) => entry.isIntersecting);
+          if (visibleNow && !isVisible) {
+            isVisible = true;
+            lastTs = performance.now();
+            rafId = requestAnimationFrame(step);
+          } else if (!visibleNow) {
+            isVisible = false;
+            if (rafId) cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        },
+        { threshold: 0.01 }
+      );
+      obs.observe(secEl);
+    } else {
+      isVisible = true;
+      lastTs = performance.now();
+    }
+
+    function step(now) {
+      if (!isVisible) return;
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+      lastTs = now;
+      const w = stageW();
+      const h = stageH();
+
+      for (let i = 0; i < roamers.length; i += 1) {
+        const r = roamers[i];
+        r.x += r.vx * dt;
+        r.y += r.vy * dt;
+        r.rotBase = (r.rotBase + r.spin * dt) % 360;
+
+        const pad = r.size + 18;
+        if (r.x < -pad) r.x = w + 10;
+        else if (r.x > w + pad) r.x = -r.size;
+
+        if (r.y < -pad) r.y = h + 10;
+        else if (r.y > h + pad) r.y = -r.size;
+
+        r.img.style.transform = `translate3d(${r.x.toFixed(1)}px, ${r.y.toFixed(1)}px, 0) rotate(${r.rotBase.toFixed(1)}deg)`;
+      }
+      rafId = requestAnimationFrame(step);
+    }
+
+    if (isVisible && !rafId) {
+      rafId = requestAnimationFrame(step);
+    }
+  }
+
+  function setupCarrossel() {
+    const cfg = DATA.carrossel;
+    if (!cfg || !Array.isArray(cfg.fotos) || !cfg.fotos.length) return;
+
+    const winTitle = document.getElementById('carrossel-window-title');
+    const secTitle = document.getElementById('carrossel-title');
+    const track = document.getElementById('carrossel-track');
+    const dotsEl = document.getElementById('carrossel-dots');
+    const btnPrev = document.getElementById('btn-carrossel-prev');
+    const btnNext = document.getElementById('btn-carrossel-next');
+    const secEl = document.getElementById('carrossel');
+    if (!track || !dotsEl) return;
+
+    if (winTitle && cfg.janelaTitulo) winTitle.textContent = cfg.janelaTitulo;
+    if (secTitle && cfg.titulo) secTitle.textContent = cfg.titulo;
+
+    const fotos = cfg.fotos;
+    const total = fotos.length;
+    let activeIdx = 0;
+    let autoTimer = 0;
+    let hovered = false;
+    let inView = false;
+
+    const slides = [];
+    const dots = [];
+
+    const trackFrag = document.createDocumentFragment();
+    const dotsFrag = document.createDocumentFragment();
+
+    const goTo = (nextIdx, playSound = false) => {
+      activeIdx = ((nextIdx % total) + total) % total;
+      updateSlides();
+      if (playSound) AudioEngine.playClick();
+    };
+
+    const updateSlides = () => {
+      const prevIdx = (activeIdx - 1 + total) % total;
+      const nextIdx = (activeIdx + 1) % total;
+
+      slides.forEach((slide, i) => {
+        slide.classList.remove('is-active', 'is-prev', 'is-next');
+        if (i === activeIdx) slide.classList.add('is-active');
+        else if (i === prevIdx) slide.classList.add('is-prev');
+        else if (i === nextIdx) slide.classList.add('is-next');
+      });
+
+      dots.forEach((dot, i) => {
+        const active = i === activeIdx;
+        dot.classList.toggle('is-active', active);
+        dot.setAttribute('aria-selected', String(active));
+      });
+    };
+
+    fotos.forEach((src, i) => {
+      const slide = document.createElement('div');
+      slide.className = 'carrossel-slide';
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = `Nossa foto ${i + 1}`;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.draggable = false;
+      slide.appendChild(img);
+
+      slide.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (i === activeIdx) {
+          AudioEngine.playPop(3);
+          slide.classList.remove('is-bouncing');
+          void slide.offsetWidth;
+          slide.classList.add('is-bouncing');
+        } else {
+          goTo(i, true);
+          resetAutoTimer();
+        }
+      });
+
+      slides.push(slide);
+      trackFrag.appendChild(slide);
+
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'carrossel-dot';
+      dot.setAttribute('role', 'tab');
+      dot.setAttribute('aria-label', `Ir para foto ${i + 1}`);
+      dot.addEventListener('click', (e) => {
+        e.stopPropagation();
+        goTo(i, true);
+        resetAutoTimer();
+      });
+
+      dots.push(dot);
+      dotsFrag.appendChild(dot);
+    });
+
+    track.replaceChildren(trackFrag);
+    dotsEl.replaceChildren(dotsFrag);
+    updateSlides();
+
+    const resetAutoTimer = () => {
+      if (autoTimer) clearInterval(autoTimer);
+      autoTimer = 0;
+      if (hovered || !inView || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      autoTimer = setInterval(() => {
+        if (!document.hidden && !hovered && inView) {
+          goTo(activeIdx + 1, false);
+        }
+      }, cfg.intervaloMs || 3200);
+    };
+
+    if (btnPrev) {
+      btnPrev.addEventListener('click', (e) => {
+        e.stopPropagation();
+        goTo(activeIdx - 1, true);
+        resetAutoTimer();
+      });
+    }
+
+    if (btnNext) {
+      btnNext.addEventListener('click', (e) => {
+        e.stopPropagation();
+        goTo(activeIdx + 1, true);
+        resetAutoTimer();
+      });
+    }
+
+    // Suporte a swipe horizontal com mouse ou dedo
+    let swipeStartX = 0;
+    let swiping = false;
+    track.addEventListener('pointerdown', (e) => {
+      swipeStartX = e.clientX;
+      swiping = true;
+    });
+    track.addEventListener('pointerup', (e) => {
+      if (!swiping) return;
+      swiping = false;
+      const dx = e.clientX - swipeStartX;
+      if (Math.abs(dx) > 42) {
+        goTo(dx < 0 ? activeIdx + 1 : activeIdx - 1, true);
+        resetAutoTimer();
+      }
+    });
+
+    if (secEl) {
+      secEl.addEventListener('pointerenter', () => {
+        hovered = true;
+        resetAutoTimer();
+      });
+      secEl.addEventListener('pointerleave', () => {
+        hovered = false;
+        resetAutoTimer();
+      });
+
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(
+          (entries) => {
+            inView = entries.some((entry) => entry.isIntersecting);
+            resetAutoTimer();
+          },
+          { threshold: 0.15 }
+        );
+        obs.observe(secEl);
+      } else {
+        inView = true;
+        resetAutoTimer();
+      }
+    }
+  }
+
   /* ------------------------------------------------------------------------
      BOOT
      ------------------------------------------------------------------------ */
@@ -3341,6 +3698,8 @@
     setupStickers();
     setupFinaleOceanBg();
     setupFinale();
+    setupCarrosselBg();
+    setupCarrossel();
     setupSillyCameos();
     setupStickerFabAndRgb();
     setupGlobalControls();

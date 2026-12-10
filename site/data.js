@@ -295,7 +295,8 @@ window.SITE_DATA = {
       mural: 10,
       wrapped: 10,
       raspadinha: 9,
-      finale: 10
+      finale: 10,
+      carrossel: 9
     }
   },
 
@@ -362,5 +363,47 @@ window.SITE_DATA = {
       'Que esse 10/12 seja mais um dia incrível e um passo enorme em rumo da nossa vida juntinhos como um casal casados heheheheh, sei que vai ser cheio de luzes, de cores, cristaleiras bonitas, gatinhos bonitinhos correndo pela casa, viagens incríveis, achadinhos kikikikikik muitos jojinhos, e que esse próximo ano de 2027 seja um ano repleto de muita conquista pra gente, que eu sei que vai vir.'
     ],
     assinatura: 'Com todo o meu amor, carinho, dedicação e muitas memórias, seu amorzinho, André Agas (ou dreagas kikikikii)'
+  },
+
+  // Ato 6 / Seção 6: O nosso Carrossel bonitinhooo (fotos automáticas retrofuturistas)
+  carrossel: {
+    janelaTitulo: 'CARROSSEL_10_12.EXE',
+    titulo: 'O nosso Carrossel bonitinhooo',
+    intervaloMs: 3200,
+    fotos: [
+      'assets/fotos/carrossel/CARROSSEL1.jpg',
+      'assets/fotos/carrossel/CARROSSEL2.jpg',
+      'assets/fotos/carrossel/CARROSSEL3.jpg',
+      'assets/fotos/carrossel/CARROSSEL4.jpg',
+      'assets/fotos/carrossel/CARROSSEL5.jpg',
+      'assets/fotos/carrossel/CARROSSEL6.jpg',
+      'assets/fotos/carrossel/CARROSSEL7.jpg',
+      'assets/fotos/carrossel/CARROSSEL8.jpg',
+      'assets/fotos/carrossel/CARROSSEL9.jpg',
+      'assets/fotos/carrossel/CARROSSEL10.jpg'
+    ],
+    fundosFotos: [
+      'assets/fotos/fundos/20241223_153144.jpg',
+      'assets/fotos/fundos/20241223_153210.jpg',
+      'assets/fotos/fundos/20241223_153214.jpg',
+      'assets/fotos/fundos/20250106_154450.jpg',
+      'assets/fotos/fundos/20250109_143357.jpg',
+      'assets/fotos/fundos/20260201_191532.jpg',
+      'assets/fotos/fundos/20260202_131316.jpg',
+      'assets/fotos/fundos/20260202_131326.jpg',
+      'assets/fotos/fundos/20260202_205817(0).jpg',
+      'assets/fotos/fundos/20260204_103006.jpg',
+      'assets/fotos/fundos/20260604_222046.jpg',
+      'assets/fotos/fundos/IMG-20231204-WA0508.jpg',
+      'assets/fotos/fundos/IMG-20231209-WA0707.jpg',
+      'assets/fotos/fundos/IMG-20241231-WA0037.jpg',
+      'assets/fotos/fundos/IMG-20241231-WA0041.jpg',
+      'assets/fotos/fundos/IMG-20241231-WA0042.jpg',
+      'assets/fotos/fundos/IMG-20260205-WA1115.jpg',
+      'assets/fotos/fundos/IMG-20260205-WA1195.jpg',
+      'assets/fotos/fundos/PXL_20231204_153647930.jpg',
+      'assets/fotos/fundos/PXL_20231211_105318503.jpg',
+      'assets/fotos/fundos/PXL_20231211_151729343.jpg'
+    ]
   }
 };

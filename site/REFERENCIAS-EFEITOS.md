@@ -61,10 +61,18 @@ Registro de todas as animações, shaders e componentes inspirados em catálogos
 ---
 
 ## 4C. Fundo Oceano em Escada com Praia, Barquinho, Patinhos e Bolhas de Apelidos (`#finale`)
-- **Onde está no site:** **Ato 5 — Grand Finale (`#finale`)**, atrás da carta retrô e das figurinhas/Modo Carimbo.
+- **Onde está no site:** **Ato 5 — Cartinha dedicada ao meu amor (`#finale`)**, atrás da carta retrô e das figurinhas/Modo Carimbo.
 - **Como foi implementado:**
-  - HTML & Assets (`site/index.html`): `.ocean-shoreline` (areia pastel + espuma ondulada + `#ocean-paper-boat` com `assets/icones/barquinho-papel.svg` + `#ocean-duck-couple` com `assets/icones/patinhos-casal.svg` nadando frente a frente), `.ocean-depth-steps`, `.ocean-sunrays`, 18 `.ocean-bubbles`, `.ocean-seabed` com 6 algas (`mar-alga.svg`) + `corais.webp`, `conchinha.webp`, `estrelinhas.webp`, `otaconchinha.webp`, `caracolozin.webp`, `#finale-ocean-stage` e `#ocean-momoxiin-layer`.
-  - CSS & JS (`site/styles.css`, `site/app.js`): `setupFinaleOceanBg()` anima ~20 `.webp` da pasta `customizado-mar/` em `requestAnimationFrame` com movimento fluido horizontal, vertical e diagonal livre, além de uma bolha gigante por vez alternando entre apelidos da Gael (`Momoxiin`, `Amoreco`, `Neném`, `Bubu`, `Gagazinho`, `Gaga`, `Dandan`, `Silly`) com coração pastel de cor sempre diferente da anterior.
+  - HTML & Assets (`site/index.html`): `.ocean-shoreline` (areia pastel + espuma ondulada + `#ocean-paper-boat` com `assets/icones/barquinho-papel.svg` + `#ocean-duck-couple` com `assets/icones/patinhos-casal.svg` nadando frente a frente), `.ocean-depth-steps`, `.ocean-sunrays`, 18 `.ocean-bubbles`, `.ocean-seabed` com 16 algas (`mar-alga.svg`), `#finale-ocean-stage` e `#ocean-momoxiin-layer`.
+  - CSS & JS (`site/styles.css`, `site/app.js`): `setupFinaleOceanBg()` anima ~32 `.webp` da pasta `customizado-mar/` em `requestAnimationFrame` com movimento fluido horizontal, vertical e diagonal livre sem linha de corte no rodapé, além de uma bolha gigante por vez alternando entre apelidos da Gael (`Momoxiin`, `Amoreco`, `Neném`, `Bubu`, `Gagazinho`, `Gaga`, `Dandan`, `Silly`) com coração pastel de cor sempre diferente da anterior.
+
+---
+
+## 4E. Seção 6 — Fotinhas & Carrossel (`#carrossel`)
+- **Onde está no site:** **Ato 6 — Fotinhas / O nosso Carrossel bonitinhooo (`#carrossel`)**, após a carta.
+- **Como foi implementado:**
+  - HTML & Assets (`site/index.html`, `site/data.js`): carrossel automático e interativo (sem legendas) com as 10 fotos de `site/assets/fotos/carrossel/CARROSSEL1.jpg`..`CARROSSEL10.jpg`, setas pastel (`seta-esquerda.svg` / `seta-direita.svg`) e bolinhas de navegação.
+  - Mural & Fundo (`site/styles.css`, `site/app.js`): `#carrossel-photo-wall` exibe as 21 fotos da pasta `site/assets/fotos/fundos/` em 4 faixas horizontais opacas deslizando alternadamente para esquerda e direita sob estrelas piscantes (`.retro-sparkle-grid`), enquanto `setupCarrosselBg()` anima apenas figurinhas sorteadas de `carimbosDisponiveis` (sem SVGs no fundo) atrás da janela retrô `CARROSSEL_10_12.EXE`.
 
 ---
 
