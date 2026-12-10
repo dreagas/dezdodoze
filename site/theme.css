@@ -3,48 +3,13 @@
    Altere qualquer cor ou fonte aqui para mudar o visual do site inteiro!
    ========================================================================== */
 
-/* Fontes disponíveis em site/assets/fonts/ para testar nos --fonte-* abaixo:
-   'Bungee', 'Caveat', 'Space Grotesk', 'Syne', 'VT323', 'Times New Roman',
-   'BiscuitCrab', 'BrightMiracle', 'Homebase', 'Homebase3D', 'Hundergad',
-   'MaquiHv', 'MatchaBlock', 'NakedPower', 'RemoraCamillaScript', 'Rushton',
-   'VintageCharge', 'WhatIWantForChristmas', 'YellowBanana' */
+/* Fontes locais salvas em site/assets/fonts/: 'Times New Roman' e 'BiscuitCrab'
+   (Bungee, Caveat, Space Grotesk, Syne e VT323 carregam via Google Fonts no index.html) */
 
 @font-face {
-  font-family: 'Bungee';
-  src: url('assets/fonts/Bungee-Regular.ttf') format('truetype');
+  font-family: 'BiscuitCrab';
+  src: url('assets/fonts/BiscuitCrab.otf') format('opentype');
   font-weight: 400 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Caveat';
-  src: url('assets/fonts/Caveat-Variable.ttf') format('truetype');
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Space Grotesk';
-  src: url('assets/fonts/SpaceGrotesk-Variable.ttf') format('truetype');
-  font-weight: 300 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Syne';
-  src: url('assets/fonts/Syne-Variable.ttf') format('truetype');
-  font-weight: 400 800;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'VT323';
-  src: url('assets/fonts/VT323-Regular.ttf') format('truetype');
-  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
@@ -78,126 +43,6 @@
   src: url('assets/fonts/timesbi.ttf') format('truetype');
   font-weight: 700;
   font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'BiscuitCrab';
-  src: url('assets/fonts/BiscuitCrab.otf') format('opentype');
-  font-weight: 400 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'BrightMiracle';
-  src: url('assets/fonts/BrightMiracle.ttf') format('truetype');
-  font-weight: 400 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'MaquiHv';
-  src: url('assets/fonts/MaquiHv.otf') format('opentype');
-  font-weight: 400 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'MaquiHv';
-  src: url('assets/fonts/MaquiHv_It.otf') format('opentype');
-  font-weight: 400 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'MatchaBlock';
-  src: url('assets/fonts/MatchaBlock.otf') format('opentype');
-  font-weight: 400 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'NakedPower';
-  src: url('assets/fonts/NakedPower_Bd.otf') format('opentype');
-  font-weight: 400 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'NakedPower';
-  src: url('assets/fonts/NakedPower_Bd_It.otf') format('opentype');
-  font-weight: 400 900;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'RemoraCamillaScript';
-  src: url('assets/fonts/RemoraCamillaScript.otf') format('opentype');
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Rushton';
-  src: url('assets/fonts/Rushton.ttf') format('truetype');
-  font-weight: 400 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'YellowBanana';
-  src: url('assets/fonts/YellowBanana.otf') format('opentype');
-  font-weight: 400 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Homebase';
-  src: url('assets/fonts/homebase.ttf') format('truetype');
-  font-weight: 400 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Homebase3D';
-  src: url('assets/fonts/homebase3d.ttf') format('truetype');
-  font-weight: 400 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'VintageCharge';
-  src: url('assets/fonts/VintageCharge-Regular.ttf') format('truetype');
-  font-weight: 400 800;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'WhatIWantForChristmas';
-  src: url('assets/fonts/WhatIWantForChristmas.ttf') format('truetype');
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Hundergad';
-  src: url('assets/fonts/HundergadDemo.ttf') format('truetype');
-  font-weight: 400 700;
-  font-style: normal;
   font-display: swap;
 }
 
@@ -236,10 +81,10 @@
   --bg-cap2: var(--cor-verde-pastel);         /* Ato 2: Mural de Polaroids */
   --bg-cap3: var(--cor-azul-marinho);         /* Ato 3: Nosso Wrapped */
   --bg-cap-raspadinha: var(--cor-verde-escuro); /* Ato 4: Raspadinha */
-  --bg-cap4: var(--cor-creme-retro);          /* Ato 5: Jornada no Scroll */
-  --bg-cap5: var(--cor-azul-escuro);          /* Ato 6: Grand Finale & Carimbo */
+  --bg-cap4: var(--cor-creme-retro);          /* Ato 5: Reserva */
+  --bg-cap5: var(--cor-azul-escuro);          /* Ato 5: Grand Finale & Carimbo */
 
-  /* --- Tipografia Original (Bungee, Syne, Space Grotesk, VT323, Caveat) --- */
+  /* --- Tipografia Original (Bungee, BiscuitCrab, Space Grotesk, VT323, Caveat + Times New Roman local) --- */
   --fonte-titulo: 'Bungee', cursive;
   --fonte-titulo-3d: 'Bungee', cursive;
   --fonte-display: 'BiscuitCrab', sans-serif;

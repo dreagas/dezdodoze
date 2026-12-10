@@ -32,13 +32,13 @@ window.SITE_DATA = {
     raspar: '',
     premioMaior: '',
     carimbo: '',
-    musicaFundo: ''
+    musicaFundo: 'assets/sons/gotham_love.mp3'
   },
 
   // Ponteiro animado customizado (Magic UI Pointer)
   pointer: {
     ativo: true,
-    icone: 'assets/icones/pointer-custom.svg'
+    icone: 'assets/icones/pointer-donut.svg'
   },
 
   // Ato 1: Hero / Chegada após abrir o presente
@@ -48,6 +48,46 @@ window.SITE_DATA = {
     tituloLinha1: 'FELIZ ANIVERSÁRIO DE NAMORO MOOOMOOOXIN!',
     tituloLinha2: 'FELIZ 10/12',
     iconeGatinho: 'assets/icones/gatinho-feliz.svg',
+    gatinhosGifs: [
+      'assets/gifs-gatinhos/cat-01.gif',
+      'assets/gifs-gatinhos/cat-02.gif',
+      'assets/gifs-gatinhos/cat-03.gif',
+      'assets/gifs-gatinhos/cat-04.gif',
+      'assets/gifs-gatinhos/cat-05.gif',
+      'assets/gifs-gatinhos/cat-06.gif',
+      'assets/gifs-gatinhos/cat-07.gif',
+      'assets/gifs-gatinhos/cat-08.gif',
+      'assets/gifs-gatinhos/cat-09.gif',
+      'assets/gifs-gatinhos/cat-10.gif',
+      'assets/gifs-gatinhos/cat-11.gif',
+      'assets/gifs-gatinhos/cat-12.gif',
+      'assets/gifs-gatinhos/cat-13.gif',
+      'assets/gifs-gatinhos/cat-14.gif',
+      'assets/gifs-gatinhos/cat-15.gif',
+      'assets/gifs-gatinhos/cat-vid-01.mp4',
+      'assets/gifs-gatinhos/cat-vid-02.mp4',
+      'assets/gifs-gatinhos/cat-vid-03.mp4',
+      'assets/gifs-gatinhos/cat-vid-04.mp4',
+      'assets/gifs-gatinhos/cat-vid-05.mp4',
+      'assets/gifs-gatinhos/cat-vid-06.mp4',
+      'assets/gifs-gatinhos/cat-vid-07.mp4',
+      'assets/gifs-gatinhos/cat-vid-08.mp4',
+      'assets/gifs-gatinhos/cat-vid-09.mp4',
+      'assets/gifs-gatinhos/cat-vid-10.mp4',
+      'assets/gifs-gatinhos/cat-vid-11.mp4',
+      'assets/gifs-gatinhos/cat-vid-12.mp4',
+      'assets/gifs-gatinhos/cat-vid-13.mp4',
+      'assets/gifs-gatinhos/cat-vid-14.mp4',
+      'assets/gifs-gatinhos/cat-vid-15.mp4',
+      'assets/gifs-gatinhos/cat-vid-16.mp4',
+      'assets/gifs-gatinhos/cat-vid-17.mp4',
+      'assets/gifs-gatinhos/cat-vid-18.mp4',
+      'assets/gifs-gatinhos/cat-vid-19.mp4',
+      'assets/gifs-gatinhos/cat-vid-20.mp4',
+      'assets/gifs-gatinhos/cat-vid-21.mp4',
+      'assets/gifs-gatinhos/cat-vid-22.mp4',
+      'assets/gifs-gatinhos/cat-vid-23.mp4'
+    ],
     subtitulo: 'De julho de 2022, até o pedido em 10/12, nossa história está cheia de boas memórias, piadas internas, brincadeiras, figurinhas, vontades, situações corriqueiras, e muitos, mas muitos sonhos mesmo que ainda vamos construir juntos, quero aproveitar bastante não só essa data mas sempre aproveitar contigo cada momento.',
     cloudShader: {
       speed: 1,
@@ -187,22 +227,31 @@ window.SITE_DATA = {
       }
     ],
     motivosAleatorios: [
-      'Porque até um dia comum fica mil vezes melhor quando eu tô contigo, rindo de qualquer bobeira.',
-      'Pelas nossas crises de riso vendo Very Very cheap fish e vídeos aleatórios de aquário juntos.',
-      'Quando você fica imitando blogueira nos nossos "Achadinhos" e me faz gargalhar do nada.',
-      'Porque você passa a toalha quentinha antes de eu sair do banho no frio só pra cuidar de mim.',
-      'Por aquele abraço gostoso que parece que o tempo para e tudo fica em paz na hora.',
-      'Pelas madrugadas inteiras conversando sem ver a hora passar, mesmo quando a gente já tá caindo de sono.',
-      'Por todos os momentos cozinhando juntos, do nosso Mac\'n Cheese com batatas rushwell até escolher lanchinhos saudáveis ksksk.',
-      'Porque dividir donuts, Snickers branco, Fanta Uva e até ovo com gema mole contigo tem outro sabor.',
-      'Pelas nossas jogatinas de Gartic, Planet Zoo e Papa\'s Donuteria como se a gente ainda tivesse todo o tempo do mundo.',
-      'Por aquele nosso primeiro encontro às 08:50 da manhã que eu nunca mais esqueci e que mudou tudo pra melhor.',
-      'Porque o nosso rolê perfeito não precisa de lugar chique nenhum, só de brechó, bugiganga e a gente junto rindo de tudo.',
-      'Pela nossa viagem incrível pras Cataratas e pelas fronteiras, vivendo tanta coisa boa lado a lado.',
+      'Porque mesmo um dia comum fica infinitas vezes melhor quando eu tô contigo, até na dopaminamaximum kskskks',
+      'Pelas nossas crises de riso vendo tiktok e vídeos aleatórios juntos, amo muuuuy',
+      'Quando você me mostra uma coisa engraçadinha e já emenda com sua risadinha linda junto',
+      'Porque cuida e se preocupa comigo de verdade, mesmo quando eu tô tortinho tortinho',
+      'Por todos os abraços gostosos que parece que o tempo para e tudo fica em paz e melhor, na hora',
+      'Pelas madrugadas inteiras conversando sem ver a hora passar, mesmo quando a gente tem que acordar cedo',
+      'Por todos os momentos cozinhando juntos, seja o Mac\'n Cheese ou seja só um Mochi gostosinho',
+      'Porque dividir qualquer comida, lanche, doce com você, ganha um outro sabor',
+      'Pelas nossas jogatinas, seja Terraria, seja Overwatch, Fortnite, Mario Party ou qualquer outro jojinho que jojamos juntos!',
+      'Por aquele dia no Gartic não foi um dia qualquer, foi o dia que moldou a minha vida',
+      'Porque o nosso rolê perfeito não precisa de lugar chique nenhum, pode ser só ir ver bugiganga e a gente junto oiando tudin',
+      'Pelas nossas viagens maneiras como a das cataratas, vivendo tanta coisa boa do seu ladinho',
       'Porque até escolher um sabonete verde da Amazônia ou ver qualquer coisinha verde musgo já me faz lembrar de você.',
-      'Pelo nosso sonho lindo de ter uma casa bem brasileira com carranca na porta, cristaleira feita por nós, muitas plantinhas e um Borzoi.',
-      'Porque ainda vamos viajar pra Tailândia, criar nossos futuros Meminhos e aproveitar muito mais 10/12 juntos.',
-      'Simplesmente porque você é o meu momoxinho e namorar contigo faz meus dias serem muito mais felizes.'
+      'Pelo nosso sonho lindo de ter uma casa bem arrumadinha, enfeitada, com muitas plantinhas, aquários e bixinhos fofos',
+      'Porque ainda vamos viajar muuuuy mais juntos, ainda precisamos conhecer a China né? Pelo menos algumas delas kikikikikik',
+      'Pelo simples fato de que você é o meu momoxinho e namorar contigo faz meus dias serem muito mais felizes.',
+      'Quando podemos ter um momento juntos nos fins de semana depois de uma semaninha cheia',
+      'Porque ter piadinhas e poder citar referências internas só nossa, é algo tão aconchegante',
+      'Pelo seu cheirinho que mais ninguém tem, e nunca vai ter, você simplesmente nasceu pra ser o meu momoxinho',
+      'Porque você também gosta de coisinhas de nerds, zoar coisinhas, ver sillydades e até mesmo brinquedinhooos',
+      'Por nossa vontade de estar juntos e construirmos coisas juntos',
+      'Por todos os dias que você me completa e me faz um bem danado',
+      'Pelas vezes que eu fico te assistindinho jogar e ficamos juntos comentando e rindo das coisinhas juntos',
+      'Por todos os filminhos juntos que ainda vamos assistir',
+      'Porque você me entende e sabe mesmo quando eu não consigo explicar'
     ]
   },
 
@@ -215,40 +264,26 @@ window.SITE_DATA = {
     textoPelicula: 'RASPE AQUI',
     premiosSecundarios: [
       {
-        id: 'premio-cafe',
-        badge: 'MIMO SURPRESA #01',
-        titulo: 'Vale Donuts + Fanta Uva + Snickers Branco',
-        descricao: 'Não foi o Prêmio Maior ainda, mas essa ficha garante o combo oficial de doces favoritos do casal!',
-        imagem: 'assets/fotos/foto-02.svg'
+        id: 'premio-ibirapuera',
+        badge: 'Prêmio #1',
+        titulo: 'Vale Rolê ou Vale Shoppinho',
+        statusTexto: 'Você descobriu: Nossa primeira saidinha para o parque do Ibirapuera, você lembra da gente indo catar pokémons? Foi tão divertido heheheheh.',
+        imagem: 'assets/fotos/raspadinha_foto1.jpg'
       },
       {
-        id: 'premio-date',
-        badge: 'MIMO SURPRESA #02',
-        titulo: 'Vale Rolê em Brechó & Bugigangas',
-        descricao: 'Zero lugar metido a chique: essa ficha libera um passeio de garimpo de achadinhos do jeito que a gente ama.',
-        imagem: 'assets/fotos/foto-03.svg'
-      },
-      {
-        id: 'premio-arte',
-        badge: 'MIMO SURPRESA #03',
-        titulo: 'Vale Noite de Mac\'n Cheese & Papa\'s Donuteria',
-        descricao: 'Comidinha boa feita juntos, maratona de Meu Malvado Favorito ou jogatina de Planet Zoo e Gartic sem hora pra acabar.',
-        imagem: 'assets/fotos/foto-04.svg'
-      },
-      {
-        id: 'premio-beijo',
-        badge: 'MIMO SURPRESA #04',
-        titulo: 'Vale Café da Manhã com Gema Mole & Toalha Quentinha',
-        descricao: 'Cuidado em dobro, franguinho empanado, abacaxi geladinho e mil beijinhos extras — e continua raspando que o prêmio maior tá vindo!',
-        imagem: 'assets/fotos/foto-06.svg'
+        id: 'premio-noite-casal',
+        badge: 'Prêmio #2',
+        titulo: 'Vale noite juntinhos',
+        statusTexto: 'Prêmio ótimo! Eu adoro pedir comidinhas contigo, fazer uma receitinhas juntos, assistir JoJo junto contigo, ter uma sessão de jogatinas ou até mesmo um filminho, é um ótimo rolêzinho também hehehehehe',
+        imagem: 'assets/fotos/raspadinha_foto2.jpg'
       }
     ],
     premioMaior: {
       id: 'premio-maior',
       badge: 'PRÊMIO MAIOR • 10/12',
-      titulo: 'O GRANDE PRÊMIO: NOSSO 10/12 & A VIDA INTEIRA JUNTOS!',
-      descricao: 'Você tirou o prêmio máximo! Todas as memórias de 2022 até aqui, a nossa futura casa brasileira cheia de plantas e o melhor que ainda vamos viver.',
-      imagem: 'assets/fotos/premio-maior.svg'
+      titulo: 'O grande prêmio: Comemorar mais um 10/12 contigo e nossa vida inteirinha juntoooos!',
+      statusTexto: 'JACKPOT! Você tirou o maior prêmio, passar a vida junto contigo vai ser incrível, e só tenho a agradecer por ter alguém incrível na minha vida como você mooomooxinhooo Euuuu teeeee amoooooooo muuuuyyyy',
+      imagem: 'assets/fotos/raspadinha_foto3.jpg'
     }
   },
 
@@ -320,12 +355,12 @@ window.SITE_DATA = {
   // Ato 6: Carta Final estilo Poolsuite
   carta: {
     janelaTitulo: 'CARTA_10_12.TXT',
-    titulo: 'Feliz nosso 10/12, momoxin!',
+    titulo: 'Eu te amo meu nenéeem! Feliz nosso Dez do Doze Momoxiiin!',
     paragrafos: [
-      'Montei esse cantinho cheio de cores, janelinhas retrô e lembranças porque um cartão comum nunca daria conta de tudo o que a gente vive desde julho de 2022.',
-      'Eu amo o nosso universo particular: das suas artes com nanquim e tudo em verde musgo até as risadas de "Very Very cheap fish", dos passeios em brechós e bazares às nossas noites de Planet Zoo, donuts e Mac\'n Cheese.',
-      'Que esse 10/12 seja mais um passo lindo rumo à nossa futura casa brasileira cheia de luz, com carranca na porta, cristaleira feita por nós, um Borzoi, nossa viagem para a Tailândia e nossos futuros Meminhos.'
+      'Eu montei todo esse sitezinho e cantinho cheio de sillydades, cheio de cores, com esse teminha retrô e janelinhas como uma lembrança, que não teria como passar para nenhum cartão comum, e que não teria como dar conta de tudo o que a gente viveu desde de julho de 2022.',
+      'Eu amo muuuuuuito mesmo o nosso universo particular, nossa praiazinha única, nosso quartinho colorido e nossa casa bem brasileirinha, amo muito suas particularidades, suas risadinhas, sua voz, sua personalidade, seu talento, seu amor, sua presença, seu calor, seu cheirinho, suas vontades, seus sentimentos, amoooooo muuuuuy tudo isso e muuuuy maaaiiiix hiihihihihihi, adoraria sim passar o resto da minha vida contigo pois ela significa muuuuito para mim, eu quero que a gente passe a ter muita coisa conquistada juntos, sendo primeiro nossa casinha, nosso carrinho, e muuuuy mais.',
+      'Que esse 10/12 seja mais um dia incrível e um passo enorme em rumo da nossa vida juntinhos como um casal casados heheheheh, sei que vai ser cheio de luzes, de cores, cristaleiras bonitas, gatinhos bonitinhos correndo pela casa, viagens incríveis, achadinhos kikikikikik muitos jojinhos, e que esse próximo ano de 2027 seja um ano repleto de muita conquista pra gente, que eu sei que vai vir.'
     ],
-    assinatura: 'Com todo o meu amor, em verde musgo e mil memórias — André'
+    assinatura: 'Com todo o meu amor, carinho, dedicação e muitas memórias, seu amorzinho, André Agas (ou dreagas kikikikii)'
   }
 };

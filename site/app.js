@@ -28,6 +28,7 @@
 
   let zCounter = 40;
   let soundEnabled = true;
+  let musicEnabled = true;
   let stampMode = false;
   let audioCtx = null;
   let lastScratchSoundAt = 0;
@@ -38,7 +39,9 @@
     max: 'assets/icones/ctrl-max.svg',
     restore: 'assets/icones/ctrl-restore.svg',
     soundOn: 'assets/icones/som-on.svg',
-    soundOff: 'assets/icones/som-off.svg'
+    soundOff: 'assets/icones/som-off.svg',
+    musicOn: 'assets/icones/musica-on.svg',
+    musicOff: 'assets/icones/musica-off.svg'
   };
 
   const WINDOW_ICONS = {
@@ -69,7 +72,7 @@
     },
     ensureBgm() {
       const bgmSrc = DATA.sons && DATA.sons.musicaFundo;
-      if (!bgmSrc || !soundEnabled) return;
+      if (!bgmSrc || !musicEnabled) return Promise.resolve(false);
       if (!bgmAudio) {
         bgmAudio = new Audio(bgmSrc);
         bgmAudio.loop = true;
@@ -77,12 +80,23 @@
       }
       if (!bgmStarted || bgmAudio.paused) {
         bgmStarted = true;
-        bgmAudio.play().catch(() => {});
+        return bgmAudio
+          .play()
+          .then(() => true)
+          .catch(() => {
+            bgmStarted = false;
+            return false;
+          });
       }
+      return Promise.resolve(true);
     },
     syncBgm() {
+      if (!bgmAudio && musicEnabled) {
+        this.ensureBgm();
+        return;
+      }
       if (!bgmAudio) return;
-      if (soundEnabled) {
+      if (musicEnabled) {
         bgmAudio.play().catch(() => {});
       } else {
         bgmAudio.pause();
@@ -290,7 +304,7 @@
   /* ------------------------------------------------------------------------
      DRAG & DROP UNIVERSAL (Pointer Events: mouse + toque)
      ------------------------------------------------------------------------ */
-  function makeDraggable(el, { boundsEl = null, onTap = null } = {}) {
+  function makeDraggable(el, { boundsEl = null, onTap = null, onDragStart = null, onDragMove = null, onDragEnd = null } = {}) {
     let startX = 0;
     let startY = 0;
     let origLeft = 0;
@@ -318,7 +332,10 @@
       if (!dragging) return;
       const dx = e.clientX - startX;
       const dy = e.clientY - startY;
-      if (Math.hypot(dx, dy) > 6) moved = true;
+      if (!moved && Math.hypot(dx, dy) > 6) {
+        moved = true;
+        if (typeof onDragStart === 'function') onDragStart(e);
+      }
       if (!moved) return;
 
       let nextLeft = origLeft + dx;
@@ -335,6 +352,7 @@
       el.style.top = `${nextTop}px`;
       el.style.right = 'auto';
       el.style.bottom = 'auto';
+      if (typeof onDragMove === 'function') onDragMove(e);
     });
 
     const endDrag = (e) => {
@@ -344,7 +362,9 @@
       if (el.hasPointerCapture(e.pointerId)) {
         el.releasePointerCapture(e.pointerId);
       }
-      if (!moved && typeof onTap === 'function') {
+      if (moved && typeof onDragEnd === 'function') {
+        onDragEnd(e);
+      } else if (!moved && typeof onTap === 'function') {
         onTap(e);
       }
     };
@@ -919,6 +939,196 @@
     requestAnimationFrame(draw);
   }
 
+  function setupHeroSkyPlane() {
+    const heroEl = document.getElementById('hero');
+    const laneEl = document.getElementById('hero-sky-lane');
+    const planeEl = document.getElementById('hero-sky-plane');
+    const bannerEl = document.getElementById('hero-sky-banner');
+    const ropeEl = document.getElementById('hero-sky-rope');
+    const aircraftEl = document.getElementById('hero-sky-aircraft');
+    if (!heroEl || !laneEl || !planeEl || !bannerEl || !aircraftEl) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cruiseVx = 76;
+    const getCruiseY = () => (window.innerWidth < 680 ? 58 : 66);
+
+    let state = 'flying'; // 'flying' | 'dragging' | 'returning'
+    let x = -420;
+    let y = getCruiseY();
+    let vx = cruiseVx;
+    let vy = 0;
+    let prevVx = cruiseVx;
+    let dragOffX = 0;
+    let dragOffY = 0;
+    let lastDragX = 0;
+    let lastDragY = 0;
+    let lastDragTime = 0;
+
+    // Física da faixa de pano (pêndulo + mola + amortecimento)
+    let bannerAngle = 0;
+    let bannerAngVel = 0;
+    let bannerLagY = 0;
+    let bannerVelY = 0;
+    let bannerSkew = 0;
+    let bannerSkewVel = 0;
+
+    let isVisible = true;
+    if (window.IntersectionObserver) {
+      const obs = new IntersectionObserver((entries) => {
+        isVisible = Boolean(entries[0] && entries[0].isIntersecting);
+      }, { threshold: 0.02 });
+      obs.observe(heroEl);
+    }
+
+    const clampVal = (v, min, max) => Math.max(min, Math.min(max, v));
+
+    planeEl.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      e.preventDefault();
+      const laneRect = laneEl.getBoundingClientRect();
+      state = 'dragging';
+      planeEl.classList.add('is-grabbed');
+      planeEl.setPointerCapture(e.pointerId);
+      dragOffX = e.clientX - laneRect.left - x;
+      dragOffY = e.clientY - laneRect.top - y;
+      lastDragX = x;
+      lastDragY = y;
+      lastDragTime = performance.now();
+      AudioEngine.playPop(2);
+    });
+
+    planeEl.addEventListener('pointermove', (e) => {
+      if (state !== 'dragging') return;
+      const laneRect = laneEl.getBoundingClientRect();
+      const minX = -(planeEl.offsetWidth * 0.45);
+      const maxX = Math.max(120, laneRect.width - 70);
+      const maxY = Math.max(120, laneRect.height - 64);
+      const nextX = clampVal(e.clientX - laneRect.left - dragOffX, minX, maxX);
+      const nextY = clampVal(e.clientY - laneRect.top - dragOffY, 16, maxY);
+
+      const now = performance.now();
+      const dtDrag = Math.max(0.008, (now - lastDragTime) / 1000);
+      const instVx = (nextX - lastDragX) / dtDrag;
+      const instVy = (nextY - lastDragY) / dtDrag;
+      vx = vx * 0.45 + instVx * 0.55;
+      vy = vy * 0.45 + instVy * 0.55;
+
+      x = nextX;
+      y = nextY;
+      lastDragX = nextX;
+      lastDragY = nextY;
+      lastDragTime = now;
+    });
+
+    const releasePlane = (e) => {
+      if (state !== 'dragging') return;
+      state = 'returning';
+      planeEl.classList.remove('is-grabbed');
+      if (e && planeEl.hasPointerCapture && planeEl.hasPointerCapture(e.pointerId)) {
+        planeEl.releasePointerCapture(e.pointerId);
+      }
+      vx = clampVal(vx, -240, 320);
+      vy = clampVal(vy, -320, 320);
+      AudioEngine.playFlip();
+    };
+
+    planeEl.addEventListener('pointerup', releasePlane);
+    planeEl.addEventListener('pointercancel', releasePlane);
+
+    let lastTime = performance.now();
+    const startTime = lastTime;
+
+    const tick = (now) => {
+      requestAnimationFrame(tick);
+      const dt = Math.min(0.045, Math.max(0.001, (now - lastTime) / 1000));
+      lastTime = now;
+
+      if (!isVisible || document.hidden) return;
+      const elapsed = (now - startTime) / 1000;
+      const laneW = laneEl.clientWidth || window.innerWidth;
+      const totalW = planeEl.offsetWidth || 420;
+      const cruiseY = getCruiseY();
+
+      if (reduceMotion) {
+        if (state === 'flying') {
+          x = Math.max(20, (laneW - totalW) * 0.5);
+          y = cruiseY;
+          vx = 0;
+          vy = 0;
+        } else if (state === 'returning') {
+          y += (cruiseY - y) * Math.min(1, 8 * dt);
+          const centerX = Math.max(20, (laneW - totalW) * 0.5);
+          x += (centerX - x) * Math.min(1, 6 * dt);
+          if (Math.abs(y - cruiseY) < 1 && Math.abs(x - centerX) < 1) {
+            state = 'flying';
+          }
+        }
+      } else if (state === 'flying') {
+        x += cruiseVx * dt;
+        if (x > laneW + 60) {
+          x = -(totalW + 40);
+        }
+        const targetY = cruiseY + Math.sin(elapsed * 2.1) * 5.5;
+        y += (targetY - y) * Math.min(1, 8 * dt);
+        vx = cruiseVx;
+        vy = Math.cos(elapsed * 2.1) * 12;
+      } else if (state === 'returning') {
+        const ay = (cruiseY - y) * 15 - vy * 4.6;
+        vy += ay * dt;
+        y += vy * dt;
+
+        vx += (cruiseVx - vx) * Math.min(1, 4.2 * dt);
+        x += vx * dt;
+        if (x > laneW + 80) {
+          x = -(totalW + 40);
+        }
+
+        if (Math.abs(y - cruiseY) < 1.2 && Math.abs(vy) < 8) {
+          state = 'flying';
+          vx = cruiseVx;
+        }
+      } else if (state === 'dragging') {
+        // Decai velocidade suavemente se o ponteiro parar enquanto segura
+        const dragIdleMs = now - lastDragTime;
+        if (dragIdleMs > 30) {
+          vx *= Math.pow(0.08, dt);
+          vy *= Math.pow(0.08, dt);
+        }
+      }
+
+      const ax = (vx - prevVx) / dt;
+      prevVx = vx;
+
+      const speedFactor = Math.min(1, Math.hypot(vx, vy) / 260);
+      const gravityDroop = state === 'dragging' ? (1 - speedFactor * 0.72) * 10 : 2.2;
+      const windWave = reduceMotion ? 0 : Math.sin(elapsed * 5.2) * (2.2 + speedFactor * 3.4);
+
+      const targetAngle = clampVal(vy * 0.055 - ax * 0.01 + gravityDroop + windWave * 0.45, -26, 26);
+      const targetLagY = clampVal(-vy * 0.045 + gravityDroop * 0.55, -22, 22);
+      const targetSkew = clampVal(windWave * 0.65 - vy * 0.025, -14, 14);
+
+      bannerAngVel += ((targetAngle - bannerAngle) * 62 - bannerAngVel * 7.2) * dt;
+      bannerAngle += bannerAngVel * dt;
+
+      bannerVelY += ((targetLagY - bannerLagY) * 58 - bannerVelY * 7.0) * dt;
+      bannerLagY += bannerVelY * dt;
+
+      bannerSkewVel += ((targetSkew - bannerSkew) * 66 - bannerSkewVel * 7.5) * dt;
+      bannerSkew += bannerSkewVel * dt;
+
+      const pitch = clampVal(vy * 0.045 + (reduceMotion ? 0 : Math.cos(elapsed * 2.1) * 1.8), -24, 24);
+
+      planeEl.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      aircraftEl.style.transform = `rotate(${pitch.toFixed(2)}deg)`;
+      bannerEl.style.transform = `translate3d(0, ${bannerLagY.toFixed(1)}px, 0) rotate(${bannerAngle.toFixed(2)}deg) skewY(${bannerSkew.toFixed(2)}deg)`;
+      if (ropeEl) {
+        ropeEl.style.transform = `rotate(${(bannerAngle * 0.55).toFixed(2)}deg)`;
+      }
+    };
+
+    requestAnimationFrame(tick);
+  }
+
   function setupHero() {
     const bannerTextEl = document.getElementById('hero-sky-banner-text');
     if (bannerTextEl && DATA.hero.faixaAviao) {
@@ -926,8 +1136,13 @@
     }
     setupHeroSplitTitle(document.getElementById('hero-title'));
     setupHeroCloudShader();
+    setupHeroSkyPlane();
     document.getElementById('hero-window-title').textContent = DATA.hero.janelaTitulo;
     document.getElementById('hero-subtitle').textContent = DATA.hero.subtitulo;
+    const sub2El = document.getElementById('hero-subtitle-2');
+    if (sub2El) {
+      sub2El.textContent = DATA.hero.subtitulo2 || '';
+    }
   }
 
   function animateHeroEntrance() {
@@ -1184,6 +1399,428 @@
     });
   }
 
+  function setupRaspadinhaBg() {
+    const stage = document.getElementById('raspadinha-bg-stage');
+    if (!stage) return;
+
+    const stickers = shuffleArray(DATA.carimbosDisponiveis || []);
+    const spaceIcons = [
+      'assets/icones/planeta-saturno.svg',
+      'assets/icones/planeta-azul.svg',
+      'assets/icones/planeta-rosa.svg',
+      'assets/icones/galaxia-pastel.svg'
+    ];
+    const asteroidIcon = 'assets/icones/asteroide-pastel.svg';
+
+    const specs = [];
+    for (let i = 0; i < 15 && stickers.length > 0; i += 1) {
+      specs.push({
+        src: stickers[i % stickers.length],
+        cls: 'space-floater space-floater--sticker',
+        size: Math.round(52 + Math.random() * 28),
+        spinRange: 38
+      });
+    }
+    spaceIcons.forEach((src) => {
+      specs.push({
+        src,
+        cls: 'space-floater space-floater--planet',
+        size: Math.round(56 + Math.random() * 26),
+        spinRange: 14
+      });
+    });
+    for (let i = 0; i < 5; i += 1) {
+      specs.push({
+        src: asteroidIcon,
+        cls: 'space-floater space-floater--asteroid',
+        size: Math.round(44 + Math.random() * 24),
+        spinRange: 34
+      });
+    }
+
+    if (!specs.length) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const stageW = () => stage.clientWidth || window.innerWidth || 1000;
+    const stageH = () => stage.clientHeight || 820;
+
+    const floaters = specs.map((spec) => {
+      const img = document.createElement('img');
+      img.className = spec.cls;
+      img.src = spec.src;
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.style.width = `${spec.size}px`;
+      img.style.height = `${spec.size}px`;
+
+      const dir = Math.random() * Math.PI * 2;
+      const speed = 16 + Math.random() * 26;
+      const spinDir = Math.random() < 0.5 ? -1 : 1;
+      const spinSpeed = spinDir * (12 + Math.random() * (spec.spinRange - 12));
+
+      return {
+        img,
+        size: spec.size,
+        x: Math.random() * Math.max(200, stageW()),
+        y: Math.random() * Math.max(200, stageH()),
+        vx: Math.cos(dir) * speed,
+        vy: Math.sin(dir) * speed,
+        angle: Math.random() * 360,
+        spinSpeed
+      };
+    });
+
+    const frag = document.createDocumentFragment();
+    floaters.forEach((f) => frag.appendChild(f.img));
+    stage.replaceChildren(frag);
+
+    const paint = () => {
+      for (let i = 0; i < floaters.length; i += 1) {
+        const f = floaters[i];
+        f.img.style.transform = `translate3d(${f.x.toFixed(1)}px, ${f.y.toFixed(1)}px, 0) rotate(${f.angle.toFixed(1)}deg)`;
+      }
+    };
+
+    paint();
+    if (reduceMotion) return;
+
+    let isVisible = false;
+    let rafId = 0;
+    let lastTs = 0;
+
+    const raspSection = document.getElementById('raspadinha');
+    if (raspSection && 'IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          const visibleNow = entries.some((entry) => entry.isIntersecting);
+          if (visibleNow && !isVisible) {
+            isVisible = true;
+            lastTs = performance.now();
+            rafId = requestAnimationFrame(step);
+          } else if (!visibleNow) {
+            isVisible = false;
+            if (rafId) cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        },
+        { threshold: 0.01 }
+      );
+      obs.observe(raspSection);
+    } else {
+      isVisible = true;
+      lastTs = performance.now();
+    }
+
+    function step(now) {
+      if (!isVisible) return;
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+      lastTs = now;
+      const w = stageW();
+      const h = stageH();
+
+      for (let i = 0; i < floaters.length; i += 1) {
+        const f = floaters[i];
+        f.x += f.vx * dt;
+        f.y += f.vy * dt;
+        f.angle = (f.angle + f.spinSpeed * dt) % 360;
+
+        const pad = f.size + 18;
+        if (f.x < -pad) f.x = w + 10;
+        else if (f.x > w + pad) f.x = -f.size;
+
+        if (f.y < -pad) f.y = h + 10;
+        else if (f.y > h + pad) f.y = -f.size;
+
+        f.img.style.transform = `translate3d(${f.x.toFixed(1)}px, ${f.y.toFixed(1)}px, 0) rotate(${f.angle.toFixed(1)}deg)`;
+      }
+
+      rafId = requestAnimationFrame(step);
+    }
+
+    if (isVisible && !rafId) {
+      rafId = requestAnimationFrame(step);
+    }
+  }
+
+  function setupFinaleOceanBg() {
+    const stage = document.getElementById('finale-ocean-stage');
+    const momoxiinLayer = document.getElementById('ocean-momoxiin-layer');
+    const boatBtn = document.getElementById('ocean-paper-boat');
+    if (!stage) return;
+
+    const customMarAssets = [
+      'assets/papeis-de-parede/customizado-mar/peixin.webp',
+      'assets/papeis-de-parede/customizado-mar/baleinha.webp',
+      'assets/papeis-de-parede/customizado-mar/arraias.webp',
+      'assets/papeis-de-parede/customizado-mar/taruguinha.webp',
+      'assets/papeis-de-parede/customizado-mar/aguinhas-vivas.webp',
+      'assets/papeis-de-parede/customizado-mar/peixin.webp',
+      'assets/papeis-de-parede/customizado-mar/baleinha.webp',
+      'assets/papeis-de-parede/customizado-mar/arraias.webp',
+      'assets/papeis-de-parede/customizado-mar/taruguinha.webp',
+      'assets/papeis-de-parede/customizado-mar/aguinhas-vivas.webp',
+      'assets/papeis-de-parede/customizado-mar/caracolozin.webp',
+      'assets/papeis-de-parede/customizado-mar/conchinha.webp',
+      'assets/papeis-de-parede/customizado-mar/corais.webp',
+      'assets/papeis-de-parede/customizado-mar/estrelinhas.webp',
+      'assets/papeis-de-parede/customizado-mar/otaconchinha.webp',
+      'assets/papeis-de-parede/customizado-mar/peixin.webp',
+      'assets/papeis-de-parede/customizado-mar/baleinha.webp',
+      'assets/papeis-de-parede/customizado-mar/taruguinha.webp',
+      'assets/papeis-de-parede/customizado-mar/aguinhas-vivas.webp',
+      'assets/papeis-de-parede/customizado-mar/arraias.webp'
+    ];
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const stageW = () => stage.clientWidth || window.innerWidth || 1000;
+    const stageH = () => stage.clientHeight || 720;
+
+    // Cria ~20 elementos com trajetórias horizontais, verticais e diagonais livres
+    const roamers = shuffleArray(customMarAssets).map((src, idx) => {
+      const size = Math.round(50 + Math.random() * 36);
+      const img = document.createElement('img');
+      img.className = 'ocean-roamer';
+      img.src = src;
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.style.width = `${size}px`;
+      img.style.height = `${size}px`;
+
+      // Modo de movimento: 0 = horizontal, 1 = vertical, 2 = diagonal
+      const mode = idx % 3;
+      const speed = 18 + Math.random() * 24;
+      let vx = 0;
+      let vy = 0;
+      if (mode === 0) {
+        vx = (Math.random() < 0.5 ? -1 : 1) * speed;
+        vy = (Math.random() - 0.5) * 8;
+      } else if (mode === 1) {
+        vx = (Math.random() - 0.5) * 10;
+        vy = (Math.random() < 0.5 ? -1 : 1) * speed * 0.72;
+      } else {
+        vx = (Math.random() < 0.5 ? -1 : 1) * speed * 0.85;
+        vy = (Math.random() < 0.5 ? -1 : 1) * speed * 0.58;
+      }
+
+      const w = stageW();
+      const h = stageH();
+      return {
+        img,
+        size,
+        x: Math.random() * Math.max(200, w),
+        y: Math.random() * Math.max(200, h),
+        vx,
+        vy,
+        phase: Math.random() * Math.PI * 2,
+        rotBase: Math.round(-12 + Math.random() * 24)
+      };
+    });
+
+    const frag = document.createDocumentFragment();
+    roamers.forEach((r) => frag.appendChild(r.img));
+    stage.replaceChildren(frag);
+
+    if (boatBtn) {
+      boatBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        AudioEngine.playPop(3);
+        boatBtn.classList.remove('is-splashing');
+        void boatBtn.offsetWidth;
+        boatBtn.classList.add('is-splashing');
+      });
+    }
+
+    const duckBtn = document.getElementById('ocean-duck-couple');
+    if (duckBtn) {
+      duckBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        AudioEngine.playPop(4);
+        duckBtn.classList.remove('is-splashing');
+        void duckBtn.offsetWidth;
+        duckBtn.classList.add('is-splashing');
+      });
+    }
+
+    // Bolha gigante clicável (1 por vez, apelidos da Gael + coração pastel sem repetir cor seguida)
+    let bubbleState = null;
+    if (momoxiinLayer) {
+      const bubbleNicknames = ['Momoxiin', 'Amoreco', 'Neném', 'Bubu', 'Gagazinho', 'Gaga', 'Dandan', 'Silly'];
+      const pastelHearts = ['#FFD6E2', '#FFE89E', '#CBE8C5', '#A6D8F5', '#DCC8FF', '#FFC4A8', '#9CE8DF', '#F7A6AD'];
+      let nickDeck = shuffleArray(bubbleNicknames);
+      let lastNick = '';
+      let lastHeart = '';
+
+      const bubbleBtn = document.createElement('button');
+      bubbleBtn.type = 'button';
+      bubbleBtn.className = 'momoxiin-bubble';
+      bubbleBtn.innerHTML =
+        '<span class="momoxiin-bubble__label"></span>' +
+        '<svg class="momoxiin-bubble__heart" viewBox="0 0 18 18" fill="none" aria-hidden="true">' +
+        '<path d="M9 15.3C9 15.3 2.5 10.9 2.5 6.4C2.5 4.2 4.2 2.6 6.2 2.6C7.4 2.6 8.4 3.2 9 4.2C9.6 3.2 10.6 2.6 11.8 2.6C13.8 2.6 15.5 4.2 15.5 6.4C15.5 10.9 9 15.3 9 15.3Z" fill="currentColor" stroke="#183426" stroke-width="1.4" stroke-linejoin="round"/>' +
+        '</svg>';
+      const bubbleLabelEl = bubbleBtn.querySelector('.momoxiin-bubble__label');
+      const bubbleHeartEl = bubbleBtn.querySelector('.momoxiin-bubble__heart');
+      momoxiinLayer.replaceChildren(bubbleBtn);
+
+      const assignNextBubbleIdentity = () => {
+        if (!nickDeck.length) {
+          nickDeck = shuffleArray(bubbleNicknames.filter((n) => n !== lastNick));
+          if (!nickDeck.length) nickDeck = [...bubbleNicknames];
+        }
+        const nick = nickDeck.pop();
+        lastNick = nick;
+
+        const heartCandidates = pastelHearts.filter((c) => c !== lastHeart);
+        const heartColor = heartCandidates[Math.floor(Math.random() * heartCandidates.length)] || pastelHearts[0];
+        lastHeart = heartColor;
+
+        if (bubbleLabelEl) bubbleLabelEl.textContent = nick;
+        if (bubbleHeartEl) bubbleHeartEl.style.color = heartColor;
+        bubbleBtn.setAttribute('aria-label', `Estourar bolha ${nick}`);
+      };
+
+      const spawnX = () => {
+        const w = momoxiinLayer.clientWidth || stageW();
+        return Math.max(24, Math.random() * Math.max(120, w - 140));
+      };
+
+      assignNextBubbleIdentity();
+      bubbleState = {
+        el: bubbleBtn,
+        assignNext: assignNextBubbleIdentity,
+        baseX: spawnX(),
+        y: (momoxiinLayer.clientHeight || stageH()) - 80,
+        popped: false,
+        phase: Math.random() * Math.PI * 2
+      };
+
+      const popBubble = (e) => {
+        e.stopPropagation();
+        if (bubbleState.popped) return;
+        bubbleState.popped = true;
+        AudioEngine.playPop(5);
+        bubbleBtn.classList.add('is-popped');
+
+        const rect = bubbleBtn.getBoundingClientRect();
+        const layerRect = momoxiinLayer.getBoundingClientRect();
+        const cx = rect.left - layerRect.left + rect.width / 2;
+        const cy = rect.top - layerRect.top + rect.height / 2;
+
+        for (let i = 0; i < 10; i += 1) {
+          const mini = document.createElement('span');
+          mini.className = 'momoxiin-mini-pop';
+          const angle = (Math.PI * 2 * i) / 10 + Math.random() * 0.4;
+          const dist = 36 + Math.random() * 54;
+          mini.style.left = `${cx - 8}px`;
+          mini.style.top = `${cy - 8}px`;
+          mini.style.setProperty('--dx', `${Math.round(Math.cos(angle) * dist)}px`);
+          mini.style.setProperty('--dy', `${Math.round(Math.sin(angle) * dist)}px`);
+          momoxiinLayer.appendChild(mini);
+          setTimeout(() => mini.remove(), 700);
+        }
+
+        setTimeout(() => {
+          const h = momoxiinLayer.clientHeight || stageH();
+          bubbleState.assignNext();
+          bubbleState.baseX = spawnX();
+          bubbleState.y = h + 20;
+          bubbleState.popped = false;
+          bubbleBtn.classList.remove('is-popped');
+        }, 2800);
+      };
+
+      bubbleBtn.addEventListener('click', popBubble);
+    }
+
+    const paintStaticPositions = () => {
+      roamers.forEach((r) => {
+        r.img.style.transform = `translate3d(${r.x.toFixed(1)}px, ${r.y.toFixed(1)}px, 0) rotate(${r.rotBase}deg)`;
+      });
+      if (bubbleState) {
+        bubbleState.el.style.transform = `translate3d(${bubbleState.baseX.toFixed(1)}px, ${(stageH() * 0.45).toFixed(1)}px, 0)`;
+      }
+    };
+
+    paintStaticPositions();
+    if (reduceMotion) return;
+
+    let isVisible = false;
+    let rafId = 0;
+    let lastTs = 0;
+
+    const finaleSection = document.getElementById('finale');
+    if (finaleSection && 'IntersectionObserver' in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          const visibleNow = entries.some((entry) => entry.isIntersecting);
+          if (visibleNow && !isVisible) {
+            isVisible = true;
+            lastTs = performance.now();
+            rafId = requestAnimationFrame(step);
+          } else if (!visibleNow) {
+            isVisible = false;
+            if (rafId) cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+        },
+        { threshold: 0.01 }
+      );
+      obs.observe(finaleSection);
+    } else {
+      isVisible = true;
+      lastTs = performance.now();
+    }
+
+    function step(now) {
+      if (!isVisible) return;
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+      lastTs = now;
+      const w = stageW();
+      const h = stageH();
+      const tSec = now * 0.001;
+
+      for (let i = 0; i < roamers.length; i += 1) {
+        const r = roamers[i];
+        r.x += r.vx * dt;
+        r.y += r.vy * dt;
+
+        const pad = r.size + 18;
+        if (r.x < -pad) r.x = w + 10;
+        else if (r.x > w + pad) r.x = -r.size;
+
+        if (r.y < -pad) r.y = h + 10;
+        else if (r.y > h + pad) r.y = -r.size;
+
+        const bobY = Math.sin(tSec * 1.4 + r.phase) * 4.5;
+        const flipX = r.vx > 2 ? -1 : 1;
+        const rot = r.rotBase + Math.sin(tSec * 1.1 + r.phase) * 5;
+        r.img.style.transform = `translate3d(${r.x.toFixed(1)}px, ${(r.y + bobY).toFixed(1)}px, 0) scaleX(${flipX}) rotate(${rot.toFixed(1)}deg)`;
+      }
+
+      if (bubbleState && !bubbleState.popped) {
+        bubbleState.y -= 28 * dt;
+        const mw = (momoxiinLayer && momoxiinLayer.clientWidth) || w;
+        const mh = (momoxiinLayer && momoxiinLayer.clientHeight) || h;
+        if (bubbleState.y < -140) {
+          bubbleState.y = mh + 30;
+          bubbleState.baseX = Math.max(24, Math.random() * Math.max(120, mw - 140));
+          if (bubbleState.assignNext) bubbleState.assignNext();
+        }
+        const swayX = bubbleState.baseX + Math.sin(tSec * 1.3 + bubbleState.phase) * 26;
+        const scalePulse = 1 + Math.sin(tSec * 2.2 + bubbleState.phase) * 0.04;
+        bubbleState.el.style.transform = `translate3d(${swayX.toFixed(1)}px, ${bubbleState.y.toFixed(1)}px, 0) scale(${scalePulse.toFixed(3)})`;
+      }
+
+      rafId = requestAnimationFrame(step);
+    }
+
+    if (isVisible && !rafId) {
+      rafId = requestAnimationFrame(step);
+    }
+  }
+
   /* ------------------------------------------------------------------------
      ATO 4: RASPADINHA DO PRÊMIO MAIOR (3 TENTATIVAS)
      ------------------------------------------------------------------------ */
@@ -1206,6 +1843,7 @@
     const statusEl = document.getElementById('raspadinha-status');
     const btnReveal = document.getElementById('btn-scratch-reveal');
     const btnNext = document.getElementById('btn-scratch-next');
+    const btnRetry = document.getElementById('btn-scratch-retry');
     const historicoEl = document.getElementById('raspadinha-historico');
 
     const total = cfg.totalTentativas || 3;
@@ -1222,6 +1860,20 @@
       pool = [...cfg.premiosSecundarios].sort(() => Math.random() - 0.5);
     };
 
+    const advanceToNextAttempt = () => {
+      if (!revealed) return;
+      AudioEngine.playClick();
+      if (attempt >= total) {
+        attempt = 1;
+        historico = [];
+        shufflePool();
+        renderHistorico();
+      } else {
+        attempt += 1;
+      }
+      loadAttempt();
+    };
+
     const renderFichas = () => {
       fichasEl.innerHTML = '';
       for (let i = 1; i <= total; i += 1) {
@@ -1229,10 +1881,16 @@
         const isCurrent = i === attempt;
         const isUsed = i < attempt;
         const isFinal = i === total;
+        const isNextReady = revealed && ((attempt < total && i === attempt + 1) || (attempt >= total && i === 1));
         pill.className = 'raspadinha-ficha';
         if (isCurrent) pill.classList.add('is-current');
         if (isUsed) pill.classList.add('is-used');
         if (isFinal && isCurrent) pill.classList.add('is-jackpot-ficha');
+        if (isNextReady) {
+          pill.classList.add('is-next-ready');
+          pill.title = attempt >= total ? 'Clique para jogar de novo' : `Clique para raspar a Ficha ${i}`;
+          pill.addEventListener('click', advanceToNextAttempt);
+        }
 
         pill.textContent = `Ficha ${i}/${total}`;
         fichasEl.appendChild(pill);
@@ -1252,7 +1910,7 @@
         mini.className = `raspadinha-mini${item.isJackpot ? ' is-jackpot' : ''}`;
         mini.innerHTML = `
           <img src="${item.imagem}" alt="${item.titulo}" />
-          <span>${item.isJackpot ? '🏆 ' : ''}${item.titulo}</span>
+          <span>${item.titulo}</span>
         `;
         historicoEl.appendChild(mini);
       });
@@ -1307,7 +1965,7 @@
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.font = 'bold 24px "Bungee", "Syne", sans-serif';
-      ctx.fillText(cfg.textoPelicula || 'RASPE AQUI ✨', w / 2, h / 2 - 10);
+      ctx.fillText(cfg.textoPelicula || 'RASPE AQUI', w / 2, h / 2 - 10);
       ctx.font = 'bold 16px "Space Grotesk", sans-serif';
       ctx.fillText(`Tentativa ${attempt} de ${total}`, w / 2, h / 2 + 20);
     };
@@ -1322,20 +1980,26 @@
       if (isJackpot) {
         currentPrize = { ...cfg.premioMaior, isJackpot: true };
       } else {
-        if (!pool.length) shufflePool();
-        currentPrize = { ...pool.pop(), isJackpot: false };
+        const list = cfg.premiosSecundarios || [];
+        const picked = list[(attempt - 1) % list.length] || cfg.premioMaior;
+        currentPrize = { ...picked, isJackpot: false };
       }
 
       cardEl.classList.toggle('is-jackpot', currentPrize.isJackpot);
+      cardEl.classList.remove('is-ready-next');
       badgeEl.textContent = currentPrize.badge;
       fotoEl.src = currentPrize.imagem;
       fotoEl.alt = currentPrize.titulo;
-      tituloEl.textContent = currentPrize.titulo;
-      descEl.textContent = currentPrize.descricao;
+      if (tituloEl) {
+        tituloEl.textContent = currentPrize.titulo;
+        tituloEl.hidden = true;
+      }
+      if (descEl) descEl.textContent = currentPrize.descricao || '';
 
       canvas.classList.remove('is-revealed');
       btnReveal.hidden = false;
-      btnNext.hidden = true;
+      if (btnNext) btnNext.hidden = true;
+      if (btnRetry) btnRetry.hidden = true;
       statusEl.textContent = `Tentativa ${attempt}/${total} — passe o dedo ou mouse para raspar!`;
 
       renderFichas();
@@ -1359,27 +2023,36 @@
       revealed = true;
       isDrawing = false;
       canvas.classList.add('is-revealed');
-      btnReveal.hidden = true;
-      btnNext.hidden = false;
+      cardEl.classList.add('is-ready-next');
+      if (tituloEl) tituloEl.hidden = false;
+      if (btnNext) {
+        btnNext.hidden = attempt >= total;
+      }
+      if (btnRetry) {
+        btnRetry.hidden = attempt < total;
+      }
 
       if (!historico.some((h) => h.id === currentPrize.id && h.attempt === attempt)) {
         historico.push({ ...currentPrize, attempt });
         renderHistorico();
       }
 
+      renderFichas();
+
       if (currentPrize.isJackpot) {
-        statusEl.textContent = '🏆 JACKPOT! Você tirou o PRÊMIO MAIOR!!';
-        btnNext.textContent = '🔁 Jogar de Novo';
+        statusEl.textContent = currentPrize.statusTexto || 'JACKPOT! Você tirou o PRÊMIO MAIOR!';
         AudioEngine.playJackpot();
         fireFireworks();
+      } else if (currentPrize.statusTexto) {
+        statusEl.textContent = currentPrize.statusTexto;
+        AudioEngine.playPop(attempt >= total - 1 ? 3 : 2);
+        fireConfetti({ particleCount: 42, spread: 65, origin: { y: 0.65 } });
       } else if (attempt === total - 1) {
-        statusEl.textContent = 'Quase!! A próxima ficha tem algo MUITO especial...';
-        btnNext.textContent = `🔥 Última Tentativa (${attempt + 1}/${total})`;
+        statusEl.textContent = `Quase!! Clique em "Próxima Raspadinha" para raspar a última!`;
         AudioEngine.playPop(3);
         fireConfetti({ particleCount: 45, spread: 65, origin: { y: 0.65 } });
       } else {
-        statusEl.textContent = `Você descobriu: ${currentPrize.titulo}!`;
-        btnNext.textContent = `🎲 Próxima Tentativa (${attempt + 1}/${total})`;
+        statusEl.textContent = `Você descobriu: ${currentPrize.titulo}! Clique em "Próxima Raspadinha" quando quiser continuar.`;
         AudioEngine.playPop(2);
         fireConfetti({ particleCount: 38, spread: 60, origin: { y: 0.65 } });
       }
@@ -1453,18 +2126,13 @@
       revealCurrentPrize();
     });
 
-    btnNext.addEventListener('click', () => {
-      AudioEngine.playClick();
-      if (attempt >= total) {
-        attempt = 1;
-        historico = [];
-        shufflePool();
-        renderHistorico();
-      } else {
-        attempt += 1;
-      }
-      loadAttempt();
-    });
+    if (btnNext) {
+      btnNext.addEventListener('click', advanceToNextAttempt);
+    }
+
+    if (btnRetry) {
+      btnRetry.addEventListener('click', advanceToNextAttempt);
+    }
 
     shufflePool();
     loadAttempt();
@@ -1517,11 +2185,40 @@
     img.draggable = false;
     el.appendChild(img);
 
+    const trashZone = document.getElementById('sticker-trash-zone');
+    const isOverTrash = (e) => {
+      if (!trashZone) return false;
+      const r = trashZone.getBoundingClientRect();
+      return (
+        e.clientX >= r.left - 24 &&
+        e.clientX <= r.right + 24 &&
+        e.clientY >= r.top - 24 &&
+        e.clientY <= r.bottom + 24
+      );
+    };
+
     makeDraggable(el, {
       boundsEl,
       onTap: () => {
         triggerStickerPop(el);
         AudioEngine.playStamp();
+      },
+      onDragStart: () => {
+        if (trashZone) trashZone.classList.add('is-visible');
+      },
+      onDragMove: (e) => {
+        const hit = isOverTrash(e);
+        if (trashZone) trashZone.classList.toggle('is-over', hit);
+        el.classList.toggle('is-over-trash', hit);
+      },
+      onDragEnd: (e) => {
+        const droppedInTrash = isOverTrash(e);
+        if (trashZone) trashZone.classList.remove('is-visible', 'is-over');
+        el.classList.remove('is-over-trash');
+        if (droppedInTrash) {
+          AudioEngine.playPop(1);
+          el.remove();
+        }
       }
     });
 
@@ -1687,7 +2384,7 @@
       if (!stampMode) return;
       if (
         e.target.closest(
-          'button, a, .retro-window, .polaroid-card, .sticker-item, .wrapped-card, .scratch-card, .depth-rail, .floating-tools, #win-taskbar'
+          'button, a, .retro-window, .polaroid-card, .sticker-item, .wrapped-card, .scratch-card, .depth-rail, .floating-tools, #win-taskbar, .momoxiin-bubble, .ocean-paper-boat, .ocean-duck-couple, .hero-cat-gif-btn, .borzoi-cameo, .cat-banner-cameo, .gengar-peeker, .fab-add-sticker, .sticker-trash-zone'
         )
       ) {
         return;
@@ -1770,6 +2467,23 @@
     }
     if (taskbarSoundImg) {
       taskbarSoundImg.src = soundEnabled ? ICON_PATHS.soundOn : ICON_PATHS.soundOff;
+    }
+  }
+
+  function setMusicEnabled(next) {
+    musicEnabled = Boolean(next);
+    const btnMusic = document.getElementById('btn-music');
+    const btnMusicImg = document.getElementById('btn-music-img');
+    const btnMusicLabel = document.getElementById('btn-music-label');
+
+    if (btnMusic) {
+      btnMusic.setAttribute('aria-pressed', String(musicEnabled));
+    }
+    if (btnMusicImg) {
+      btnMusicImg.src = musicEnabled ? ICON_PATHS.musicOn : ICON_PATHS.musicOff;
+    }
+    if (btnMusicLabel) {
+      btnMusicLabel.textContent = musicEnabled ? 'MÚSICA: ON' : 'MÚSICA: OFF';
     }
     AudioEngine.syncBgm();
   }
@@ -1907,6 +2621,7 @@
   function setupGlobalControls() {
     const btnSound = document.getElementById('btn-sound');
     const btnConfetti = document.getElementById('btn-confetti-global');
+    const btnMusic = document.getElementById('btn-music');
 
     btnSound.addEventListener('click', () => {
       setSoundEnabled(!soundEnabled);
@@ -1916,6 +2631,36 @@
     btnConfetti.addEventListener('click', () => {
       AudioEngine.playPop(4);
       fireConfettiShow(6);
+    });
+
+    if (btnMusic) {
+      btnMusic.addEventListener('click', () => {
+        AudioEngine.playClick();
+        setMusicEnabled(!musicEnabled);
+      });
+    }
+
+    // Inicia a música ao abrir o site; se o navegador bloquear autoplay sem clique, libera na 1ª interação
+    const unlockBgmOnInteraction = (e) => {
+      if (btnMusic && e.target && btnMusic.contains(e.target)) return;
+      if (!musicEnabled) {
+        cleanupUnlockListeners();
+        return;
+      }
+      AudioEngine.ensureBgm().then((started) => {
+        if (started) cleanupUnlockListeners();
+      });
+    };
+    const cleanupUnlockListeners = () => {
+      window.removeEventListener('pointerdown', unlockBgmOnInteraction);
+      window.removeEventListener('keydown', unlockBgmOnInteraction);
+    };
+
+    AudioEngine.ensureBgm().then((started) => {
+      if (!started && musicEnabled) {
+        window.addEventListener('pointerdown', unlockBgmOnInteraction);
+        window.addEventListener('keydown', unlockBgmOnInteraction);
+      }
     });
 
     // Depth Rail navegação e sincronização
@@ -2076,7 +2821,7 @@
     let currentY = -100;
     let visible = false;
 
-    const interactiveSelector = 'a, button, .sticker-item, .polaroid-card, .sticky-note, .scratch-canvas, .gift-box';
+    const interactiveSelector = 'a, button, .sticker-item, .polaroid-card, .sticky-note, .scratch-canvas, .gift-box, .momoxiin-bubble, .ocean-paper-boat, .ocean-duck-couple, .hero-cat-gif-btn, .borzoi-cameo, .cat-banner-cameo, .gengar-peeker, .fab-add-sticker, .sticker-trash-zone';
 
     window.addEventListener('pointermove', (e) => {
       if (e.pointerType && e.pointerType !== 'mouse') return;
@@ -2103,10 +2848,481 @@
     const tick = () => {
       currentX += (targetX - currentX) * 0.28;
       currentY += (targetY - currentY) * 0.28;
-      pointerEl.style.transform = `translate3d(${currentX - 6}px, ${currentY - 4}px, 0)`;
+      pointerEl.style.transform = `translate3d(${currentX - 16}px, ${currentY - 16}px, 0)`;
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
+  }
+
+  function setupSillyCameos() {
+    const container = document.getElementById('silly-cameos');
+    if (!container) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const borzoi = document.createElement('div');
+    borzoi.className = 'borzoi-cameo';
+    borzoi.innerHTML =
+      '<img class="borzoi-cameo__img" src="assets/icones/borzoi-comprido.svg" alt="Borzoi comprido" draggable="false" />' +
+      '<span class="borzoi-cameo__tag">let me do it for you</span>';
+    container.appendChild(borzoi);
+
+    const catFlyer = document.createElement('div');
+    catFlyer.className = 'cat-banner-cameo';
+    catFlyer.innerHTML =
+      '<span class="cat-banner-cameo__banner">Eu te amo muuuuuuuuuuyy</span>' +
+      '<img class="cat-banner-cameo__img" src="assets/icones/gatinho-voador.svg" alt="Gato Frajola levando faixa" draggable="false" />';
+    container.appendChild(catFlyer);
+
+    const attachInteractiveCruiser = ({
+      el,
+      bannerEl,
+      ropeEl = null,
+      cruiseVx = 86,
+      getStartY,
+      cooldownRange = [11000, 18000],
+      initialDelayMs = 4500,
+      bobAmp = 18
+    }) => {
+      const clampVal = (v, min, max) => Math.max(min, Math.min(max, v));
+      let state = 'waiting'; // 'waiting' | 'cruising' | 'dragging' | 'returning'
+      let x = -520;
+      let y = 160;
+      let vx = cruiseVx;
+      let vy = 0;
+      let slopeVy = 0;
+      let targetSlopeVy = 0;
+      let prevVx = cruiseVx;
+      let dragOffX = 0;
+      let dragOffY = 0;
+      let lastDragX = 0;
+      let lastDragY = 0;
+      let lastDragTime = 0;
+      let pointerDownX = 0;
+      let pointerDownY = 0;
+      let dragMoved = false;
+
+      let bannerAngle = 0;
+      let bannerAngVel = 0;
+      let bannerLagY = 0;
+      let bannerVelY = 0;
+
+      const scheduleNextPass = (delayMs) => {
+        state = 'waiting';
+        x = -620;
+        el.style.transform = 'translate3d(-999px, -999px, 0)';
+        setTimeout(() => {
+          const checkReady = () => {
+            if (document.body.classList.contains('locked')) {
+              setTimeout(checkReady, 800);
+              return;
+            }
+            const vh = window.innerHeight || 800;
+            const totalW = el.offsetWidth || 360;
+            x = -totalW - 50;
+            y = clampVal(getStartY(vh), 64, vh - 120);
+            slopeVy = -20 + Math.random() * 40;
+            targetSlopeVy = slopeVy;
+            vx = cruiseVx;
+            vy = slopeVy;
+            bannerAngle = 0;
+            bannerAngVel = 0;
+            bannerLagY = 0;
+            bannerVelY = 0;
+            state = 'cruising';
+          };
+          checkReady();
+        }, delayMs);
+      };
+
+      el.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        state = 'dragging';
+        dragMoved = false;
+        el.classList.add('is-grabbed');
+        el.setPointerCapture(e.pointerId);
+        dragOffX = e.clientX - x;
+        dragOffY = e.clientY - y;
+        pointerDownX = e.clientX;
+        pointerDownY = e.clientY;
+        lastDragX = x;
+        lastDragY = y;
+        lastDragTime = performance.now();
+        AudioEngine.playPop(4);
+      });
+
+      el.addEventListener('pointermove', (e) => {
+        if (state !== 'dragging') return;
+        if (Math.hypot(e.clientX - pointerDownX, e.clientY - pointerDownY) > 5) {
+          dragMoved = true;
+        }
+        const now = performance.now();
+        const dt = Math.max(0.008, (now - lastDragTime) / 1000);
+        const totalW = el.offsetWidth || 340;
+        const nextX = clampVal(e.clientX - dragOffX, -totalW * 0.4, (window.innerWidth || 1200) - 60);
+        const nextY = clampVal(e.clientY - dragOffY, 24, (window.innerHeight || 800) - 70);
+
+        vx = clampVal((nextX - lastDragX) / dt, -900, 900);
+        vy = clampVal((nextY - lastDragY) / dt, -900, 900);
+        x = nextX;
+        y = nextY;
+        lastDragX = nextX;
+        lastDragY = nextY;
+        lastDragTime = now;
+      });
+
+      const releaseCruiser = (e) => {
+        if (state !== 'dragging') return;
+        state = 'returning';
+        el.classList.remove('is-grabbed');
+        if (el.hasPointerCapture(e.pointerId)) {
+          el.releasePointerCapture(e.pointerId);
+        }
+        if (!dragMoved) {
+          el.classList.remove('is-booped');
+          void el.offsetWidth;
+          el.classList.add('is-booped');
+          vx = cruiseVx * 0.7;
+          vy = slopeVy;
+          return;
+        }
+        vx = clampVal(vx * 0.42, -320, 420);
+        vy = clampVal(vy * 0.42, -300, 300);
+        AudioEngine.playFlip();
+      };
+
+      el.addEventListener('pointerup', releaseCruiser);
+      el.addEventListener('pointercancel', releaseCruiser);
+
+      let lastTs = performance.now();
+      const phase = Math.random() * Math.PI * 2;
+
+      const tick = (now) => {
+        requestAnimationFrame(tick);
+        const dt = Math.min(0.045, Math.max(0.001, (now - lastTs) / 1000));
+        lastTs = now;
+        if (state === 'waiting' || document.hidden) return;
+
+        const vw = window.innerWidth || 1200;
+        const vh = window.innerHeight || 800;
+        const totalW = el.offsetWidth || 360;
+        const t = now * 0.001;
+
+        if (state === 'cruising') {
+          if (Math.random() < 0.015) {
+            targetSlopeVy = -26 + Math.random() * 52;
+          }
+          slopeVy += (targetSlopeVy - slopeVy) * Math.min(1, 1.8 * dt);
+          vx += (cruiseVx - vx) * Math.min(1, 2.5 * dt);
+
+          const waveVy =
+            Math.cos(t * 2.1 + phase) * bobAmp * 1.4 +
+            Math.sin(t * 4.6 + phase) * bobAmp * 0.45;
+          vy = slopeVy + waveVy;
+
+          x += vx * dt;
+          y += vy * dt;
+
+          if (y < 64) {
+            y = 64;
+            targetSlopeVy = Math.abs(targetSlopeVy) + 12;
+          } else if (y > vh - 108) {
+            y = vh - 108;
+            targetSlopeVy = -Math.abs(targetSlopeVy) - 12;
+          }
+
+          if (x > vw + 120) {
+            const [minCd, maxCd] = cooldownRange;
+            scheduleNextPass(minCd + Math.random() * (maxCd - minCd));
+            return;
+          }
+        } else if (state === 'returning') {
+          vx += (cruiseVx - vx) * Math.min(1, 3.2 * dt);
+          vy += (slopeVy - vy) * Math.min(1, 3.2 * dt);
+          x += vx * dt;
+          y += vy * dt;
+
+          if (y < 64) y += (64 - y) * Math.min(1, 5 * dt);
+          else if (y > vh - 108) y += (vh - 108 - y) * Math.min(1, 5 * dt);
+
+          if (Math.abs(vx - cruiseVx) < 8 && Math.abs(vy - slopeVy) < 10) {
+            state = 'cruising';
+          }
+        }
+
+        const speedScale = clampVal(vx / cruiseVx, -1.6, 2.6);
+        const accelX = clampVal((vx - prevVx) / Math.max(dt, 0.01), -1200, 1200);
+        prevVx = vx;
+
+        const targetAngle = clampVal(vy * 0.045 - accelX * 0.01 + Math.sin(t * 5.2 + phase) * 3.5, -24, 24);
+        const targetLagY = clampVal(-vy * 0.032 + Math.sin(t * 6.4 + phase) * 4, -22, 22);
+
+        bannerAngVel += (targetAngle - bannerAngle) * 110 * dt;
+        bannerAngVel *= Math.exp(-8.5 * dt);
+        bannerAngle += bannerAngVel * dt;
+
+        bannerVelY += (targetLagY - bannerLagY) * 120 * dt;
+        bannerVelY *= Math.exp(-8.5 * dt);
+        bannerLagY += bannerVelY * dt;
+
+        const tiltWhole = clampVal(vy * 0.045 + Math.sin(t * 4.4 + phase) * 3.2, -16, 16);
+        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${tiltWhole.toFixed(1)}deg)`;
+
+        if (bannerEl) {
+          const flutter = Math.sin(t * 8.2 + phase) * (1.8 + Math.abs(speedScale) * 0.9);
+          bannerEl.style.transform = `translate3d(0, ${bannerLagY.toFixed(1)}px, 0) rotate(${(bannerAngle + flutter * 0.45).toFixed(2)}deg)`;
+        }
+        if (ropeEl) {
+          ropeEl.style.transform = `translate3d(0, ${(bannerLagY * 0.5).toFixed(1)}px, 0) rotate(${(bannerAngle * 0.5).toFixed(2)}deg)`;
+        }
+      };
+
+      el.style.transform = 'translate3d(-999px, -999px, 0)';
+      scheduleNextPass(initialDelayMs);
+      requestAnimationFrame(tick);
+    };
+
+    attachInteractiveCruiser({
+      el: borzoi,
+      bannerEl: borzoi.querySelector('.borzoi-cameo__tag'),
+      cruiseVx: 82,
+      getStartY: (vh) => Math.round(vh * 0.52 + Math.random() * Math.max(90, vh * 0.28)),
+      cooldownRange: [13000, 21000],
+      initialDelayMs: 7500,
+      bobAmp: 14
+    });
+
+    attachInteractiveCruiser({
+      el: catFlyer,
+      bannerEl: catFlyer.querySelector('.cat-banner-cameo__banner'),
+      cruiseVx: 96,
+      getStartY: (vh) => Math.round(70 + Math.random() * Math.max(120, vh - 190)),
+      cooldownRange: [10000, 17000],
+      initialDelayMs: 3600,
+      bobAmp: 22
+    });
+
+    const gengarImgs = [
+      'assets/figurinhas/guenguinha.webp',
+      'assets/figurinhas/guenguinha2.webp'
+    ];
+    let gengarIdx = 0;
+
+    const gengar = document.createElement('img');
+    gengar.className = 'gengar-peeker from-right';
+    gengar.src = gengarImgs[0];
+    gengar.alt = 'Gengar espiando';
+    gengar.draggable = false;
+    container.appendChild(gengar);
+
+    let gengarHideTimer = 0;
+    const hideGengar = (playSound = false) => {
+      if (playSound) AudioEngine.playPop(5);
+      gengar.classList.add('is-scared');
+      gengar.classList.remove('is-peeking');
+      if (gengarHideTimer) {
+        clearTimeout(gengarHideTimer);
+        gengarHideTimer = 0;
+      }
+    };
+
+    gengar.addEventListener('pointerenter', () => hideGengar(true));
+    gengar.addEventListener('click', (e) => {
+      e.stopPropagation();
+      hideGengar(true);
+    });
+
+    const triggerGengarPeek = () => {
+      if (document.body.classList.contains('locked')) return;
+      gengarIdx = (gengarIdx + 1) % gengarImgs.length;
+      gengar.src = gengarImgs[gengarIdx];
+      gengar.classList.remove('from-left', 'from-right', 'is-peeking', 'is-scared');
+      const fromLeft = Math.random() < 0.5;
+      gengar.classList.add(fromLeft ? 'from-left' : 'from-right');
+      gengar.style.top = `${Math.round(18 + Math.random() * 58)}vh`;
+      void gengar.offsetWidth;
+      gengar.classList.add('is-peeking');
+      if (gengarHideTimer) clearTimeout(gengarHideTimer);
+      gengarHideTimer = setTimeout(() => hideGengar(false), 5400);
+    };
+
+    let startedAfterUnlock = false;
+    const checkUnlock = setInterval(() => {
+      if (!document.body.classList.contains('locked') && !startedAfterUnlock) {
+        startedAfterUnlock = true;
+        clearInterval(checkUnlock);
+        setTimeout(triggerGengarPeek, 4800);
+        setInterval(triggerGengarPeek, 18500);
+      }
+    }, 600);
+  }
+
+  function setupStickerFabAndRgb() {
+    const addBtn = document.getElementById('btn-add-sticker');
+    const trashZone = document.getElementById('sticker-trash-zone');
+    const palette = [
+      '#FFD6E2',
+      '#FFE89E',
+      '#CBE8C5',
+      '#A6D8F5',
+      '#DCC8FF',
+      '#FFC4A8',
+      '#9CE8DF',
+      '#F7A6AD',
+      '#B8F2E6',
+      '#FFCAD4'
+    ];
+
+    let lastPair = '';
+    const applyRandomRgbPair = () => {
+      let c1 = palette[Math.floor(Math.random() * palette.length)];
+      let c2 = palette[Math.floor(Math.random() * palette.length)];
+      while (c2 === c1 || `${c1}-${c2}` === lastPair) {
+        c1 = palette[Math.floor(Math.random() * palette.length)];
+        c2 = palette[Math.floor(Math.random() * palette.length)];
+      }
+      lastPair = `${c1}-${c2}`;
+      [addBtn, trashZone].forEach((el) => {
+        if (!el) return;
+        el.style.setProperty('--rgb-c1', c1);
+        el.style.setProperty('--rgb-c2', c2);
+      });
+    };
+
+    applyRandomRgbPair();
+    setInterval(applyRandomRgbPair, 7000);
+
+    const catalog = Array.isArray(DATA.carimbosDisponiveis) ? DATA.carimbosDisponiveis : [];
+    if (!addBtn || !catalog.length) return;
+    let deck = shuffleArray(catalog);
+
+    const getMostVisibleSection = () => {
+      const sections = Array.from(document.querySelectorAll('.act-section'));
+      const vh = window.innerHeight || 800;
+      let best = sections[0] || null;
+      let bestVisible = -1;
+      sections.forEach((sec) => {
+        const r = sec.getBoundingClientRect();
+        const vis = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
+        if (vis > bestVisible) {
+          bestVisible = vis;
+          best = sec;
+        }
+      });
+      return best;
+    };
+
+    addBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const sectionEl = getMostVisibleSection();
+      if (!sectionEl) return;
+      const layer = sectionEl.querySelector('.sticker-layer');
+      if (!layer) return;
+
+      if (!deck.length) deck = shuffleArray(catalog);
+      const src = deck.pop();
+      if (!src) return;
+
+      const secRect = sectionEl.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const size = Math.round(92 + Math.random() * 38);
+      const maxX = Math.max(20, secRect.width - size - 24);
+      const left = Math.round(16 + Math.random() * maxX);
+
+      // Spawna na faixa visível da tela dentro da seção atual
+      const visTop = Math.max(18, -secRect.top + 80);
+      const visBottom = Math.min(secRect.height - size - 24, -secRect.top + vh - 120);
+      const minY = Math.min(visTop, Math.max(18, secRect.height - size - 24));
+      const maxY = Math.max(minY + 12, visBottom);
+      const top = Math.round(minY + Math.random() * (maxY - minY));
+
+      const stickerEl = createStickerElement(
+        {
+          src,
+          top: `${top}px`,
+          left: `${left}px`,
+          tamanho: size,
+          rotacao: Math.round(-18 + Math.random() * 36),
+          stamped: true
+        },
+        sectionEl
+      );
+      zCounter += 1;
+      stickerEl.style.zIndex = String(zCounter);
+      layer.appendChild(stickerEl);
+      triggerStickerPop(stickerEl);
+      AudioEngine.playStamp();
+    });
+  }
+
+  function setupHeroCatGif() {
+    const row = document.getElementById('hero-cat-gif-row');
+    const gifs = DATA.hero && Array.isArray(DATA.hero.gatinhosGifs) ? DATA.hero.gatinhosGifs : [];
+    if (!row || !gifs.length) return;
+
+    const buttons = Array.from(row.querySelectorAll('.hero-cat-gif-btn'));
+    if (!buttons.length) return;
+
+    let deck = shuffleArray(gifs);
+    const activeSrcs = [];
+
+    const drawNextSrc = (excludeSrc = '') => {
+      if (!deck.length) {
+        deck = shuffleArray(gifs.filter((s) => s !== excludeSrc && !activeSrcs.includes(s)));
+        if (!deck.length) deck = shuffleArray(gifs);
+      }
+      const next = deck.pop();
+      if (gifs.length > buttons.length && activeSrcs.includes(next)) {
+        const alt = gifs.find((s) => !activeSrcs.includes(s) && s !== excludeSrc);
+        if (alt) return alt;
+      }
+      return next;
+    };
+
+    const renderSlotMedia = (btn, src) => {
+      const isVideo = src.toLowerCase().endsWith('.mp4');
+      if (isVideo) {
+        const vid = document.createElement('video');
+        vid.className = 'hero-cat-gif-media';
+        vid.src = src;
+        vid.autoplay = true;
+        vid.loop = true;
+        vid.muted = true;
+        vid.playsInline = true;
+        vid.setAttribute('aria-label', 'Gatinho dançando');
+        btn.replaceChildren(vid);
+        vid.play().catch(() => {});
+      } else {
+        const img = document.createElement('img');
+        img.className = 'hero-cat-gif-media';
+        img.src = src;
+        img.alt = 'Gatinho dançando';
+        img.draggable = false;
+        btn.replaceChildren(img);
+      }
+    };
+
+    const triggerBounce = (btn) => {
+      btn.classList.remove('is-popping');
+      void btn.offsetWidth;
+      btn.classList.add('is-popping');
+    };
+
+    buttons.forEach((btn, idx) => {
+      const initialSrc = drawNextSrc();
+      activeSrcs[idx] = initialSrc;
+      renderSlotMedia(btn, initialSrc);
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const prevSrc = activeSrcs[idx];
+        const nextSrc = drawNextSrc(prevSrc);
+        activeSrcs[idx] = nextSrc;
+        renderSlotMedia(btn, nextSrc);
+        AudioEngine.playPop(3);
+        triggerBounce(btn);
+      });
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -2115,13 +3331,18 @@
   document.addEventListener('DOMContentLoaded', () => {
     setupCustomPointer();
     setupHero();
+    setupHeroCatGif();
     setupPresenteGate();
     setupWindowSystem();
     setupMural();
     setupWrapped();
+    setupRaspadinhaBg();
     setupRaspadinha();
     setupStickers();
+    setupFinaleOceanBg();
     setupFinale();
+    setupSillyCameos();
+    setupStickerFabAndRgb();
     setupGlobalControls();
     setupScrollAnimations();
   });

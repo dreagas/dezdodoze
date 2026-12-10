@@ -12,7 +12,7 @@ Registro de todas as animações, shaders e componentes inspirados em catálogos
   - CSS (`site/styles.css`): `.custom-pointer`, animação contínua `pointerFloat` e ocultação do cursor nativo em `body.has-custom-pointer` (`@media (pointer: fine)`).
   - JS (`site/app.js`): função `setupCustomPointer()` com interpolação suave (`lerp`) em `requestAnimationFrame`.
   - Configuração (`site/data.js`): `SITE_DATA.pointer`
-- **Ícone customizável:** `site/assets/icones/pointer-custom.svg` *(basta trocar este arquivo ou mudar o caminho em `data.js`)*.
+- **Ícone customizável:** `site/assets/icones/pointer-donut.svg` *(cursor em formato de donut pastel; basta trocar este arquivo ou mudar o caminho em `data.js`)*.
 
 ---
 
@@ -41,12 +41,40 @@ Registro de todas as animações, shaders e componentes inspirados em catálogos
 
 ---
 
-## 4. Grade Retrô em Perspectiva (`Magic UI — Retro Grid`)
+## 4. Grade Retrô Vaporwave em Perspectiva (`Magic UI — Retro Grid` + RGB 10s)
 - **Referência original:** https://magicui.design/docs/components/retro-grid
-- **Onde está no site:** **Ato 2 — Mural de Polaroids (`#mural`)**, atrás do mural e das figurinhas arrastáveis.
+- **Onde está no site:** **Ato 2 — Mural de Polaroids (`#mural`)**, ocupando todo o fundo do mural com céu Vaporwave/Retrowave, sol estilizado e grade 3D alta atrás do mural e das figurinhas arrastáveis.
 - **Como foi implementado:**
-  - HTML (`site/index.html`): `<div class="retro-grid">` dentro de `#mural`.
-  - CSS (`site/styles.css`): `.retro-grid`, `.retro-grid__plane` (`rotateX(65deg)` em `perspective: 200px`), `.retro-grid__lines` com animação contínua `retroGridScroll` e `.retro-grid__fade` integrando suavemente com o fundo verde pastel.
+  - HTML (`site/index.html`): `<div class="retro-grid">` com `.retro-grid__sky` (estrelas, sol listrado synthwave `.retro-grid__sun` e linha de horizonte `.retro-grid__horizon`) + `.retro-grid__plane` / `.retro-grid__lines` dentro de `#mural`.
+  - CSS (`site/styles.css`): `.retro-grid__plane` (`rotateX(70deg)` em `perspective: 360px`) com ciclo RGB suave de 10 segundos (`retroGridRgb 10s linear infinite`), `.retro-grid__lines` (`retroGridScroll 14s linear infinite`) e `.mural-stage` translúcido para manter o grid visível atrás das Polaroids.
+
+---
+
+## 4B. Fundo Espacial em Gravidade Zero (`#raspadinha`)
+- **Onde está no site:** **Ato 4 — Raspadinha (`#raspadinha`)**, atrás da janela `RASPADINHA_DA_SORTE.EXE`.
+- **Como foi implementado:**
+  - HTML (`site/index.html`): `<div class="raspadinha-space-backdrop">` (nebulosa, três camadas densas de estrelas pontilhadas, galáxia inclinada, sol atravessando com `sol-espacial.svg`, cometas com `cometa-pastel.svg` e estrelas cadentes) + `<div id="raspadinha-bg-stage" class="raspadinha-bg-stage">`.
+  - CSS (`site/styles.css`): fundo cósmico escuro (`#080C1F → #101738 → #0B1026`), `spaceTwinkle`, `spaceSunDrift`, `spaceCometFly`, `spaceShoot` e `.space-floater`.
+  - JS (`site/app.js`): `setupRaspadinhaBg()` anima via `requestAnimationFrame` figurinhas `.webp`, planetas/galáxia e asteroides (`asteroide-pastel.svg`) flutuando em todas as direções e girando em gravidade zero.
+- **Ícones adicionados:** `site/assets/icones/planeta-saturno.svg`, `planeta-azul.svg`, `planeta-rosa.svg`, `galaxia-pastel.svg`, `sol-espacial.svg`, `asteroide-pastel.svg`, `cometa-pastel.svg`, `seta-direita.svg` e `btn-refazer.svg`.
+
+---
+
+## 4C. Fundo Oceano em Escada com Praia, Barquinho, Patinhos e Bolhas de Apelidos (`#finale`)
+- **Onde está no site:** **Ato 5 — Grand Finale (`#finale`)**, atrás da carta retrô e das figurinhas/Modo Carimbo.
+- **Como foi implementado:**
+  - HTML & Assets (`site/index.html`): `.ocean-shoreline` (areia pastel + espuma ondulada + `#ocean-paper-boat` com `assets/icones/barquinho-papel.svg` + `#ocean-duck-couple` com `assets/icones/patinhos-casal.svg` nadando frente a frente), `.ocean-depth-steps`, `.ocean-sunrays`, 18 `.ocean-bubbles`, `.ocean-seabed` com 6 algas (`mar-alga.svg`) + `corais.webp`, `conchinha.webp`, `estrelinhas.webp`, `otaconchinha.webp`, `caracolozin.webp`, `#finale-ocean-stage` e `#ocean-momoxiin-layer`.
+  - CSS & JS (`site/styles.css`, `site/app.js`): `setupFinaleOceanBg()` anima ~20 `.webp` da pasta `customizado-mar/` em `requestAnimationFrame` com movimento fluido horizontal, vertical e diagonal livre, além de uma bolha gigante por vez alternando entre apelidos da Gael (`Momoxiin`, `Amoreco`, `Neném`, `Bubu`, `Gagazinho`, `Gaga`, `Dandan`, `Silly`) com coração pastel de cor sempre diferente da anterior.
+
+---
+
+## 4D. Cameos Divertidos Globais (Borzoi Comprido, Gato Frajola & Gengar Espião)
+- **Onde estão no site:** Flutuando sobre a tela após abrir o presente (ou pular com `Shift + P`), via `#silly-cameos` (`setupSillyCameos()` em `site/app.js`).
+- **Elementos:**
+  - **Borzoi gigante (`assets/icones/borzoi-comprido.svg`):** atravessa com física interativa (balançando na diagonal/subindo/descendo, arrastável pelo mouse e retornando ao rumo ao soltar) com a plaquinha *"let me do it for you"*.
+  - **Gato Frajola (`assets/icones/gatinho-voador.svg`):** gato frajola preto e branco de corpo completo levando a faixa *"Eu te amo muuuuuuuuuuyy"* colada no rabinho, com a mesma física interativa do aviãozinho.
+  - **Gengar espião (`assets/figurinhas/guenguinha.webp` e `guenguinha2.webp`):** espia periodicamente das bordas esquerda/direita e foge ao passar o mouse ou clicar.
+  - **Botão (+) preenchido e Lixeira Pastel RGB:** `btn-mais-tracejado.svg` e `lixeira-pastel.svg` com degradê pastel de 2 cores alternando a cada 7 segundos (`setupStickerFabAndRgb()`).
 
 ---
 

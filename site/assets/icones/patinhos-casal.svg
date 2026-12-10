@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 62" fill="none">
+  <!-- Ondinhas pastel -->
+  <path d="M8 50C16 46 24 54 34 50C44 46 52 54 62 50C72 46 80 54 90 50C100 46 106 52 110 49" stroke="#A6D8F5" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Patinho esquerdo olhando PARA A DIREITA (rumo ao par!) -->
+  <path d="M12 41C11 33 17 30 25 31C23 23 26 16 33 15C40 15 44 21 43 29C47 32 49 39 45 45C42 49 34 50 24 50C16 50 13 46 12 41Z" fill="#FFE89E" stroke="#183426" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M43 22L52 24L43 27Z" fill="#FFB84D" stroke="#183426" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="38" cy="21" r="1.8" fill="#183426"/>
+  <ellipse cx="34" cy="25" rx="2.6" ry="1.5" fill="#FFD6E2"/>
+  <path d="M27 16L31 12L34 16L30 19Z" fill="#556B2F" stroke="#183426" stroke-width="1.3" stroke-linejoin="round"/>
+  <path d="M22 37C28 36 33 38 35 42" stroke="#183426" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Patinho direito olhando PARA A ESQUERDA (olhando pro patinho esquerdo!) -->
+  <path d="M104 41C105 33 99 30 91 31C93 23 90 16 83 15C76 15 72 21 73 29C69 32 67 39 71 45C74 49 82 50 92 50C100 50 103 46 104 41Z" fill="#FFF8EC" stroke="#183426" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M73 22L64 24L73 27Z" fill="#FFB84D" stroke="#183426" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="78" cy="21" r="1.8" fill="#183426"/>
+  <ellipse cx="82" cy="25" rx="2.6" ry="1.5" fill="#FFD6E2"/>
+  <path d="M94 37C88 36 83 38 81 42" stroke="#183426" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Coração verde musgo bem no meio entre os dois -->
+  <path d="M58 18C58 18 51.5 13.4 51.5 9.8C51.5 7.3 53.5 5.8 55.6 6.5C56.8 7 57.5 8 58 8.9C58.5 8 59.2 7 60.4 6.5C62.5 5.8 64.5 7.3 64.5 9.8C64.5 13.4 58 18 58 18Z" fill="#556B2F" stroke="#183426" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>
