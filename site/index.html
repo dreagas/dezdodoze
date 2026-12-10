@@ -16,10 +16,12 @@
   <!-- Controles minimalistas no canto (sem navbar!) -->
   <div class="floating-tools" aria-label="Controles rápidos">
     <button id="btn-sound" class="retro-btn retro-btn--sm retro-btn--rosa" type="button" aria-pressed="true">
-      🔊 SOM: ON
+      <img id="btn-sound-img" class="btn-icon-svg" src="assets/icones/som-on.svg" alt="" draggable="false" />
+      <span id="btn-sound-label">SOM: ON</span>
     </button>
     <button id="btn-confetti-global" class="retro-btn retro-btn--sm" type="button">
-      🎉 CONFETE
+      <img class="btn-icon-svg" src="assets/icones/btn-confete.svg" alt="" draggable="false" />
+      <span>CONFETE</span>
     </button>
   </div>
 
@@ -29,8 +31,7 @@
     <button class="depth-rail__item" data-target="mural" data-label="02 • Polaroids" type="button">02</button>
     <button class="depth-rail__item" data-target="wrapped" data-label="03 • Wrapped" type="button">03</button>
     <button class="depth-rail__item" data-target="raspadinha" data-label="04 • Raspadinha" type="button">04</button>
-    <button class="depth-rail__item" data-target="jornada" data-label="05 • Jornada" type="button">05</button>
-    <button class="depth-rail__item" data-target="finale" data-label="06 • Carta" type="button">06</button>
+    <button class="depth-rail__item" data-target="finale" data-label="05 • Carta" type="button">05</button>
   </aside>
 
   <!-- ATO 0: PORTAL DO PRESENTE -->
@@ -264,9 +265,17 @@
     <!-- ATO 1: HERO DE CHEGADA -->
     <section id="hero" class="act-section act-hero" data-act="hero">
       <canvas id="hero-cloud-canvas" class="hero-cloud-canvas" aria-hidden="true"></canvas>
+      <div class="hero-sky-lane" aria-label="Feliz 10/12 comemorando três anos de namoro">
+        <div class="hero-sky-plane">
+          <div class="hero-sky-banner">
+            <span id="hero-sky-banner-text" class="hero-sky-banner__text">Feliz 10/12 comemorando três anos de namoro</span>
+          </div>
+          <span class="hero-sky-rope" aria-hidden="true"></span>
+          <img class="hero-sky-aircraft" src="assets/icones/aviao-retro.svg" alt="" draggable="false" />
+        </div>
+      </div>
       <div id="stickers-hero" class="sticker-layer"></div>
       <div class="act-inner hero-layout">
-        <div id="hero-date-badge" class="hero-date-badge">10 DE DEZEMBRO</div>
         <h2 id="hero-title" class="hero-title">
           FELIZ ANIVERSÁRIO DE NAMORO MOOOMOOOXIN!<br />
           FELIZ 10/12
@@ -300,7 +309,10 @@
           </div>
         </div>
 
-        <div class="scroll-cue">Deslize para ver mais da nossa história</div>
+        <div class="scroll-cue">
+          <span>Deslize para ver mais da nossa história</span>
+          <img class="btn-icon-svg btn-icon-svg--pixel" src="assets/icones/seta-pixel-baixo.svg" alt="" draggable="false" />
+        </div>
       </div>
     </section>
 
@@ -314,10 +326,10 @@
       </div>
       <div class="retro-marquee retro-marquee--amarelo" data-marquee-dir="-1" aria-hidden="true">
         <div class="retro-marquee__track">
-          <span>10/12 ★ NOSSO MURAL DE POLAROIDS ★ VERDE MUSGO ★ MEMÓRIAS REAIS ★</span>
-          <span>10/12 ★ NOSSO MURAL DE POLAROIDS ★ VERDE MUSGO ★ MEMÓRIAS REAIS ★</span>
-          <span>10/12 ★ NOSSO MURAL DE POLAROIDS ★ VERDE MUSGO ★ MEMÓRIAS REAIS ★</span>
-          <span>10/12 ★ NOSSO MURAL DE POLAROIDS ★ VERDE MUSGO ★ MEMÓRIAS REAIS ★</span>
+          <span>10/12 ★ NOSSO MURAL DE POLAROIDS ★ NOSSAS FOTINHAS ★ MEMÓRIAS REAIS ★</span>
+          <span>10/12 ★ NOSSO MURAL DE POLAROIDS ★ NOSSAS FOTINHAS ★ MEMÓRIAS REAIS ★</span>
+          <span>10/12 ★ NOSSO MURAL DE POLAROIDS ★ NOSSAS FOTINHAS ★ MEMÓRIAS REAIS ★</span>
+          <span>10/12 ★ NOSSO MURAL DE POLAROIDS ★ NOSSAS FOTINHAS ★ MEMÓRIAS REAIS ★</span>
         </div>
       </div>
       <div class="retro-grid" aria-hidden="true">
@@ -329,7 +341,7 @@
       <div id="stickers-mural" class="sticker-layer"></div>
       <div class="act-inner">
         <div class="section-header">
-          <span class="section-pill">ATO 02 • SCRAPBOOK INTERATIVO</span>
+          <span class="section-pill">ATO 02 • SCRAPBOOK</span>
           <h2 class="section-title">NOSSO MURAL DE POLAROIDS</h2>
           <p class="section-subtitle">
             Arraste as fotos pela tela, jogue as figurinhas pro lado e clique em <strong>Virar ↻</strong> (ou dê duplo clique) para ler o recado escondido atrás!
@@ -337,8 +349,14 @@
         </div>
 
         <div class="mural-toolbar">
-          <button id="btn-organize" class="retro-btn retro-btn--verde" type="button">📐 Organizar Mural</button>
-          <button id="btn-mess" class="retro-btn retro-btn--rosa" type="button">🌪️ Bagunçar Tudo</button>
+          <button id="btn-organize" class="retro-btn retro-btn--verde" type="button">
+            <img class="btn-icon-svg" src="assets/icones/btn-organizar.svg" alt="" draggable="false" />
+            <span>Organizar Mural</span>
+          </button>
+          <button id="btn-mess" class="retro-btn retro-btn--rosa" type="button">
+            <img class="btn-icon-svg" src="assets/icones/btn-baguncar.svg" alt="" draggable="false" />
+            <span>Bagunçar Tudo</span>
+          </button>
         </div>
 
         <div id="mural-stage" class="mural-stage"></div>
@@ -355,10 +373,10 @@
       </div>
       <div class="retro-marquee retro-marquee--verde" data-marquee-dir="1" aria-hidden="true">
         <div class="retro-marquee__track">
-          <span>NOSSO WRAPPED ★ 568.886 MENSAGENS ★ 380 DIAS SEGUIDOS ★ DESDE 2022 ★</span>
-          <span>NOSSO WRAPPED ★ 568.886 MENSAGENS ★ 380 DIAS SEGUIDOS ★ DESDE 2022 ★</span>
-          <span>NOSSO WRAPPED ★ 568.886 MENSAGENS ★ 380 DIAS SEGUIDOS ★ DESDE 2022 ★</span>
-          <span>NOSSO WRAPPED ★ 568.886 MENSAGENS ★ 380 DIAS SEGUIDOS ★ DESDE 2022 ★</span>
+          <span>NOSSO WRAPPED ★ 630.190+ MENSAGENS ★ 380 DIAS SEGUIDOS ★ DESDE 2022 ★</span>
+          <span>NOSSO WRAPPED ★ 630.190+ MENSAGENS ★ 380 DIAS SEGUIDOS ★ DESDE 2022 ★</span>
+          <span>NOSSO WRAPPED ★ 630.190+ MENSAGENS ★ 380 DIAS SEGUIDOS ★ DESDE 2022 ★</span>
+          <span>NOSSO WRAPPED ★ 630.190+ MENSAGENS ★ 380 DIAS SEGUIDOS ★ DESDE 2022 ★</span>
         </div>
       </div>
       <div class="wrapped-blobs" aria-hidden="true">
@@ -369,7 +387,7 @@
 
       <div class="act-inner">
         <div class="section-header">
-          <span class="section-pill">ATO 03 • ESTATÍSTICAS DO CASAL</span>
+          <span class="section-pill">ATO 03 • ESTATÍSTICAS</span>
           <h2 id="wrapped-title" class="section-title">NOSSO WRAPPED</h2>
           <p id="wrapped-subtitle" class="section-subtitle"></p>
         </div>
@@ -401,7 +419,8 @@
               Clique no botão abaixo para sortear um motivo aleatório de por que eu te amo!
             </div>
             <button id="btn-sortear" class="retro-btn retro-btn--verde" type="button">
-              🎲 Sortear Motivo Agora
+              <img class="btn-icon-svg" src="assets/icones/btn-sortear.svg" alt="" draggable="false" />
+              <span>Sortear Motivo Agora</span>
             </button>
           </div>
         </div>
@@ -420,7 +439,7 @@
       <div class="act-inner">
         <div class="section-header">
           <span class="section-pill">ATO 04 • RASPADINHA DA SORTE</span>
-          <h2 id="raspadinha-title" class="section-title">RASPADINHA DO PRÊMIO MAIOR</h2>
+          <h2 id="raspadinha-title" class="section-title">Raspadinha silly para meu amoreco</h2>
           <p id="raspadinha-subtitle" class="section-subtitle"></p>
         </div>
 
@@ -479,53 +498,18 @@
       </div>
     </section>
 
-    <!-- ATO 5: JORNADA NO SCROLL -->
-    <section id="jornada" class="act-section act-jornada pattern-stripes" data-act="jornada">
+    <!-- ATO 5: GRAND FINALE + CARTA + MODO CARIMBO -->
+    <section id="finale" class="act-section act-finale pattern-stars" data-act="finale">
       <div class="section-scrap-edge" data-parallax-dir="-1" aria-hidden="true">
         <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
-          <path d="M0,38 L48,20 L102,44 L158,18 L215,40 L276,14 L334,46 L396,22 L456,42 L520,16 L584,48 L646,20 L712,44 L778,14 L842,46 L904,22 L968,42 L1032,16 L1096,46 L1162,18 L1228,44 L1292,20 L1356,42 L1412,18 L1440,34 L1440,72 L0,72 Z" style="fill: var(--bg-cap4);" />
+          <path d="M0,38 L48,20 L102,44 L158,18 L215,40 L276,14 L334,46 L396,22 L456,42 L520,16 L584,48 L646,20 L712,44 L778,14 L842,46 L904,22 L968,42 L1032,16 L1096,46 L1162,18 L1228,44 L1292,20 L1356,42 L1412,18 L1440,34 L1440,72 L0,72 Z" style="fill: var(--bg-cap5);" />
           <path d="M0,38 L48,20 L102,44 L158,18 L215,40 L276,14 L334,46 L396,22 L456,42 L520,16 L584,48 L646,20 L712,44 L778,14 L842,46 L904,22 L968,42 L1032,16 L1096,46 L1162,18 L1228,44 L1292,20 L1356,42 L1412,18 L1440,34" stroke="var(--cor-tinta)" stroke-width="4" fill="none" stroke-linejoin="round" />
-        </svg>
-      </div>
-      <div class="retro-marquee retro-marquee--azul" data-marquee-dir="-1" aria-hidden="true">
-        <div class="retro-marquee__track">
-          <span>NOSSA JORNADA ★ JULHO DE 2022 AO INFINITO ★ CASA BRASILEIRA ★ TAILÂNDIA ★</span>
-          <span>NOSSA JORNADA ★ JULHO DE 2022 AO INFINITO ★ CASA BRASILEIRA ★ TAILÂNDIA ★</span>
-          <span>NOSSA JORNADA ★ JULHO DE 2022 AO INFINITO ★ CASA BRASILEIRA ★ TAILÂNDIA ★</span>
-          <span>NOSSA JORNADA ★ JULHO DE 2022 AO INFINITO ★ CASA BRASILEIRA ★ TAILÂNDIA ★</span>
-        </div>
-      </div>
-      <div id="stickers-jornada" class="sticker-layer"></div>
-      <div class="act-inner">
-        <div class="section-header">
-          <span class="section-pill">ATO 05 • MERGULHO NAS MEMÓRIAS</span>
-          <h2 class="section-title">NOSSA JORNADA NO TEMPO</h2>
-          <p class="section-subtitle">
-            Cada etapa guarda um pedacinho de como chegamos até esse 10/12.
-          </p>
-        </div>
-
-        <div class="timeline-wrapper">
-          <div class="timeline-track" aria-hidden="true">
-            <div id="timeline-progress" class="timeline-progress-line"></div>
-          </div>
-          <div id="jornada-list" class="jornada-list"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ATO 6: GRAND FINALE + CARTA + MODO CARIMBO -->
-    <section id="finale" class="act-section act-finale pattern-stars" data-act="finale">
-      <div class="section-scrap-edge" data-parallax-dir="1" aria-hidden="true">
-        <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
-          <path d="M0,36 C180,6 360,64 540,34 C720,4 900,64 1080,34 C1260,6 1350,52 1440,32 L1440,72 L0,72 Z" style="fill: var(--bg-cap5);" />
-          <path d="M0,36 C180,6 360,64 540,34 C720,4 900,64 1080,34 C1260,6 1350,52 1440,32" stroke="var(--cor-tinta)" stroke-width="4" fill="none" stroke-linecap="round" />
         </svg>
       </div>
       <div id="stickers-finale" class="sticker-layer"></div>
       <div class="act-inner">
         <div class="section-header">
-          <span class="section-pill">ATO 06 • GRAND FINALE</span>
+          <span class="section-pill">ATO 05 • GRAND FINALE</span>
           <h2 class="section-title">PARA SEMPRE NÓS DOIS</h2>
           <p class="section-subtitle">
             Leia a carta ou ative o <strong>Modo Carimbo</strong> para colar figurinhas por toda a tela!
@@ -559,10 +543,12 @@
 
             <div class="finale-actions">
               <button id="btn-stamp-mode" class="retro-btn retro-btn--azul" type="button" aria-pressed="false">
-                Modo Carimbo: OFF
+                <img class="btn-icon-svg" src="assets/icones/btn-carimbo.svg" alt="" draggable="false" />
+                <span id="btn-stamp-label">Modo Carimbo: OFF</span>
               </button>
               <button id="btn-replay-gift" class="retro-btn retro-btn--rosa" type="button">
-                🎁 Abrir Presente de Novo
+                <img class="btn-icon-svg" src="assets/icones/btn-presente.svg" alt="" draggable="false" />
+                <span>Abrir Presente de Novo</span>
               </button>
             </div>
             <div id="stamp-hint" class="stamp-hint" aria-live="polite"></div>

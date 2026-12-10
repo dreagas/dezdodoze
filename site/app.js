@@ -429,8 +429,8 @@
 
       if (skipEntranceAnim) {
         if (window.gsap) {
-          window.gsap.killTweensOf('#hero .hero-date-badge, #hero .hero-window, #hero-title .split-char, #hero-title .split-ignore');
-          window.gsap.set('#hero .hero-date-badge, #hero .hero-window, #hero-title .split-char, #hero-title .split-ignore', {
+          window.gsap.killTweensOf('#hero .hero-window, #hero-title .split-char, #hero-title .split-ignore');
+          window.gsap.set('#hero .hero-window, #hero-title .split-char, #hero-title .split-ignore', {
             opacity: 1,
             y: 0,
             scale: 1,
@@ -920,7 +920,10 @@
   }
 
   function setupHero() {
-    document.getElementById('hero-date-badge').textContent = DATA.hero.seloTopo;
+    const bannerTextEl = document.getElementById('hero-sky-banner-text');
+    if (bannerTextEl && DATA.hero.faixaAviao) {
+      bannerTextEl.textContent = DATA.hero.faixaAviao;
+    }
     setupHeroSplitTitle(document.getElementById('hero-title'));
     setupHeroCloudShader();
     document.getElementById('hero-window-title').textContent = DATA.hero.janelaTitulo;
@@ -931,7 +934,7 @@
     if (!window.gsap) return;
     const { gsap } = window;
     gsap.fromTo(
-      '#hero .hero-date-badge, #hero .hero-window',
+      '#hero .hero-window',
       { y: 28, opacity: 0 },
       { y: 0, opacity: 1, duration: 0.65, stagger: 0.1, ease: 'back.out(1.6)' }
     );
@@ -955,17 +958,21 @@
     const cards = [];
 
     const layoutGrid = () => {
+      const isCompact = stage.clientWidth < 680;
       const cols = stage.clientWidth < 620 ? 2 : 3;
-      const cardW = stage.clientWidth < 680 ? 196 : 248;
-      const cardH = stage.clientWidth < 680 ? 258 : 308;
-      const gapX = Math.max(14, (stage.clientWidth - cols * cardW) / (cols + 1));
-      const gapY = 26;
+      const cardW = isCompact ? 212 : 268;
+      const cardH = isCompact ? 300 : 356;
+      const gapX = Math.max(18, (stage.clientWidth - cols * cardW) / (cols + 1));
+      const gapY = 38;
+      const rows = Math.ceil(cards.length / cols);
+
+      stage.style.minHeight = `${Math.max(isCompact ? 1020 : 830, 32 + rows * (cardH + gapY) + 16)}px`;
 
       cards.forEach((card, i) => {
         const col = i % cols;
         const row = Math.floor(i / cols);
         card.style.left = `${Math.round(gapX + col * (cardW + gapX))}px`;
-        card.style.top = `${Math.round(24 + row * (cardH + gapY))}px`;
+        card.style.top = `${Math.round(28 + row * (cardH + gapY))}px`;
         card.style.transform = `rotate(${i % 2 === 0 ? -2 : 2}deg)`;
       });
     };
@@ -976,8 +983,9 @@
         layoutGrid();
         return;
       }
-      const maxW = Math.max(240, stage.clientWidth - 270);
-      const maxH = Math.max(260, stage.clientHeight - 330);
+      stage.style.minHeight = '830px';
+      const maxW = Math.max(260, stage.clientWidth - 292);
+      const maxH = Math.max(300, stage.clientHeight - 380);
 
       DATA.polaroids.forEach((item, i) => {
         const card = cards[i];
@@ -1006,7 +1014,7 @@
             </div>
           </div>
           <div class="polaroid-face polaroid-face--back">
-            <span class="polaroid-back-title">VERSO SECRETO • ${item.data}</span>
+            <span class="polaroid-back-title">${item.tituloVerso || `VERSO SECRETO • ${item.data}`}</span>
             <p class="polaroid-back-text">${item.verso}</p>
             <div class="polaroid-meta">
               <span>10/12</span>
@@ -1061,7 +1069,7 @@
   /* ------------------------------------------------------------------------
      ATO 3: WRAPPED + CONTADORES + SORTEADOR DE MOTIVOS
      ------------------------------------------------------------------------ */
-  function animateCounter(el, target, suffix = '') {
+  function animateCounter(el, target, suffix = '', prefix = '') {
     if (el.dataset.counted === '1') return;
     el.dataset.counted = '1';
     const obj = { val: 0 };
@@ -1072,11 +1080,11 @@
         duration: 1.5,
         ease: 'power2.out',
         onUpdate: () => {
-          el.textContent = `${Math.round(obj.val).toLocaleString('pt-BR')}${suffix}`;
+          el.textContent = `${prefix}${Math.round(obj.val).toLocaleString('pt-BR')}${suffix}`;
         }
       });
     } else {
-      el.textContent = `${target.toLocaleString('pt-BR')}${suffix}`;
+      el.textContent = `${prefix}${target.toLocaleString('pt-BR')}${suffix}`;
     }
   }
 
@@ -1090,22 +1098,49 @@
     DATA.wrapped.cards.forEach((card) => {
       const el = document.createElement('article');
       el.className = `wrapped-card wrapped-card--${card.tema}`;
-      el.innerHTML = `
-        <div class="wrapped-card__number" data-target="${card.numero}" data-suffix="${card.sufixo || ''}">0</div>
-        <h3 class="wrapped-card__title">${card.titulo}</h3>
-        <p class="wrapped-card__detail">${card.detalhe}</p>
-      `;
+
+      if (card.tipo === 'medidores' && Array.isArray(card.linhas)) {
+        const rowsHtml = card.linhas
+          .map(
+            (linha) => `
+              <div class="wrapped-meter-row">
+                <span>${linha.rotulo}:</span>
+                <span class="wrapped-meter-val">${linha.valor}</span>
+              </div>
+            `
+          )
+          .join('');
+        const titleHtml = card.titulo
+          ? `<div class="wrapped-card__number wrapped-card__number--text">${card.titulo}</div>`
+          : '';
+        el.innerHTML = `${titleHtml}<div class="wrapped-card__meters">${rowsHtml}</div>`;
+      } else if (card.tipo === 'texto') {
+        const subTitleHtml = card.titulo ? `<h3 class="wrapped-card__title">${card.titulo}</h3>` : '';
+        el.innerHTML = `
+          <div class="wrapped-card__number wrapped-card__number--text">${card.destaque || ''}</div>
+          ${subTitleHtml}
+          <p class="wrapped-card__detail">${card.detalhe}</p>
+        `;
+      } else {
+        el.innerHTML = `
+          <div class="wrapped-card__number" data-prefix="${card.prefixo || ''}" data-target="${card.numero}" data-suffix="${card.sufixo || ''}">0</div>
+          <h3 class="wrapped-card__title">${card.titulo}</h3>
+          <p class="wrapped-card__detail">${card.detalhe}</p>
+        `;
+      }
+
       grid.appendChild(el);
     });
 
-    const numberEls = grid.querySelectorAll('.wrapped-card__number');
+    const numberEls = grid.querySelectorAll('.wrapped-card__number[data-target]');
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const target = Number(entry.target.dataset.target || 0);
             const suffix = entry.target.dataset.suffix || '';
-            animateCounter(entry.target, target, suffix);
+            const prefix = entry.target.dataset.prefix || '';
+            animateCounter(entry.target, target, suffix, prefix);
             observer.unobserve(entry.target);
           }
         });
@@ -1199,9 +1234,7 @@
         if (isUsed) pill.classList.add('is-used');
         if (isFinal && isCurrent) pill.classList.add('is-jackpot-ficha');
 
-        pill.textContent = isFinal
-          ? `Ficha ${i}/${total} • Prêmio Maior!`
-          : `Ficha ${i}/${total}`;
+        pill.textContent = `Ficha ${i}/${total}`;
         fichasEl.appendChild(pill);
       }
     };
@@ -1438,31 +1471,6 @@
   }
 
   /* ------------------------------------------------------------------------
-     ATO 5: JORNADA NO SCROLL (DEEP SEA + REFOKUS)
-     ------------------------------------------------------------------------ */
-  function setupJornada() {
-    const list = document.getElementById('jornada-list');
-    list.innerHTML = '';
-
-    DATA.jornada.forEach((step, idx) => {
-      const row = document.createElement('article');
-      row.className = `jornada-step${idx % 2 === 1 ? ' jornada-step--reverse' : ''}`;
-      row.innerHTML = `
-        <div class="jornada-card" style="background:${step.corCard}; color:${step.corTexto};">
-          <div class="jornada-depth">${step.profundidade}</div>
-          <span class="jornada-tag" style="background:${step.corTag};">${step.tag}</span>
-          <h3>${step.titulo}</h3>
-          <p>${step.texto}</p>
-        </div>
-        <div class="jornada-media">
-          <img src="${step.imagem}" alt="${step.titulo}" loading="lazy" />
-        </div>
-      `;
-      list.appendChild(row);
-    });
-  }
-
-  /* ------------------------------------------------------------------------
      FIGURINHAS FLUTUANTES ALEATÓRIAS + MODO CARIMBO OTIMIZADO
      ------------------------------------------------------------------------ */
   function shuffleArray(list) {
@@ -1526,7 +1534,6 @@
       mural: document.getElementById('stickers-mural'),
       wrapped: document.getElementById('stickers-wrapped'),
       raspadinha: document.getElementById('stickers-raspadinha'),
-      jornada: document.getElementById('stickers-jornada'),
       finale: document.getElementById('stickers-finale')
     };
 
@@ -1637,6 +1644,7 @@
     const mainContent = document.getElementById('main-content');
     const finaleSection = document.getElementById('finale');
     const btnStamp = document.getElementById('btn-stamp-mode');
+    const btnStampLabel = document.getElementById('btn-stamp-label');
     const stampHint = document.getElementById('stamp-hint');
 
     const allStamps = Array.isArray(DATA.carimbosDisponiveis) ? DATA.carimbosDisponiveis : [];
@@ -1667,7 +1675,9 @@
       AudioEngine.playClick();
       btnStamp.setAttribute('aria-pressed', String(stampMode));
       btnStamp.classList.toggle('retro-btn--ativo', stampMode);
-      btnStamp.textContent = stampMode ? 'Modo Carimbo: ON' : 'Modo Carimbo: OFF';
+      if (btnStampLabel) {
+        btnStampLabel.textContent = stampMode ? 'Modo Carimbo: ON' : 'Modo Carimbo: OFF';
+      }
       finaleSection.classList.toggle('stamp-mode-active', stampMode);
       document.body.classList.toggle('stamp-mode-active', stampMode);
       updateStampHint();
@@ -1677,7 +1687,7 @@
       if (!stampMode) return;
       if (
         e.target.closest(
-          'button, a, .retro-window, .polaroid-card, .sticker-item, .wrapped-card, .jornada-card, .scratch-card, .depth-rail, .floating-tools, #win-taskbar'
+          'button, a, .retro-window, .polaroid-card, .sticker-item, .wrapped-card, .scratch-card, .depth-rail, .floating-tools, #win-taskbar'
         )
       ) {
         return;
@@ -1741,12 +1751,19 @@
   function setSoundEnabled(next) {
     soundEnabled = Boolean(next);
     const btnSound = document.getElementById('btn-sound');
+    const btnSoundImg = document.getElementById('btn-sound-img');
+    const btnSoundLabel = document.getElementById('btn-sound-label');
     const taskbarSound = document.getElementById('taskbar-sound');
     const taskbarSoundImg = document.getElementById('taskbar-sound-img');
 
     if (btnSound) {
       btnSound.setAttribute('aria-pressed', String(soundEnabled));
-      btnSound.textContent = soundEnabled ? '🔊 SOM: ON' : '🔇 SOM: OFF';
+    }
+    if (btnSoundImg) {
+      btnSoundImg.src = soundEnabled ? ICON_PATHS.soundOn : ICON_PATHS.soundOff;
+    }
+    if (btnSoundLabel) {
+      btnSoundLabel.textContent = soundEnabled ? 'SOM: ON' : 'SOM: OFF';
     }
     if (taskbarSound) {
       taskbarSound.setAttribute('aria-pressed', String(soundEnabled));
@@ -1933,35 +1950,6 @@
     const { gsap, ScrollTrigger } = window;
     gsap.registerPlugin(ScrollTrigger);
 
-    // Linha vertical progressiva estilo Deep Sea
-    gsap.to('#timeline-progress', {
-      scaleY: 1,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '.timeline-wrapper',
-        start: 'top 75%',
-        end: 'bottom 80%',
-        scrub: true
-      }
-    });
-
-    // Revelação dos capítulos na Jornada (estilo Refokus)
-    gsap.utils.toArray('.jornada-step').forEach((step) => {
-      gsap.from(step, {
-        y: 36,
-        opacity: 0,
-        duration: 0.65,
-        ease: 'power3.out',
-        immediateRender: false,
-        clearProps: 'opacity,transform',
-        scrollTrigger: {
-          trigger: step,
-          start: 'top 88%',
-          once: true
-        }
-      });
-    });
-
     // Parallax sutil nas figurinhas durante o scroll
     gsap.utils.toArray('.sticker-item').forEach((st) => {
       const speed = Number(st.dataset.parallax || 1);
@@ -2132,7 +2120,6 @@
     setupMural();
     setupWrapped();
     setupRaspadinha();
-    setupJornada();
     setupStickers();
     setupFinale();
     setupGlobalControls();

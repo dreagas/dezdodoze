@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 48" fill="none">
+  <!-- Argola da corda na cauda -->
+  <circle cx="8" cy="27" r="3" fill="#FFE89E" stroke="#183426" stroke-width="2"/>
+  <!-- Asa traseira vertical (rosa pastel suave) -->
+  <path d="M12 24L18 9H28L25 24H12Z" fill="#F59CA7" stroke="#183426" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Estabilizador traseiro -->
+  <path d="M10 26L22 23V29L10 28Z" fill="#CBE8C5" stroke="#183426" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Asa superior retrô -->
+  <path d="M36 9H68C71 9 73 11 72 14L68 17H36C33 17 31 15 32 12L36 9Z" fill="#FFE89E" stroke="#183426" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Hastes da asa -->
+  <path d="M42 17L40 24M62 17L64 24" stroke="#183426" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Corpo principal do avião -->
+  <path d="M13 24H76C82 24 85 27 85 31C85 35 81 37 74 37H26C19 37 13 33 13 27V24Z" fill="#FFF8EC" stroke="#183426" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Faixa verde musgo na fuselagem -->
+  <path d="M16 29H82V33H20L16 29Z" fill="#556B2F"/>
+  <!-- Cabine / óculos do piloto -->
+  <path d="M44 24C44 19 48 16 54 16H60C64 16 67 19 67 24H44Z" fill="#A6D8F5" stroke="#183426" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Nariz dourado -->
+  <path d="M77 24C82 24 85 27 85 31C85 34.5 82 37 77 37V24Z" fill="#FFE89E" stroke="#183426" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- Trem de pouso -->
+  <path d="M52 37L48 43M64 37L67 43" stroke="#183426" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="48" cy="43" r="3.4" fill="#183426"/>
+  <circle cx="48" cy="43" r="1.3" fill="#FFF8EC"/>
+  <circle cx="67" cy="43" r="3.4" fill="#183426"/>
+  <circle cx="67" cy="43" r="1.3" fill="#FFF8EC"/>
+  <!-- Hélice frontal -->
+  <rect x="85" y="28.5" width="4" height="4" rx="1.5" fill="#183426"/>
+  <ellipse cx="90" cy="21" rx="2.4" ry="8.5" fill="#CBE8C5" stroke="#183426" stroke-width="2"/>
+  <ellipse cx="90" cy="40" rx="2.4" ry="7.5" fill="#CBE8C5" stroke="#183426" stroke-width="2"/>
+</svg>

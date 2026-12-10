@@ -51,11 +51,11 @@ Registro de todas as animações, shaders e componentes inspirados em catálogos
 ---
 
 ## 5. Transições entre Seções: Folhas Empilhadas + Recorte de Papel/Ondas + Faixa Retrô (`GSAP ScrollTrigger`)
-- **Onde está no site:** Em todas as transições entre os atos principais (`#hero` → `#mural` → `#wrapped` → `#raspadinha` → `#jornada` → `#finale`).
+- **Onde está no site:** Em todas as transições entre os atos principais (`#hero` → `#mural` → `#wrapped` → `#raspadinha` → `#finale`).
 - **Como foi implementado:**
-  - **Folhas Empilhadas (Camadas com Profundidade):** `#hero` até `#finale` têm `z-index` crescente (`1` a `6`) com sombra superior e divisores sobrepostos; conforme você rola, o conteúdo da seção que está saindo recua suavemente (`scale: 0.96, opacity: 0.55, y: 28`) enquanto o próximo ato sobe por cima (`y: 36 → 0`), mantendo o Hero sempre visível desde o topo.
-  - **Recorte de Papel e Ondas com Parallax (`.section-scrap-edge`):** Divisores SVG orgânicos no topo de `#mural`, `#wrapped`, `#raspadinha`, `#jornada` e `#finale` em `site/index.html` alternando ondas suaves e papel rasgado com contorno retrô (`stroke: var(--cor-tinta)`), deslizando horizontalmente no scroll via GSAP (`data-parallax-dir`).
-  - **Faixas Retrô no Scroll (`.retro-marquee`):** Letreiros temáticos no topo de `#mural`, `#wrapped` e `#jornada` que deslizam horizontalmente acompanhando o scroll (`data-marquee-dir`). Todas as animações respeitam `prefers-reduced-motion`.
+  - **Folhas Empilhadas (Camadas com Profundidade):** `#hero` até `#finale` têm `z-index` crescente (`1` a `5`) com sombra superior e divisores sobrepostos; conforme você rola, o conteúdo da seção que está saindo recua suavemente (`scale: 0.96, opacity: 0.55, y: 28`) enquanto o próximo ato sobe por cima (`y: 36 → 0`), mantendo o Hero sempre visível desde o topo.
+  - **Recorte de Papel e Ondas com Parallax (`.section-scrap-edge`):** Divisores SVG orgânicos no topo de `#mural`, `#wrapped`, `#raspadinha` e `#finale` em `site/index.html` alternando ondas suaves e papel rasgado com contorno retrô (`stroke: var(--cor-tinta)`), deslizando horizontalmente no scroll via GSAP (`data-parallax-dir`).
+  - **Faixas Retrô no Scroll (`.retro-marquee`):** Letreiros temáticos no topo de `#mural` e `#wrapped` que deslizam horizontalmente acompanhando o scroll (`data-marquee-dir`). Todas as animações respeitam `prefers-reduced-motion`.
 
 ---
 
@@ -68,5 +68,5 @@ Registro de todas as animações, shaders e componentes inspirados em catálogos
 ---
 
 ## 7. Bibliotecas Base Carregadas via CDN (`site/index.html`)
-- **GSAP + ScrollTrigger (`gsap@3.12.7`):** animações do Hero, transições empilhadas entre seções, parallax dos recortes e letreiros, timeline da Jornada no scroll e parallax das figurinhas.
+- **GSAP + ScrollTrigger (`gsap@3.12.7`):** animações do Hero, transições empilhadas entre seções, parallax dos recortes e letreiros e parallax das figurinhas.
 - **Canvas Confetti (`canvas-confetti@1.9.3`):** explosão de confetes do presente, mural, raspadinha, carimbo e fogos finais.
